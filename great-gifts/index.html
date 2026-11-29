@@ -32,7 +32,7 @@
   <div class="page">
     <header class="mast">
       <div class="brand"><a class="wordmark" href="/" aria-label="samu.quest home"><svg class="mark"><use href="#i-record"/></svg>samu.quest</a><span class="nav-line"></span><span>Listening room</span></div>
-      <button class="glass-button share-session" id="share" type="button" disabled><svg><use href="#i-share"/></svg><span>Share session</span></button>
+      <button class="glass-button share-session" id="share" type="button" aria-label="Share session" disabled><svg><use href="#i-share"/></svg><span class="wide-text">Share session</span><span class="phone-text">Share</span></button>
     </header>
     <main>
       <section class="deck" aria-labelledby="title">
@@ -67,10 +67,10 @@
       </section>
       <section class="track-section" id="track-section" aria-labelledby="tracklist-heading" hidden>
         <div class="list-header">
-          <div><h2 id="tracklist-heading">Tracklist</h2><p>Working titles, in the order we played.</p></div>
-          <a class="glass-button" id="download-full" download><svg><use href="#i-download"/></svg><span>Save full session</span></a>
+          <div><h2 id="tracklist-heading">Tracklist</h2><p>Working titles in session order.</p></div>
+          <a class="glass-button" id="download-full" aria-label="Save full session" download><svg><use href="#i-download"/></svg><span class="wide-text">Save full session</span><span class="phone-text">Save session</span></a>
         </div>
-        <div class="columns" aria-hidden="true"><span>No.</span><span>Track</span><span>Original tape</span><span>Length</span></div>
+        <div class="columns" aria-hidden="true"><span>No.</span><span>Track</span><span><span class="wide-text">Original tape</span><span class="phone-text">On tape</span></span><span>Length</span></div>
         <ol class="tracklist" id="tracks"></ol>
       </section>
     </main>

@@ -101,3 +101,10 @@ footer span:first-child{font:400 .81rem/1.4 var(--body)}
 .format-link>span:first-child{display:grid;gap:.1rem;flex:1}
 .format-link strong{font-size:1rem}.format-link small,.format-size{font-size:.81rem;color:var(--muted)}
 .format-link:hover strong{text-decoration:underline;text-underline-offset:.18em}
+.phone-text{display:none}
+@media(max-width:650px){
+  .wide-text{display:none}.phone-text{display:inline}
+  .mast{column-gap:.5rem}
+  .share-session,.list-header .glass-button{white-space:nowrap;flex-shrink:0;padding-inline:.65rem}
+  .list-header{align-items:center}
+}
