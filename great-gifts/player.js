@@ -5,7 +5,7 @@ const audio = find('audio');
 const seek = find('scrub');
 const wave = find('wave');
 const context = wave.getContext('2d');
-const storageOrigin = 'https://qryxsllq7wpomepy.public.blob.vercel-storage.com';
+const directAudioOrigin = 'https://great-gifts-session-audio.gaiaai.chatgpt.site';
 const roomPattern = /^([\w-]{24})(?:\/(\d{1,2}))?\/?$/;
 let session;
 let sessionKey;
@@ -29,10 +29,24 @@ function fileSize(bytes) {
 function safeTime(seconds, max) {
   return Math.min(Math.max(0, seconds), max);
 }
+function linkParts() {
+  const fragment = location.hash.slice(1);
+  if (fragment) return fragment.match(roomPattern);
+  const prefix = '/great-gifts/listen/';
+  return location.pathname.startsWith(prefix) ? location.pathname.slice(prefix.length).match(roomPattern) : null;
+}
 function roomLink(index = null) {
-  const url = new URL('/great-gifts/', location.origin);
-  url.hash = sessionKey + (index === null ? '' : '/' + String(index + 1).padStart(2, '0'));
-  return url.href;
+  const track = index === null ? '' : '/' + String(index + 1).padStart(2, '0');
+  return new URL('/great-gifts/listen/' + sessionKey + track, location.origin).href;
+}
+// Keep the catalog in the page so opening the player never needs an audio-host request.
+// The unlisted link unlocks it without publishing the listening key in this repository.
+async function readCatalog(key) {
+  const bytes = Uint8Array.from(atob(find('session-catalog').textContent.trim()), ch => ch.charCodeAt(0));
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('great-gifts-catalog/v1/' + key));
+  const cipher = await crypto.subtle.importKey('raw', digest, 'AES-GCM', false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv: bytes.subarray(0, 12)}, cipher, bytes.subarray(12));
+  return JSON.parse(new TextDecoder().decode(plain));
 }
 function mediaUrl(file, download = false) {
   const url = new URL(encodeURIComponent(file), mediaFolder);
@@ -126,7 +140,7 @@ function updateMediaSession() {
   const track = session.tracks[selected];
   navigator.mediaSession.metadata = new MediaMetadata({
     title: track.title, artist: 'Great Gifts Session', album: 'Great Gifts',
-    artwork: [{ src: mediaUrl('sleeve-512.jpg'), sizes: '512x512', type: 'image/jpeg' }]
+    artwork: [{ src: new URL('/great-gifts/sleeve-512.jpg', location.origin).href, sizes: '512x512', type: 'image/jpeg' }]
   });
 }
 function select(index) {
@@ -152,6 +166,7 @@ function select(index) {
   find('download-track').setAttribute('aria-label','Save ' + track.title);
   find('track-share').setAttribute('aria-label','Share ' + track.title);
   find('next').disabled = index === session.tracks.length - 1;
+  if (!find('play-error').hidden) showPlaybackRecovery();
   seek.max = String(track.duration);
   updateMediaSession();
 }
@@ -165,6 +180,16 @@ function seekTo(seconds) {
   pendingSeek = safeTime(seconds, session.duration);
   applySeek();
 }
+function showPlaybackRecovery() {
+  if (!session) return;
+  const track = session.tracks[selected];
+  const link = document.createElement('a');
+  link.href = new URL('/sessions/' + sessionKey + '/' + encodeURIComponent(track.file), directAudioOrigin).href;
+  link.textContent = 'Open ' + track.title + ' directly';
+  const message = find('play-error');
+  message.replaceChildren('Tap play to retry, or ', link, '.');
+  message.hidden = false;
+}
 async function playAudio() {
   if (!session) return;
   find('play-error').hidden = true;
@@ -175,9 +200,7 @@ async function playAudio() {
   try { await audio.play(); }
   catch (error) {
     if (error.name === 'AbortError') return;
-    const msg = find('play-error');
-    msg.textContent = 'Playback paused. Tap play to retry, or save this track to listen offline.';
-    msg.hidden = false;
+    showPlaybackRecovery();
   }
 }
 function jump(index, startPlaying = true) {
@@ -245,21 +268,17 @@ function showGate(message) {
   find('gate').hidden = false;
 }
 async function openRoom() {
-  const parts = location.hash.slice(1).match(roomPattern);
+  const parts = linkParts();
   if (!parts) {
     showGate('Open the full listening link shared with the musicians to play this session.');
     return;
   }
   sessionKey = parts[1];
-  mediaFolder = new URL('/sessions/' + sessionKey + '/', storageOrigin);
+  mediaFolder = new URL('/great-gifts/audio/' + sessionKey + '/', location.origin);
   try {
-    const response = await fetch(mediaUrl('release.json'), {credentials:'omit',referrerPolicy:'no-referrer'});
-    if (!response.ok) throw new Error('Could not open this session');
-    const release = await response.json();
-    if (!Array.isArray(release.tracks) || !release.tracks.length || !release.full || !Number.isFinite(release.duration)) throw new Error('Invalid session');
-    session = release;
+    session = await readCatalog(sessionKey);
   } catch {
-    showGate('This listening link could not open. Check that the full link came through, then reload.');
+    showGate('This link did not unlock the session. Open the complete listening link shared with the musicians.');
     return;
   }
   const initial = Math.min(session.tracks.length - 1, Math.max(0, Number(parts[2] || 1) - 1));
@@ -276,7 +295,6 @@ async function openRoom() {
   select(initial);
   pendingSeek = session.tracks[initial].start;
   audio.src = mediaUrl(session.full);
-  audio.load();
   showTime(0);
 }
 find('download-track').addEventListener('click', () => find('download-dialog').showModal());
@@ -292,11 +310,7 @@ audio.addEventListener('loadedmetadata', () => { applySeek(); progress(); });
 audio.addEventListener('timeupdate', progress);
 audio.addEventListener('seeked', progress);
 for (const event of ['play','playing','pause','ended']) audio.addEventListener(event, playState);
-audio.addEventListener('error', () => {
-  if (!session) return;
-  find('play-error').textContent = 'The stream could not load. Tap play to retry, or save the track.';
-  find('play-error').hidden = false;
-});
+audio.addEventListener('error', showPlaybackRecovery);
 seek.step = '0.1';
 seek.addEventListener('input', () => { isScrubbing = true; showTime(Number(seek.value)); });
 seek.addEventListener('change', () => {
@@ -322,7 +336,7 @@ if ('mediaSession' in navigator) {
   }
 }
 window.addEventListener('hashchange', () => {
-  const nextRoom = location.hash.slice(1).match(roomPattern);
+  const nextRoom = linkParts();
   if (session && nextRoom && nextRoom[1] === sessionKey) {
     const index = Math.min(session.tracks.length - 1, Math.max(0, Number(nextRoom[2] || 1) - 1));
     jump(index, !audio.paused);

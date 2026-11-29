@@ -22,6 +22,18 @@
       "dest": "/redbook/index.html"
     },
     {
+      "src": "^/great-gifts/listen/[A-Za-z0-9_-]{24}(?:/[0-9]{1,2})?/?$",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow",
+        "Referrer-Policy": "no-referrer"
+      },
+      "dest": "/great-gifts/index.html"
+    },
+    {
+      "src": "^/great-gifts/audio/([A-Za-z0-9_-]{24})/([a-z0-9-]+\\.(?:m4a|flac))$",
+      "dest": "https://great-gifts-session-audio.gaiaai.chatgpt.site/sessions/$1/$2"
+    },
+    {
       "handle": "filesystem"
     }
   ]
