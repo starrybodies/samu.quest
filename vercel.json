@@ -22,6 +22,10 @@
       "dest": "/redbook/index.html"
     },
     {
+      "src": "^/great-gifts/listen/([A-Za-z0-9_-]{24})/([0-9]{1,2})/?$",
+      "dest": "/api/great-gifts-track?room=$1&track=$2"
+    },
+    {
       "src": "^/great-gifts/listen/[A-Za-z0-9_-]{24}(?:/[0-9]{1,2})?/?$",
       "headers": {
         "X-Robots-Tag": "noindex, nofollow",
@@ -30,11 +34,16 @@
       "dest": "/great-gifts/index.html"
     },
     {
-      "src": "^/great-gifts/audio/([A-Za-z0-9_-]{24})/([a-z0-9-]+\\.(?:m4a|flac))$",
+      "src": "^/great-gifts/audio/([A-Za-z0-9_-]{24})/([a-z0-9-]+\\.(?:m4a|flac|jpg))$",
       "dest": "https://great-gifts-session-audio.gaiaai.chatgpt.site/sessions/$1/$2"
     },
     {
       "handle": "filesystem"
     }
-  ]
+  ],
+  "functions": {
+    "api/great-gifts-track.js": {
+      "includeFiles": "great-gifts/index.html"
+    }
+  }
 }

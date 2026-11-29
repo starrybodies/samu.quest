@@ -4,6 +4,7 @@ const find = id => document.getElementById(id);
 const audio = find('audio');
 const seek = find('scrub');
 const wave = find('wave');
+const sleeve = find('art');
 const context = wave.getContext('2d');
 const directAudioOrigin = 'https://great-gifts-session-audio.gaiaai.chatgpt.site';
 const roomPattern = /^([\w-]{24})(?:\/(\d{1,2}))?\/?$/;
@@ -34,6 +35,20 @@ function linkParts() {
   if (fragment) return fragment.match(roomPattern);
   const prefix = '/great-gifts/listen/';
   return location.pathname.startsWith(prefix) ? location.pathname.slice(prefix.length).match(roomPattern) : null;
+}
+function openingTrack(requested) {
+  const count = session.tracks.length;
+  if (requested !== undefined) return Math.min(count - 1, Math.max(0, Number(requested) - 1));
+  if (count < 2) return 0;
+
+  // On a fresh tab all songs are equally likely. Reloads also get a different opening.
+  let last = -1;
+  try { last = Number(sessionStorage.getItem('great-gifts-opening')) - 1; } catch {}
+  const skipLast = Number.isInteger(last) && last >= 0 && last < count;
+  let index = Math.floor(Math.random() * (skipLast ? count - 1 : count));
+  if (skipLast && index >= last) index++;
+  try { sessionStorage.setItem('great-gifts-opening', String(index + 1)); } catch {}
+  return index;
 }
 function roomLink(index = null) {
   const track = index === null ? '' : '/' + String(index + 1).padStart(2, '0');
@@ -140,7 +155,7 @@ function updateMediaSession() {
   const track = session.tracks[selected];
   navigator.mediaSession.metadata = new MediaMetadata({
     title: track.title, artist: 'Great Gifts Session', album: 'Great Gifts',
-    artwork: [{ src: new URL('/great-gifts/sleeve-512.jpg', location.origin).href, sizes: '512x512', type: 'image/jpeg' }]
+    artwork: [{ src: mediaUrl(track.cover.image), sizes: '960x960', type: 'image/jpeg' }]
   });
 }
 function select(index) {
@@ -149,6 +164,10 @@ function select(index) {
   rows[selected]?.querySelector('.row-num').replaceChildren(String(selected + 1).padStart(2, '0'));
   selected = index;
   const track = session.tracks[index];
+  document.title = track.title + ' · Great Gifts · samu.quest';
+  sleeve.alt = track.cover.description;
+  const cover = mediaUrl(track.cover.image);
+  if (sleeve.src !== cover) sleeve.src = cover;
   const row = rows[index];
   row.setAttribute('aria-current', 'true');
   const bars = document.createElement('span');
@@ -253,7 +272,17 @@ function renderRows() {
       ['tape',clock(track.sourceStart)], ['len',clock(Math.round(track.duration))]
     ]) {
       const span = document.createElement('span');
-      span.className = className; span.textContent = text; button.append(span);
+      span.className = className;
+      if (className === 'row-title') {
+        const thumb = document.createElement('img');
+        thumb.alt = ''; thumb.width = 42; thumb.height = 42;
+        thumb.loading = 'lazy'; thumb.decoding = 'async';
+        thumb.src = mediaUrl(track.cover.thumbnail);
+        span.append(thumb, document.createTextNode(text));
+      } else {
+        span.textContent = text;
+      }
+      button.append(span);
     }
     button.addEventListener('click', () => {
       if (selected === index && !audio.paused) { audio.pause(); return; }
@@ -264,6 +293,8 @@ function renderRows() {
   }
 }
 function showGate(message) {
+  sleeve.alt = 'Great Gifts session cover. A glass record in refracted light.';
+  sleeve.src = '/great-gifts/prism-record.webp';
   find('gate').textContent = message;
   find('gate').hidden = false;
 }
@@ -281,7 +312,7 @@ async function openRoom() {
     showGate('This link did not unlock the session. Open the complete listening link shared with the musicians.');
     return;
   }
-  const initial = Math.min(session.tracks.length - 1, Math.max(0, Number(parts[2] || 1) - 1));
+  const initial = openingTrack(parts[2]);
   const totalMins = Math.floor(session.duration / 60);
   find('summary').textContent = session.tracks.length + ' tracks  ·  ' + Math.floor(totalMins / 60) + ' hr ' + totalMins % 60 + ' min  ·  Stereo';
   renderRows();
@@ -297,6 +328,11 @@ async function openRoom() {
   audio.src = mediaUrl(session.full);
   showTime(0);
 }
+sleeve.addEventListener('error', () => {
+  if (sleeve.getAttribute('src') === '/great-gifts/prism-record.webp') return;
+  sleeve.alt = 'Great Gifts session cover. A glass record in refracted light.';
+  sleeve.src = '/great-gifts/prism-record.webp';
+});
 find('download-track').addEventListener('click', () => find('download-dialog').showModal());
 find('download-dialog').addEventListener('click', event => {
   if (event.target === find('download-dialog')) find('download-dialog').close();
@@ -338,7 +374,7 @@ if ('mediaSession' in navigator) {
 window.addEventListener('hashchange', () => {
   const nextRoom = linkParts();
   if (session && nextRoom && nextRoom[1] === sessionKey) {
-    const index = Math.min(session.tracks.length - 1, Math.max(0, Number(nextRoom[2] || 1) - 1));
+    const index = openingTrack(nextRoom[2]);
     jump(index, !audio.paused);
   } else location.reload();
 });
