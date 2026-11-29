@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5edf6">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Great Gifts. A listening room for the live session of November 28, 2026.">
+  <meta property="og:title" content="Great Gifts — Listening Room">
+  <meta property="og:description" content="The November 28 live session.">
+  <meta property="og:image" content="https://samu.quest/great-gifts/prism-record.webp">
+  <meta property="og:type" content="music.album">
+  <title>Great Gifts · Listening Room · samu.quest</title>
+  <link rel="icon" href="/great-gifts/sleeve-512.jpg" type="image/jpeg">
+  <link rel="preload" as="font" href="/great-gifts/instrument-serif.woff" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/great-gifts/player.css">
+  <script defer src="/great-gifts/player.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="i-record" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M5.9 12a6.1 6.1 0 0 1 6.1-6.1m6.1 6.1a6.1 6.1 0 0 1-6.1 6.1"/><circle cx="12" cy="12" r="2.2"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 14V3m-4 4 4-4 4 4M7 10H5.4A1.4 1.4 0 0 0 4 11.4v7.2A1.4 1.4 0 0 0 5.4 20h13.2a1.4 1.4 0 0 0 1.4-1.4v-7.2a1.4 1.4 0 0 0-1.4-1.4H17"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7.2 4.6a1.25 1.25 0 0 1 1.93-1.05l12 7.4a1.25 1.25 0 0 1 0 2.1l-12 7.4a1.25 1.25 0 0 1-1.93-1.05Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5.5" y="4" width="4.5" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4.5" height="16" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m5 5 10 6.25a.85.85 0 0 1 0 1.5L5 19a.75.75 0 0 1-1.2-.66V5.66A.75.75 0 0 1 5 5Z"/><path d="M18 5v14" stroke-width="2.3"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m19 5-10 6.25a.85.85 0 0 0 0 1.5L19 19a.75.75 0 0 0 1.2-.66V5.66A.75.75 0 0 0 19 5Z"/><path d="M6 5v14" stroke-width="2.3"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13.9 4-4m-4.7-.2 2-2 2.8-2.8a3.4 3.4 0 0 1 4.8 4.8l-3.2 3.2m-1.1 1.4-2.1 2.1-2.8 2.8a3.4 3.4 0 0 1-4.8-4.8l3.2-3.2"/></symbol>
+  </defs></svg>
+  <div class="sky" aria-hidden="true"><div class="caustic"></div><div class="ray"></div></div>
+  <div class="page">
+    <header class="mast">
+      <div class="brand"><a class="wordmark" href="/" aria-label="samu.quest home"><svg class="mark"><use href="#i-record"/></svg>samu.quest</a><span class="nav-line"></span><span>Listening room</span></div>
+      <button class="glass-button share-session" id="share" type="button" disabled><svg><use href="#i-share"/></svg><span>Share session</span></button>
+    </header>
+    <main>
+      <section class="deck" aria-labelledby="title">
+        <div class="sleeve"><div class="sleeve-frame"><img id="art" src="/great-gifts/prism-record.webp" alt="A glass record held between two wings of refracted light." width="1050" height="1050" fetchpriority="high"></div></div>
+        <div class="player-side">
+          <div class="dateline"><span class="rule"></span><span>Live session</span><span class="dot">·</span><time datetime="2026-11-28">28 November 2026</time></div>
+          <h1 id="title">Great Gifts</h1>
+          <p class="summary" id="summary">Live improvisation</p>
+          <div class="gate" id="gate" role="status">Opening the listening room…</div>
+          <noscript><p>Enable JavaScript to open the listening link and play the session.</p></noscript>
+          <div id="transport" hidden>
+            <div class="now">
+              <div><div class="small-label" id="track-label"></div><h2 id="track-title"></h2></div>
+              <button class="round-link" id="track-share" type="button" aria-label="Share track" title="Share track"><svg><use href="#i-link"/></svg></button>
+            </div>
+            <div class="wave-shell">
+              <canvas id="wave" aria-hidden="true"></canvas>
+              <input id="scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek in this track">
+            </div>
+            <div class="times"><span id="elapsed">0:00</span><span id="length">0:00</span></div>
+            <div class="controls">
+              <div class="transport-buttons">
+                <button class="skip" id="prev" type="button" aria-label="Previous track" title="Previous track"><svg><use href="#i-prev"/></svg></button>
+                <button class="play" id="play" type="button" aria-label="Play" title="Play"><svg><use id="play-icon" href="#i-play"/></svg></button>
+                <button class="skip" id="next" type="button" aria-label="Next track" title="Next track"><svg><use href="#i-next"/></svg></button>
+              </div>
+              <button class="save-track" id="download-track" type="button" aria-haspopup="dialog"><svg><use href="#i-download"/></svg><span>Save track</span></button>
+            </div>
+            <div id="play-error" class="play-error" role="status" hidden></div>
+          </div>
+        </div>
+      </section>
+      <section class="track-section" id="track-section" aria-labelledby="tracklist-heading" hidden>
+        <div class="list-header">
+          <div><h2 id="tracklist-heading">Tracklist</h2><p>Working titles, in the order we played.</p></div>
+          <a class="glass-button" id="download-full" download><svg><use href="#i-download"/></svg><span>Save full session</span></a>
+        </div>
+        <div class="columns" aria-hidden="true"><span>No.</span><span>Track</span><span>Original tape</span><span>Length</span></div>
+        <ol class="tracklist" id="tracks"></ol>
+      </section>
+    </main>
+    <footer id="session-footer" hidden><span>Edited from a 2:44:44 stereo room recording.</span><span>48 kHz</span></footer>
+  </div>
+  <audio id="audio" preload="metadata"></audio>
+  <dialog id="download-dialog" aria-labelledby="download-heading">
+    <form method="dialog" class="download-box">
+      <div class="dialog-head"><div><span class="small-label">Save track</span><h2 id="download-heading"></h2></div><button class="close-dialog" aria-label="Close download options">×</button></div>
+      <a id="save-flac" class="format-link" download><span><strong>FLAC master</strong><small>48 kHz · 16-bit stereo</small></span><span class="format-size" id="flac-size"></span><svg><use href="#i-download"/></svg></a>
+      <a id="save-aac" class="format-link" download><span><strong>M4A</strong><small>AAC · 192 kbps stereo</small></span><span class="format-size" id="aac-size"></span><svg><use href="#i-download"/></svg></a>
+    </form>
+  </dialog>
+  <dialog id="share-dialog"><form method="dialog"><label for="share-url">Listening link</label><input id="share-url" readonly><button class="glass-button">Done</button></form></dialog>
+  <div class="notice" id="notice" role="status" aria-live="polite"></div>
+</body></html>
