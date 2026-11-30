@@ -3,6 +3,24 @@
   "routes": [
     {
       "src": "^/$",
+      "has": [{ "type": "host", "value": "jam.samu.quest" }],
+      "dest": "/api/jam-archive?archive=jam"
+    },
+    {
+      "src": "^/jams/?$",
+      "dest": "/api/jam-archive?archive=portfolio"
+    },
+    {
+      "src": "^/great-gifts(?:/([0-9]{1,2}))?/?$",
+      "has": [{ "type": "host", "value": "jam.samu.quest" }],
+      "dest": "/api/great-gifts-track?archive=jam&track=$1"
+    },
+    {
+      "src": "^/jams/great-gifts(?:/([0-9]{1,2}))?/?$",
+      "dest": "/api/great-gifts-track?archive=portfolio&track=$1"
+    },
+    {
+      "src": "^/$",
       "has": [
         {
           "type": "host",
@@ -42,6 +60,9 @@
     }
   ],
   "functions": {
+    "api/jam-archive.js": {
+      "includeFiles": "jams/archive.html"
+    },
     "api/great-gifts-track.js": {
       "includeFiles": "great-gifts/index.html"
     }

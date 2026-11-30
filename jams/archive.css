@@ -1,0 +1,118 @@
+.archive-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(290px, 31vw, 395px);
+  margin: clamp(1.2rem, 3vw, 2.5rem) 0 0;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.94);
+  border-radius: 26px;
+  background: #efdedc;
+  box-shadow: 0 22px 56px -38px #76516e91, 0 2px 5px #6847601c;
+}
+.hero-art, .archive-hero::before, .archive-hero::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hero-art { z-index: -2; object-fit: cover; object-position: 61% 44%; }
+.archive-hero::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg,#faf2e6ed 0%,#faf0e6d9 25%,#f7ece687 42%,transparent 62%);
+}
+.archive-hero::after {
+  content: "";
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px #ffffff38, inset 0 -2px 3px #ffffff9c;
+  background: linear-gradient(113deg, transparent 45%, #fff7e94a 49%, transparent 53%);
+  background-size: 250% 100%;
+  animation: passing-light 21s ease-in-out infinite;
+}
+@keyframes passing-light {
+  0%, 60%, 100% { background-position: 100% 0; opacity: 0; }
+  69% { opacity: .68; }
+  87% { background-position: 0 0; opacity: 0; }
+}
+.hero-copy { padding: clamp(1.8rem,4.3vw,3.65rem); }
+.archive h1 {
+  margin: 0 0 .75rem;
+  font-size: clamp(4.4rem,8.5vw,7.35rem);
+  line-height: .98;
+  text-align: left;
+}
+.hero-copy p { color: #514252; font-size: clamp(1rem,1.7vw,1.22rem); line-height: 1.44; }
+.collection { margin: clamp(1.9rem,4vw,3.15rem) auto 0; padding-bottom: 1rem; }
+.collection > h2 {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 1.15rem;
+  font: 400 clamp(2.2rem,4vw,3.15rem)/1 var(--face);
+  letter-spacing: -.035em;
+}
+.collection > h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.album-list { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.album-card {
+  display: grid;
+  grid-template-columns: clamp(120px,15vw,175px) minmax(0,1fr) auto;
+  align-items: center;
+  gap: clamp(1.2rem,3.3vw,2.8rem);
+  padding: clamp(.9rem,1.85vw,1.4rem);
+  border: 1px solid #fff;
+  border-radius: 19px;
+  background: linear-gradient(116deg,#fffcf5ad,#fff6fc82 56%,#f0effc88);
+  box-shadow: inset 0 0 0 1px #ffffff62, 0 15px 40px -28px #66517677;
+  transition: background-color .23s ease, box-shadow .23s ease;
+}
+.album-card:hover, .album-card:focus-visible {
+  background-color: #fff7;
+  box-shadow: inset 0 0 0 1px #fff9, 0 14px 38px -22px #7054786b;
+}
+.album-card .sleeve-frame { width: 100%; padding: 3px; border-radius: 10px; }
+.album-card .sleeve-frame img { border-radius: 7px; }
+.album-copy { min-width: 0; }
+.album-copy time { color: #69596e; font-size: .82rem; font-weight: 600; }
+.album-copy h3 { margin: .22rem 0 .38rem; font: 400 clamp(2.65rem,5vw,4.35rem)/1.02 var(--face); letter-spacing: -.045em; }
+.album-meta { color: var(--muted); font-size: .96rem; font-variant-numeric: tabular-nums; }
+.album-action {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  margin-right: clamp(.1rem,1.9vw,1.5rem);
+  font-weight: 600;
+  font-size: .93rem;
+}
+.action-mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(140deg,#fff4d5,#f6daeb 46%,#dfdaf7 72%,#cce7ed);
+  box-shadow: 0 2px 6px #64556e22;
+}
+@media (max-width: 650px) {
+  .archive-hero { min-height: 0; aspect-ratio: 1.05; align-items: flex-end; border-radius: 19px; }
+  .hero-art { object-fit: cover; height: 79%; object-position: 82% 48%; }
+  .archive-hero::before { background: linear-gradient(0deg,#f9eee5 10%,#f8ebe4f5 25%,#f3e2df83 43%,transparent 64%); }
+  .hero-copy { padding: 1.45rem; }
+  .archive h1 { font-size: clamp(3.7rem,13vw,5rem); margin: 0 0 .36rem; }
+  .hero-copy p { font-size: .95rem; }
+  .collection > h2 { margin-bottom: .8rem; }
+  .album-card { grid-template-columns: clamp(75px,23vw,132px) minmax(0,1fr) auto; gap: clamp(.58rem,2.8vw,1rem); padding: .72rem; border-radius: 14px; }
+  .album-copy h3 { font-size: clamp(2.02rem,8vw,3rem); margin: .15rem 0 .25rem; }
+  .album-copy time { font-size: .72rem; }
+  .album-meta { font-size: .77rem; }
+  .album-action { margin: 0; }
+  .action-label { display: none; }
+  .action-mark { width: 32px; height: 32px; }
+  .action-mark svg { width: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .album-card { transition: none; }
+}

@@ -32,9 +32,23 @@ module.exports = function songPage(req, res) {
     return res.status(405).end();
   }
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  const { room, track: number } = req.query;
+  const { archive, track: number } = req.query;
+  const fromArchive = archive === 'jam' || archive === 'portfolio';
+  const room = fromArchive ? process.env.GREAT_GIFTS_ROOM : req.query.room;
+  let player = page;
+  if (fromArchive) {
+    if (typeof room !== 'string' || !/^[\w-]{24}$/.test(room)) {
+      return res.status(503).end('The Great Gifts listening room is temporarily unavailable.');
+    }
+    const base = archive === 'jam' ? '' : '/jams';
+    const trackNumber = typeof number === 'string' && /^\d{1,2}$/.test(number) ? number : '';
+    player = player
+      .replace('<script id="session-catalog"', () =>
+        '<script id="session-catalog" data-room="' + room + '" data-album-path="' + base + '/great-gifts" data-track="' + trackNumber + '"')
+      .replace('href="/" aria-label="samu.quest home"', 'href="' + base + '/" aria-label="Jam Sessions home"');
+  }
   const track = trackFor(room, number);
-  if (!track || req.method === 'HEAD') return res.status(200).end(req.method === 'HEAD' ? undefined : page);
+  if (!track || req.method === 'HEAD') return res.status(200).end(req.method === 'HEAD' ? undefined : player);
 
   const title = escapeHtml(track.title + ' · Great Gifts');
   const alt = escapeHtml(track.cover.description);
@@ -47,7 +61,7 @@ module.exports = function songPage(req, res) {
     '<meta property="og:type" content="music.song">',
     '<meta name="twitter:card" content="summary_large_image">'
   ].join('\n  ');
-  const html = page
+  const html = player
     .replace(/<meta property="og:title"[^>]*>[\s\S]*?<meta property="og:type"[^>]*>/, () => tags)
     .replace(/<title>[^<]*<\/title>/, () => '<title>' + title + ' · samu.quest</title>')
     .replace(/<img id="art" alt=""/, () => '<img id="art" src="' + path + '" alt="' + alt + '"');

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4edf2">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="An archive of live improvisations from Samu and friends.">
+  <meta property="og:title" content="Jam Sessions · samu.quest">
+  <meta property="og:description" content="An archive of live improvisations from Samu and friends.">
+  <meta property="og:image" content="https://samu.quest/jams/assets/prismatic-wave.webp">
+  <meta property="og:image:alt" content="Sunlight seeping through the folds of a glass wave">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Jam Sessions · samu.quest</title>
+  <link rel="icon" type="image/jpeg" href="/great-gifts/sleeve-512.jpg">
+  <link rel="preload" as="font" href="/great-gifts/instrument-serif.woff" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/great-gifts/player.css?v=3">
+  <link rel="stylesheet" href="/jams/archive.css?v=1">
+  <script defer src="/jams/share.js?v=1"></script>
+</head>
+<body class="archive">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="record" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M5.9 12a6.1 6.1 0 0 1 6.1-6.1m6.1 6.1a6.1 6.1 0 0 1-6.1 6.1"/><circle cx="12" cy="12" r="2.2"/></symbol>
+    <symbol id="share" viewBox="0 0 24 24"><path d="M12 14V3m-4 4 4-4 4 4M7 10H5.4A1.4 1.4 0 0 0 4 11.4v7.2A1.4 1.4 0 0 0 5.4 20h13.2a1.4 1.4 0 0 0 1.4-1.4v-7.2a1.4 1.4 0 0 0-1.4-1.4H17"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4.5 12h14m-5.8-6 6 6-6 6"/></symbol>
+  </defs></svg>
+  <div class="sky" aria-hidden="true"><div class="caustic"></div><div class="ray"></div></div>
+  <div class="page">
+    <header class="mast">
+      <div class="brand">
+        <a class="wordmark" href="https://samu.quest/" aria-label="samu.quest home"><svg class="mark" aria-hidden="true"><use href="#record"/></svg>samu.quest</a>
+        <span class="nav-line" aria-hidden="true"></span><span>Listening room</span>
+      </div>
+      <button hidden type="button" class="glass-button" id="share-archive" aria-label="Share archive"><svg aria-hidden="true"><use href="#share"/></svg><span class="wide-text">Share archive</span><span class="phone-text">Share</span></button>
+    </header>
+    <main>
+      <section class="archive-hero" aria-labelledby="archive-title">
+        <img class="hero-art" src="/jams/assets/prismatic-wave.webp" width="1664" height="665" alt="" fetchpriority="high">
+        <div class="hero-copy">
+          <h1 id="archive-title">Jam Sessions</h1>
+          <p>An archive of live improvisations<br>from Samu and friends.</p>
+        </div>
+      </section>
+      <section class="collection" aria-labelledby="albums-title">
+        <h2 id="albums-title">Albums</h2>
+        <ol class="album-list">
+          <!-- albums -->
+        </ol>
+      </section>
+    </main>
+  </div>
+  <p id="share-status" class="notice" role="status"></p>
+  <dialog id="share-dialog">
+    <form method="dialog">
+      <label for="archive-url">Copy the archive link</label>
+      <input id="archive-url" readonly type="url">
+      <button class="glass-button">Done</button>
+    </form>
+  </dialog>
+</body>
+</html>

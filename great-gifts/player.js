@@ -34,7 +34,9 @@ function linkParts() {
   const fragment = location.hash.slice(1);
   if (fragment) return fragment.match(roomPattern);
   const prefix = '/great-gifts/listen/';
-  return location.pathname.startsWith(prefix) ? location.pathname.slice(prefix.length).match(roomPattern) : null;
+  if (location.pathname.startsWith(prefix)) return location.pathname.slice(prefix.length).match(roomPattern);
+  const { room, track } = find('session-catalog').dataset;
+  return room ? [null, room, track || undefined] : null;
 }
 function openingTrack(requested) {
   const count = session.tracks.length;
@@ -52,7 +54,8 @@ function openingTrack(requested) {
 }
 function roomLink(index = null) {
   const track = index === null ? '' : '/' + String(index + 1).padStart(2, '0');
-  return new URL('/great-gifts/listen/' + sessionKey + track, location.origin).href;
+  const albumPath = find('session-catalog').dataset.albumPath || '/great-gifts/listen/' + sessionKey;
+  return new URL(albumPath + track, location.origin).href;
 }
 // Keep the catalog in the page so opening the player never needs an audio-host request.
 // The unlisted link unlocks it without publishing the listening key in this repository.
