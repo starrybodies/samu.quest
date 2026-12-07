@@ -2,36 +2,55 @@
 <link rel="stylesheet" href="/great-gifts/player.css?v=3">
 <style>
   html,body{margin:0;background:transparent}
-  .shot{position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 18%,#fff7e6 0,transparent 46%),radial-gradient(ellipse at 96% 92%,#d8e8f6 0,transparent 52%),linear-gradient(118deg,#fbf1e6 0%,#f7e6ef 38%,#ece4f9 68%,#e0eef5 100%)}
+  .shot{position:relative;overflow:hidden;background:#f3e6ee}
   .shot canvas{position:absolute;inset:0}
-  .shot .caustic2{position:absolute;left:14%;right:-30%;top:-60%;height:220%;opacity:.62;background:linear-gradient(102deg,transparent 30%,rgba(255,249,216,.9) 40%,rgba(255,191,158,.38) 42%,rgba(240,162,211,.42) 44%,rgba(196,174,243,.42) 46%,rgba(151,216,239,.45) 48%,rgba(222,249,222,.42) 50%,rgba(255,250,226,.75) 53%,transparent 60%);transform:skewX(-23deg) rotate(10deg);filter:blur(16px)}
   .words{position:absolute;left:7%;top:50%;transform:translateY(-50%);color:#332a3e}
   .words .eyebrow{display:flex;align-items:center;gap:.6rem;font:600 22px/1 Bricolage,system-ui,sans-serif;letter-spacing:.02em;color:#5f5166}
   .words .eyebrow i{display:block;width:44px;height:3px;background:linear-gradient(90deg,#e4af70,#c487b2 48%,#91b8d7)}
   .words h1{font:400 172px/.95 Instrument,Georgia,serif;letter-spacing:-.053em;margin:.18em 0 .16em;color:#332a3e}
   .words p{font:400 34px/1.3 Bricolage,system-ui,sans-serif;color:#514252;margin:0;max-width:15em}
-  .veil{position:absolute;inset:0;background:linear-gradient(90deg,#faf2e6f0 0%,#faf0e6d9 26%,#f7ece687 46%,transparent 66%)}
+  .veil{position:absolute;inset:0;background:linear-gradient(90deg,#faf2e6e6 0%,#faf0e6c9 26%,#f7ece670 46%,transparent 64%)}
 </style></head><body>
+<!-- Still images for the Fractalize page, drawn by the same shader as the live glass (jams/fractalize/glass.js).
+     Rendered by scripts/render-fractalize-art.mjs; not linked from the site. -->
 <div id="root"></div>
-<script src="/jams/fractalize/fractalize.js"></script>
-<!-- Still images for the Fractalize page. Rendered by scripts/render-fractalize-art.mjs; not linked from the site. -->
+<script src="/jams/fractalize/glass.js"></script>
 <script>
 window.renderShot = async (kind) => {
   await document.fonts.load('172px Instrument'); await document.fonts.load('34px Bricolage'); await document.fonts.load('600 22px Bricolage');
   const spec = {
-    light:  {w:1600, h:640, t:14},
-    sleeve: {w:900,  h:900, t:21, opts:{full:true, top:.1, bottom:.86}},
-    og:     {w:1200, h:630, t:14, words:true, title:'Fractalize', line:'Fold a song onto itself.'},
-    banner: {w:1600, h:560, t:16, words:true, title:'Fractalize', line:'Fold a song onto itself. Every sound comes from the song.'}
+    glass:  {w: 1600, h: 640, frame: [0.665, 0.47, 0.96]},
+    sleeve: {w: 900,  h: 900, frame: [0.5, 0.42, 0.84], fold: 1},
+    og:     {w: 1200, h: 630, frame: [0.72, 0.47, 0.9], words: true, title: 'Fractalize', line: 'Fold a song onto itself.'},
+    banner: {w: 1600, h: 560, frame: [0.72, 0.47, 0.98], words: true, title: 'Fractalize', line: 'Fold a song onto itself. Every sound comes from the song.'}
   }[kind];
+  const SS = 2, TILE = 320, T = 18;
   const root = document.getElementById('root');
   root.innerHTML = '';
   const shot = document.createElement('div'); shot.className = 'shot'; shot.style.width = spec.w + 'px'; shot.style.height = spec.h + 'px';
-  const canvas = document.createElement('canvas'); canvas.style.width = spec.w + 'px'; canvas.style.height = spec.h + 'px';
-  const band = document.createElement('div'); band.className = 'caustic2'; if (kind === 'sleeve') { band.style.left = '-10%'; band.style.right = '-10%'; }
-  shot.appendChild(band); shot.appendChild(canvas); root.appendChild(shot);
-  const light = window.__fractalizeLight(canvas, Object.assign({width: spec.w, height: spec.h, maxRatio: 1, seed: 9}, spec.opts || {}));
-  for (let t = spec.t - 6; t <= spec.t; t += 1/30) light.draw(t);
+  const out = document.createElement('canvas'); out.width = spec.w; out.height = spec.h; out.style.width = spec.w + 'px'; out.style.height = spec.h + 'px';
+  shot.appendChild(out); root.appendChild(shot);
+
+  // draw at twice the size, a tile at a time, then scale down for clean edges
+  const big = document.createElement('canvas'); big.width = spec.w * SS; big.height = spec.h * SS;
+  const bctx = big.getContext('2d');
+  const tile = document.createElement('canvas');
+  const glass = window.FractalizeGlass.make(tile, {frame: spec.frame.concat([1]), scale: 1, adapt: false, preserve: true});
+  if (!glass.ok) throw new Error(glass.error);
+  glass.set('fold', spec.fold || 0);
+  for (let y = 0; y < big.height; y += TILE) {
+    for (let x = 0; x < big.width; x += TILE) {
+      const w = Math.min(TILE, big.width - x), h = Math.min(TILE, big.height - y);
+      tile.width = w; tile.height = h;
+      glass.frame(T, {x, y: big.height - y - h, full: [big.width, big.height]});
+      bctx.drawImage(tile, x, y);
+      await new Promise(r => setTimeout(r, 0));
+    }
+  }
+  const ctx = out.getContext('2d');
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(big, 0, 0, spec.w, spec.h);
+
   if (spec.words) {
     const veil = document.createElement('div'); veil.className = 'veil'; shot.appendChild(veil);
     const words = document.createElement('div'); words.className = 'words';
