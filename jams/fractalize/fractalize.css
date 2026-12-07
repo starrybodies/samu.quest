@@ -36,6 +36,19 @@
 .fz-toggle button:not([aria-pressed="true"]):hover { background: #ffffff8c; }
 .fz-listen .controls { justify-content: flex-start; gap: 1.05rem; }
 .fz-note { max-width: 25rem; color: var(--muted); font-size: .86rem; line-height: 1.38; }
+/* demos: who made each recording and under what terms, then the choice of demo */
+.fz-credit { max-width: 34rem; font-size: .95rem; line-height: 1.45; }
+.fz-credit a { color: #5d4573; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.fz-credit a:hover { color: #3d324c; }
+.fz-picks { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1rem 0 1.2rem; }
+.fz-picks button { display: grid; gap: .05rem; min-height: 44px; padding: .45rem .95rem .5rem; border-radius: 15px; border: 1px solid #fff9;
+  background: linear-gradient(130deg, #ffffff8f, #ffffff40); box-shadow: 0 1px 2px #58406114, inset 0 0 0 1px #6d557912; text-align: left; color: #4a3d55;
+  transition: background .25s ease, box-shadow .25s ease, transform .25s ease; }
+.fz-picks b { font-weight: 650; font-size: .9rem; color: #3d324c; }
+.fz-picks span { font-size: .74rem; color: var(--muted); }
+.fz-picks button:hover { background: #ffffffb8; transform: translateY(-1px); }
+.fz-picks button[aria-pressed="true"] { background: radial-gradient(ellipse at 22% 12%, #ffffffe6, transparent 62%), linear-gradient(135deg, #ffedbe, #f4d4e2 42%, #d6c6f0 68%, #b9ddec);
+  box-shadow: 0 3px 10px #5b3b7024, inset 0 0 0 1px #ffffffc4; }
 .fz-listen[data-mode="ninth"] .sleeve-frame:after { animation: glint 18s ease-in-out infinite; }
 
 /* the rule */
@@ -115,6 +128,10 @@
   .fz-listen .now > div:first-child { width: 100%; }
   .fz-listen .controls { justify-content: center; flex-wrap: wrap; text-align: center; }
   .fz-note { font-size: .8rem; }
+  .fz-credit { text-align: center; margin-left: auto; margin-right: auto; font-size: .88rem; }
+  .fz-picks { justify-content: center; gap: .35rem; }
+  .fz-picks button { padding: .38rem .7rem .42rem; border-radius: 13px; }
+  .fz-picks b { font-size: .84rem; }
   .fz-deck-title { text-align: center; font-size: clamp(3.6rem, 13vw, 4.6rem); margin: .2rem 0 .15rem; }
   .fz-grid, .fz-pairs { grid-template-columns: 1fr; }
   .fz-tile-wide { grid-template-columns: 1fr; }
@@ -125,5 +142,5 @@
   .fz-cta h2 { font-size: clamp(2.2rem, 9vw, 2.9rem); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fz-primary, .fz-toggle button, .fz-more svg { transition: none; }
+  .fz-primary, .fz-toggle button, .fz-picks button, .fz-more svg { transition: none; }
 }

@@ -37,7 +37,7 @@
   const sleeveGlass = liveGlass(sleeve, sleeve && sleeve.querySelector('canvas.fz-glass'), () => [0.5, 0.42, 0.84, 0]);
   const glasses = [heroGlass, sleeveGlass].filter(Boolean);
 
-  /* ---------- the listening deck: Original / 9D ---------- */
+  /* ---------- the listening deck: demos, each as Original / 9D ---------- */
   const deck = document.querySelector('.fz-listen');
   if (deck) {
     const media = { original: deck.querySelector('#fz-original'), ninth: deck.querySelector('#fz-ninth') };
@@ -48,7 +48,12 @@
     const elapsed = deck.querySelector('#fz-elapsed');
     const total = deck.querySelector('#fz-total');
     const nowLabel = deck.querySelector('#fz-now');
+    const titleLabel = deck.querySelector('#fz-listen-title');
+    const kindLabel = deck.querySelector('#fz-kind');
+    const creditLine = deck.querySelector('#fz-credit');
+    const picks = [...deck.querySelectorAll('[data-demo]')];
     const context = wave.getContext('2d');
+    let demos = [], current = null;
     let data = null, mode = 'ninth', audio = null, gains = null, analyser = null, level = null, playing = false, frame = 0;
 
     const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -133,7 +138,7 @@
       modeButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
       deck.dataset.mode = mode;
       glasses.forEach(g => g.set('fold', mode === 'ninth' ? 1 : 0));
-      nowLabel.textContent = mode === 'ninth' ? 'Prism, 9D' : 'Prism, original';
+      nowLabel.textContent = (current ? current.title : titleLabel.textContent) + (mode === 'ninth' ? ', 9D' : ', original');
       paint();
     }
     function showPlaying() {
@@ -219,7 +224,39 @@
       if (!playing) play();
     }));
     if ('ResizeObserver' in window) new ResizeObserver(drawWave).observe(wave);
-    fetch(deck.dataset.demo).then(r => r.json()).then(d => { data = d; showMode(); }).catch(() => {});
+    function credit(parts) {                          // text and links, built as nodes
+      creditLine.textContent = '';
+      parts.forEach(part => {
+        if (typeof part === 'string') { creditLine.append(part); return; }
+        const link = document.createElement('a');
+        link.href = part.href; link.textContent = part.text; link.target = '_blank'; link.rel = 'noopener';
+        creditLine.append(link);
+      });
+    }
+    function choose(id, start) {
+      const next = demos.find(d => d.id === id);
+      if (!next) return;
+      if (next === current) { if (start && !playing) play(); return; }
+      const resume = playing || start;
+      if (playing) pause();
+      current = next;
+      data = { original: next.original, ninth: next.ninth, map: next.map };
+      for (const m of Object.keys(media)) { media[m].src = next[m].src; media[m].currentTime = 0; }
+      titleLabel.textContent = next.title;
+      kindLabel.textContent = next.kind;
+      credit(next.credit);
+      picks.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.demo === next.id)));
+      if (start) history.replaceState(null, '', '#demo-' + next.id);
+      showMode();
+      if (resume) play();
+    }
+    picks.forEach(b => b.addEventListener('click', () => choose(b.dataset.demo, true)));
+    fetch(deck.dataset.demos).then(r => r.json()).then(list => {
+      demos = list.demos || [];
+      const asked = (location.hash.match(/^#demo-([\w-]+)$/) || [])[1];
+      choose(demos.some(d => d.id === asked) ? asked : (demos[0] && demos[0].id), false);
+      if (asked) deck.scrollIntoView({ block: 'center' });
+    }).catch(() => {});
     showMode();
   }
 
