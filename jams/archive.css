@@ -75,7 +75,7 @@
 .album-card .sleeve-frame { width: 100%; padding: 3px; border-radius: 10px; }
 .album-card .sleeve-frame img { border-radius: 7px; }
 .album-copy { min-width: 0; }
-.album-copy time { color: #69596e; font-size: .82rem; font-weight: 600; }
+.album-copy time, .album-kicker { color: #69596e; font-size: .82rem; font-weight: 600; }
 .album-copy h3 { margin: .22rem 0 .38rem; font: 400 clamp(2.65rem,5vw,4.35rem)/1.02 var(--face); letter-spacing: -.045em; }
 .album-meta { color: var(--muted); font-size: .96rem; font-variant-numeric: tabular-nums; }
 .album-action {
@@ -106,7 +106,7 @@
   .collection > h2 { margin-bottom: .8rem; }
   .album-card { grid-template-columns: clamp(75px,23vw,132px) minmax(0,1fr) auto; gap: clamp(.58rem,2.8vw,1rem); padding: .72rem; border-radius: 14px; }
   .album-copy h3 { font-size: clamp(2.02rem,8vw,3rem); margin: .15rem 0 .25rem; }
-  .album-copy time { font-size: .72rem; }
+  .album-copy time, .album-kicker { font-size: .72rem; }
   .album-meta { font-size: .77rem; }
   .album-action { margin: 0; }
   .action-label { display: none; }

@@ -56,6 +56,20 @@
       "dest": "https://great-gifts-session-audio.gaiaai.chatgpt.site/sessions/$1/$2"
     },
     {
+      "src": "^/jams/fractalize/?$",
+      "dest": "/jams/fractalize/index.html"
+    },
+    {
+      "src": "^/fractalize/?$",
+      "has": [{ "type": "host", "value": "jam.samu.quest" }],
+      "dest": "/jams/fractalize/index.html"
+    },
+    {
+      "src": "^/fractalize/?$",
+      "has": [{ "type": "host", "value": "jams.samu.quest" }],
+      "dest": "/jams/fractalize/index.html"
+    },
+    {
       "handle": "filesystem"
     }
   ],

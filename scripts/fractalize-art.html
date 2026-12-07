@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/great-gifts/player.css?v=3">
+<style>
+  html,body{margin:0;background:transparent}
+  .shot{position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 18%,#fff7e6 0,transparent 46%),radial-gradient(ellipse at 96% 92%,#d8e8f6 0,transparent 52%),linear-gradient(118deg,#fbf1e6 0%,#f7e6ef 38%,#ece4f9 68%,#e0eef5 100%)}
+  .shot canvas{position:absolute;inset:0}
+  .shot .caustic2{position:absolute;left:14%;right:-30%;top:-60%;height:220%;opacity:.62;background:linear-gradient(102deg,transparent 30%,rgba(255,249,216,.9) 40%,rgba(255,191,158,.38) 42%,rgba(240,162,211,.42) 44%,rgba(196,174,243,.42) 46%,rgba(151,216,239,.45) 48%,rgba(222,249,222,.42) 50%,rgba(255,250,226,.75) 53%,transparent 60%);transform:skewX(-23deg) rotate(10deg);filter:blur(16px)}
+  .words{position:absolute;left:7%;top:50%;transform:translateY(-50%);color:#332a3e}
+  .words .eyebrow{display:flex;align-items:center;gap:.6rem;font:600 22px/1 Bricolage,system-ui,sans-serif;letter-spacing:.02em;color:#5f5166}
+  .words .eyebrow i{display:block;width:44px;height:3px;background:linear-gradient(90deg,#e4af70,#c487b2 48%,#91b8d7)}
+  .words h1{font:400 172px/.95 Instrument,Georgia,serif;letter-spacing:-.053em;margin:.18em 0 .16em;color:#332a3e}
+  .words p{font:400 34px/1.3 Bricolage,system-ui,sans-serif;color:#514252;margin:0;max-width:15em}
+  .veil{position:absolute;inset:0;background:linear-gradient(90deg,#faf2e6f0 0%,#faf0e6d9 26%,#f7ece687 46%,transparent 66%)}
+</style></head><body>
+<div id="root"></div>
+<script src="/jams/fractalize/fractalize.js"></script>
+<!-- Still images for the Fractalize page. Rendered by scripts/render-fractalize-art.mjs; not linked from the site. -->
+<script>
+window.renderShot = async (kind) => {
+  await document.fonts.load('172px Instrument'); await document.fonts.load('34px Bricolage'); await document.fonts.load('600 22px Bricolage');
+  const spec = {
+    light:  {w:1600, h:640, t:14},
+    sleeve: {w:900,  h:900, t:21, opts:{full:true, top:.1, bottom:.86}},
+    og:     {w:1200, h:630, t:14, words:true, title:'Fractalize', line:'Fold a song onto itself.'},
+    banner: {w:1600, h:560, t:16, words:true, title:'Fractalize', line:'Fold a song onto itself. Every sound comes from the song.'}
+  }[kind];
+  const root = document.getElementById('root');
+  root.innerHTML = '';
+  const shot = document.createElement('div'); shot.className = 'shot'; shot.style.width = spec.w + 'px'; shot.style.height = spec.h + 'px';
+  const canvas = document.createElement('canvas'); canvas.style.width = spec.w + 'px'; canvas.style.height = spec.h + 'px';
+  const band = document.createElement('div'); band.className = 'caustic2'; if (kind === 'sleeve') { band.style.left = '-10%'; band.style.right = '-10%'; }
+  shot.appendChild(band); shot.appendChild(canvas); root.appendChild(shot);
+  const light = window.__fractalizeLight(canvas, Object.assign({width: spec.w, height: spec.h, maxRatio: 1, seed: 9}, spec.opts || {}));
+  for (let t = spec.t - 6; t <= spec.t; t += 1/30) light.draw(t);
+  if (spec.words) {
+    const veil = document.createElement('div'); veil.className = 'veil'; shot.appendChild(veil);
+    const words = document.createElement('div'); words.className = 'words';
+    words.innerHTML = '<div class="eyebrow"><i></i>Instrument · open source</div><h1>' + spec.title + '</h1><p>' + spec.line + '</p>';
+    if (kind === 'og') { words.querySelector('h1').style.fontSize = '150px'; words.querySelector('p').style.fontSize = '32px'; }
+    shot.appendChild(words);
+  }
+  return {w: spec.w, h: spec.h};
+};
+</script></body></html>

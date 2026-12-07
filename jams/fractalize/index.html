@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4edf2">
+  <meta name="robots" content="index,follow">
+  <meta name="description" content="Fractalize grows a song's ninth-dimension version from its own harmonics: held notes ringing on, octave blooms, glissandi, epic echoes, and time that breathes at the pauses. Open source.">
+  <link rel="canonical" href="https://samu.quest/jams/fractalize/">
+  <meta property="og:title" content="Fractalize · fold a song onto itself">
+  <meta property="og:description" content="A song's ninth-dimension version, grown from its own harmonics. Hear the demo, then fold your own songs. Open source.">
+  <meta property="og:url" content="https://samu.quest/jams/fractalize/">
+  <meta property="og:image" content="https://samu.quest/jams/fractalize/art/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fractalize: threads of prismatic light rising on a harmonic ladder">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Fractalize · fold a song onto itself · samu.quest</title>
+  <link rel="icon" type="image/jpeg" href="/great-gifts/sleeve-512.jpg">
+  <link rel="preload" as="font" href="/great-gifts/instrument-serif.woff" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/great-gifts/player.css?v=3">
+  <link rel="stylesheet" href="/jams/archive.css?v=2">
+  <link rel="stylesheet" href="/jams/fractalize/fractalize.css?v=2">
+  <script defer src="/jams/fractalize/fractalize.js?v=2"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Fractalize","description":"Grows a song's ninth-dimension version from its own harmonics: held notes ringing on, octave blooms, glissandi, echoes, and time that breathes at the pauses.","url":"https://samu.quest/jams/fractalize/","codeRepository":"https://github.com/starrybodies/fractalize","programmingLanguage":"Python","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Samu Barnes","url":"https://samu.quest/"}}</script>
+</head>
+<body class="archive fz">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="record" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M5.9 12a6.1 6.1 0 0 1 6.1-6.1m6.1 6.1a6.1 6.1 0 0 1-6.1 6.1"/><circle cx="12" cy="12" r="2.2"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4.5 12h14m-5.8-6 6 6-6 6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.6v12.8a.9.9 0 0 0 1.37.77l10.2-6.4a.9.9 0 0 0 0-1.54L9.37 4.83A.9.9 0 0 0 8 5.6Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><rect x="6.6" y="5" width="3.6" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.8" y="5" width="3.6" height="14" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.8.85-4.2 4.1 1 5.8L12 16.9l-5.2 2.75 1-5.8-4.2-4.1 5.8-.85Z"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></symbol>
+    <symbol id="g-halo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="12" r="6" stroke-opacity=".62"/><circle cx="12" cy="12" r="9.4" stroke-opacity=".3"/></symbol>
+    <symbol id="g-bloom" viewBox="0 0 24 24"><path d="M3 18.5c3-3.4 6 3.4 9 0s6-3.4 9 0"/><path d="M3 12.5c1.5-2.6 3 2.6 4.5 0s3-2.6 4.5 0 3 2.6 4.5 0 3-2.6 4.5 0" stroke-opacity=".7"/><path d="M3 6.6c.75-1.7 1.5 1.7 2.25 0s1.5-1.7 2.25 0 1.5 1.7 2.25 0 1.5-1.7 2.25 0 1.5 1.7 2.25 0 1.5-1.7 2.25 0 1.5 1.7 2.25 0 1.5-1.7 2.25 0" stroke-opacity=".42"/></symbol>
+    <symbol id="g-gliss" viewBox="0 0 24 24"><path d="M3 18.5h3.5c5 0 5.5-12 10.5-12H21"/><path d="m18 3.6 3 2.9-3 2.9"/><path d="M3 21h18" stroke-opacity=".3"/></symbol>
+    <symbol id="g-glint" viewBox="0 0 24 24"><path d="M11 3.5c.6 4.2 1.7 5.3 5.9 5.9-4.2.6-5.3 1.7-5.9 5.9-.6-4.2-1.7-5.3-5.9-5.9 4.2-.6 5.3-1.7 5.9-5.9Z"/><path d="M18 15.5c.25 1.6.7 2.05 2.3 2.3-1.6.25-2.05.7-2.3 2.3-.25-1.6-.7-2.05-2.3-2.3 1.6-.25 2.05-.7 2.3-2.3Z" stroke-opacity=".6"/></symbol>
+    <symbol id="g-space" viewBox="0 0 24 24"><path d="M4 12h.01"/><path d="M8 7.6a6.2 6.2 0 0 1 0 8.8"/><path d="M11.6 5a9.8 9.8 0 0 1 0 14" stroke-opacity=".62"/><path d="M15.4 2.6a13.2 13.2 0 0 1 0 18.8" stroke-opacity=".32"/></symbol>
+    <symbol id="g-breath" viewBox="0 0 24 24"><path d="M21 6 4 12l17 6"/><path d="M21 9.6 10 12l11 2.4" stroke-opacity=".45"/></symbol>
+    <symbol id="g-time" viewBox="0 0 24 24"><path d="M2.5 12c.8-2.6 1.6-2.6 2.4 0s1.7 2.6 2.7 0 2.1-2.6 3.3 0 2.6 2.6 4.1 0 3.4-2.6 5.5 0"/><path d="M2.5 18.5h19" stroke-opacity=".3"/></symbol>
+  </defs></svg>
+  <div class="sky" aria-hidden="true"><div class="caustic"></div><div class="ray"></div></div>
+  <div class="page">
+    <header class="mast">
+      <div class="brand">
+        <a class="wordmark" href="https://samu.quest/" aria-label="samu.quest home"><svg class="mark" aria-hidden="true"><use href="#record"/></svg>samu.quest</a>
+        <span class="nav-line" aria-hidden="true"></span><a class="fz-room" href="/jams/">Listening room</a>
+      </div>
+      <a class="glass-button" href="https://github.com/starrybodies/fractalize"><svg aria-hidden="true"><use href="#star"/></svg><span class="wide-text">Star on GitHub</span><span class="phone-text">Star</span><span class="fz-count" data-stars hidden></span></a>
+    </header>
+    <main>
+      <section class="archive-hero fz-hero" aria-labelledby="fz-title">
+        <img class="hero-art fz-still" src="/jams/fractalize/art/light.webp" width="1600" height="640" alt="" fetchpriority="high">
+        <div class="fz-caustic" aria-hidden="true"></div>
+        <canvas class="fz-light" aria-hidden="true"></canvas>
+        <div class="hero-copy">
+          <p class="dateline"><span class="rule" aria-hidden="true"></span>Instrument<span class="dot" aria-hidden="true">·</span>open source</p>
+          <h1 id="fz-title">Fractalize</h1>
+          <p>Fold a song onto itself. Every note the song holds rings on and blooms up its own harmonics. Voices slide between them, echoes open wide, and time slows at the pauses, then picks back up. Nothing is added that isn't already in the song.</p>
+          <div class="fz-actions">
+            <a class="fz-primary" href="#listen" data-listen><svg aria-hidden="true"><use href="#play"/></svg>Listen</a>
+            <a class="glass-button" href="https://github.com/starrybodies/fractalize"><svg aria-hidden="true"><use href="#star"/></svg>Star on GitHub<span class="fz-count" data-stars hidden></span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="deck fz-listen" id="listen" aria-labelledby="fz-listen-title" data-demo="/jams/fractalize/prism.json" data-mode="ninth">
+        <div class="sleeve"><div class="sleeve-frame"><img src="/jams/fractalize/art/sleeve.webp" width="900" height="900" alt="Threads of prismatic light rising on a harmonic ladder" decoding="async"></div></div>
+        <div class="player-side">
+          <p class="dateline"><span class="rule" aria-hidden="true"></span>Demo<span class="dot" aria-hidden="true">·</span>composed for this page</p>
+          <h2 id="fz-listen-title" class="fz-deck-title">Prism</h2>
+          <p class="summary">A short original sketch, then its ninth-dimension version. Switch between them while it plays.</p>
+          <div id="transport">
+            <div class="now">
+              <div><p class="small-label">Now playing</p><h3 id="fz-now">Prism, 9D</h3></div>
+              <div class="fz-toggle" role="group" aria-label="Version">
+                <button type="button" data-mode="original" aria-pressed="false">Original</button>
+                <button type="button" data-mode="ninth" aria-pressed="true">9D</button>
+              </div>
+            </div>
+            <div class="wave-shell"><canvas id="wave" aria-hidden="true"></canvas><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Seek"></div>
+            <div class="times"><span id="fz-elapsed">0:00</span><span id="fz-total">1:21</span></div>
+            <div class="controls">
+              <button id="fz-play" class="play" type="button" aria-label="Play"><svg aria-hidden="true"><use href="#play"/></svg></button>
+              <p class="fz-note">The 9D version runs longer. Time stretches at the pause, and the last chord rings on after the song ends.</p>
+            </div>
+          </div>
+          <audio id="fz-original" preload="metadata" src="/jams/fractalize/audio/prism.mp3"></audio>
+          <audio id="fz-ninth" preload="metadata" src="/jams/fractalize/audio/prism-9d.mp3"></audio>
+        </div>
+      </section>
+
+      <section class="fz-rule" aria-labelledby="fz-rule-title">
+        <p class="small-label">The rule</p>
+        <h2 id="fz-rule-title">Nothing is synthesized.</h2>
+        <p>Every sound fractalize adds grows from partials already in the recording: held, copied up their own harmonic series, echoed or reversed. So it can't fall out of key, and it never steps in front of the song.</p>
+      </section>
+
+      <section class="collection fz-layers" aria-labelledby="fz-hear">
+        <h2 id="fz-hear">What you hear</h2>
+        <ul class="fz-grid">
+          <li class="fz-tile"><span class="action-mark fz-glyph" aria-hidden="true"><svg><use href="#g-halo"/></svg></span><h3>Halo</h3><p>Every held note keeps ringing, like a sustain pedal on the whole mix. It steps back while a phrase is sung and returns in the spaces.</p></li>
+          <li class="fz-tile"><span class="action-mark fz-glyph" aria-hidden="true"><svg><use href="#g-bloom"/></svg></span><h3>Bloom</h3><p>Notes the song holds open copies of themselves an octave up, then two. The longer the hold, the higher the bloom.</p></li>
+          <li class="fz-tile"><span class="action-mark fz-glyph" aria-hidden="true"><svg><use href="#g-gliss"/></svg></span><h3>Glissando</h3><p>Voices climb the same harmonic ladder in time with the beat, mostly in the open passages.</p></li>
+          <li class="fz-tile"><span class="action-mark fz-glyph" aria-hidden="true"><svg><use href="#g-glint"/></svg></span><h3>Glints</h3><p>Now and then a harmonic that's already ringing catches the light.</p></li>
+          <li class="fz-tile"><span class="action-mark fz-glyph" aria-hidden="true"><svg><use href="#g-space"/></svg></span><h3>Space</h3><p>Echo and hall. The last notes of each phrase are thrown into a longer hall.</p></li>
+          <li class="fz-tile"><span class="action-mark fz-glyph" aria-hidden="true"><svg><use href="#g-breath"/></svg></span><h3>Breaths</h3><p>Before a phrase that follows a pause, its own first notes, reversed, breathe in.</p></li>
+          <li class="fz-tile fz-tile-wide"><span class="action-mark fz-glyph" aria-hidden="true"><svg><use href="#g-time"/></svg></span><h3>Time</h3><p>At each real pause the whole piece slows and sinks a little, hangs, then picks back up, in tune again as the next phrase lands.</p></li>
+        </ul>
+      </section>
+
+      <section class="collection fz-listens" aria-labelledby="fz-listens-title">
+        <h2 id="fz-listens-title">It listens first</h2>
+        <dl class="fz-pairs">
+          <div><dt>Phrases</dt><dd>Only a pause that ends a phrase bends time. Quiet passages and the gaps between spoken lines don't.</dd></div>
+          <div><dt>Tempo</dt><dd>It finds the pulse and where the beats fall, so echoes and slides land in time.</dd></div>
+          <div><dt>Drops</dt><dd>A hard entry lands exactly in time and in tune.</dd></div>
+          <div><dt>Restraint</dt><dd>It sets its levels by how loud the song sounds. While the music plays, the layer stays under it.</dd></div>
+        </dl>
+      </section>
+
+      <section class="collection fz-run" aria-labelledby="fz-run-title">
+        <h2 id="fz-run-title">Run it</h2>
+        <div class="fz-code-card">
+          <p>You need Python 3.9 or newer and <a href="https://ffmpeg.org/download.html">ffmpeg</a>.</p>
+          <div class="fz-code">
+            <code><span>pip install git+https://github.com/<wbr>starrybodies/<wbr>fractalize</span><span>fractalize song.mp3</span></code>
+            <button class="glass-button" type="button" data-copy="pip install git+https://github.com/starrybodies/fractalize&#10;fractalize song.mp3"><svg aria-hidden="true"><use href="#copy"/></svg>Copy</button>
+          </div>
+          <p>That writes <code>song 9D.mp3</code> next to the original. A five-minute song takes under a minute and a half.</p>
+          <dl class="fz-dials">
+            <div><dt><code>--depth</code></dt><dd>how much of the layer you hear</dd></div>
+            <div><dt><code>--dilate</code>, <code>--bend</code></dt><dd>how far time and pitch bend at the pauses; 0 turns them off</dd></div>
+            <div><dt><code>--stems DIR</code></dt><dd>every layer on its own, for mixing yourself</dd></div>
+          </dl>
+          <a class="fz-more" href="https://github.com/starrybodies/fractalize#dials">Every dial is in the README<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </section>
+
+      <section class="deck fz-cta" aria-labelledby="fz-cta-title">
+        <h2 id="fz-cta-title">Fold your own songs into the ninth dimension.</h2>
+        <p>Open source and MIT licensed.</p>
+        <div class="fz-actions">
+          <a class="fz-primary" href="https://github.com/starrybodies/fractalize"><svg aria-hidden="true"><use href="#star"/></svg>Star on GitHub<span class="fz-count" data-stars hidden></span></a>
+          <a class="glass-button" href="https://github.com/starrybodies/fractalize#readme">Read the README<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </section>
+    </main>
+    <footer><span>Fractalize</span><a href="/jams/">Part of the Jam Sessions listening room</a></footer>
+  </div>
+  <p id="fz-status" class="notice" role="status"></p>
+</body>
+</html>
