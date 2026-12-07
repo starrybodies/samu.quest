@@ -1,173 +1,41 @@
 'use strict';
-/* Fractalize page: the harmonic-light hero, the Original / 9D listening deck, small conveniences.
+/* Fractalize page: the glass hero and sleeve, the Original / 9D listening deck, small conveniences.
    No libraries. Motion pauses off-screen and in hidden tabs, and stops for reduced-motion preferences. */
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const smooth = x => { const u = Math.min(1, Math.max(0, x)); return u * u * (3 - 2 * u); };
 
-  /* ---------- harmonic light ----------
-     Threads of light on a harmonic ladder (x1, x2, x3, x4, x5, x6, x8). Each rung carries the same wave
-     at k times the frequency, with two fading echoes behind it; one voice glides between rungs; now and
-     then a harmonic catches the light. */
-  const RUNGS = [1, 2, 3, 4, 5, 6, 8];
-  const GLOW = ['255,204,158', '245,164,203', '198,171,243', '143,195,239', '164,225,208'];
-  const CORE = ['212,146,92', '206,108,166', '142,114,214', '92,150,210', '88,176,158'];
-
-  function rng(seed) {
-    let a = seed >>> 0;
-    return () => {
-      a = (a + 0x6D2B79F5) >>> 0;
-      let t = Math.imul(a ^ (a >>> 15), 1 | a);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  /* ---------- the glass ----------
+     A fluted glass wave folding onto itself, drawn live by glass.js: large in the hero, small as the demo's
+     sleeve, where it glows with the music and folds further in for the 9D version. The still beneath each
+     one shows until the first frame, stays for reduced motion, and returns if a device can't keep up. */
+  function liveGlass(box, canvas, frameFor) {
+    if (!box || !canvas || !window.FractalizeGlass || reduceMotion.matches) return null;
+    const glass = window.FractalizeGlass.make(canvas, { onSlow: () => box.classList.remove('is-lit') });
+    if (!glass.ok) return null;
+    let visible = !('IntersectionObserver' in window);
+    const run = () => {
+      if (visible && !document.hidden && box.classList.contains('is-lit')) glass.start();
+      else glass.stop();
     };
+    const place = () => { glass.set('frame', frameFor()); glass.resize(); if (!glass.running()) glass.frame(glass.now()); };
+    place();
+    requestAnimationFrame(() => { glass.frame(glass.now()); box.classList.add('is-lit'); run(); });
+    if (!visible) new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; run(); }).observe(box);
+    document.addEventListener('visibilitychange', run);
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', () => {
+      if (reduceMotion.matches) { glass.stop(); box.classList.remove('is-lit'); }
+    });
+    if ('ResizeObserver' in window) new ResizeObserver(place).observe(canvas);
+    return glass;
   }
-
-  function makeLight(canvas, options = {}) {
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return null;
-    const random = rng(options.seed || 9);
-    const glints = [];
-    let W = 1, H = 1, ratio = 1, portrait = false, nextGlint = 0;
-
-    function resize() {
-      const box = canvas.getBoundingClientRect();
-      ratio = Math.min(window.devicePixelRatio || 1, options.maxRatio || 2);
-      W = Math.max(1, Math.round(options.width || box.width));
-      H = Math.max(1, Math.round(options.height || box.height));
-      canvas.width = Math.round(W * ratio);
-      canvas.height = Math.round(H * ratio);
-      portrait = H > W * 0.8;
-    }
-    function rungY(k) {
-      const top = options.top != null ? options.top : (portrait ? 0.09 : 0.15);
-      const bottom = options.bottom != null ? options.bottom : (portrait ? 0.64 : 0.82);
-      return H * (bottom - (bottom - top) * Math.log2(k) / 3);
-    }
-    function waveY(k, x, t, base) {
-      const lambda = W * 0.95 / k;
-      const a = H * (portrait ? 0.036 : 0.06) / Math.sqrt(k);
-      return base + a * Math.sin(2 * Math.PI * x / lambda - t * 0.33 * Math.sqrt(k) + k * 1.7)
-        + a * 0.4 * Math.sin(2 * Math.PI * x / (lambda * 2.6) + t * 0.19 + k * 0.6);
-    }
-    function envelope(u) {                       // keep the left side clear for the words, on wide layouts
-      if (portrait || options.full) return 1;
-      return smooth((u - 0.2) / 0.36);
-    }
-    function sheen(alpha, shift, palette) {
-      const g = ctx.createLinearGradient(0, 0, W, 0);
-      for (let i = 0; i <= 8; i++) {
-        const u = i / 8;
-        const color = palette ? palette[(Math.floor(u * 4 + shift) % 5 + 5) % 5] : '255,255,255';
-        g.addColorStop(u, `rgba(${color},${(alpha * envelope(u)).toFixed(3)})`);
-      }
-      return g;
-    }
-    function thread(k, t, base, alpha, shift, width) {
-      const step = Math.max(3, W / 260);
-      ctx.beginPath();
-      for (let x = -step; x <= W + step; x += step) {
-        const y = waveY(k, x, t, base);
-        if (x < 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = sheen(alpha * 0.34, shift, GLOW);          // pastel glow
-      ctx.lineWidth = width * 7;
-      ctx.stroke();
-      ctx.strokeStyle = sheen(alpha * 0.55, shift + 0.5, GLOW);
-      ctx.lineWidth = width * 2.6;
-      ctx.stroke();
-      ctx.strokeStyle = sheen(alpha * 0.82, shift, CORE);          // iridescent core
-      ctx.lineWidth = width;
-      ctx.stroke();
-      ctx.strokeStyle = sheen(alpha * 0.95, shift, null);          // glassy highlight
-      ctx.lineWidth = Math.max(0.5, width * 0.32);
-      ctx.stroke();
-    }
-    function twinkle(x, y, a, size) {
-      const r = size * 2.2;
-      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-      g.addColorStop(0, `rgba(255,255,255,${a})`);
-      g.addColorStop(0.18, `rgba(255,236,214,${0.85 * a})`);
-      g.addColorStop(0.45, `rgba(240,170,214,${0.32 * a})`);
-      g.addColorStop(0.75, `rgba(170,160,240,${0.14 * a})`);
-      g.addColorStop(1, 'rgba(170,200,240,0)');
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.moveTo(x, y - size * 3); ctx.lineTo(x, y + size * 3);
-      ctx.moveTo(x - size * 2, y); ctx.lineTo(x + size * 2, y);
-      ctx.strokeStyle = `rgba(214,150,200,${0.35 * a})`;
-      ctx.lineWidth = 2.6;
-      ctx.stroke();
-      ctx.strokeStyle = `rgba(255,255,255,${0.95 * a})`;
-      ctx.lineWidth = 0.9;
-      ctx.stroke();
-    }
-    function draw(t) {
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      RUNGS.forEach((k, i) => {
-        const base = rungY(k);
-        const breathe = 0.72 + 0.28 * Math.sin(t * 0.37 + i * 1.3);
-        for (let e = 2; e >= 0; e--) {
-          const alpha = [1, 0.42, 0.17][e] * breathe / Math.pow(k, 0.3);
-          thread(k, t - e * 0.95, base + e * 2.6, alpha, i * 0.7 + e * 0.5, (2.3 / Math.sqrt(k)) * (e ? 0.75 : 1));
-        }
-      });
-      const cycle = 10.5;
-      const phase = (t % cycle) / cycle;
-      const step = Math.floor(t / cycle) % (RUNGS.length - 1);
-      const s = smooth((phase - 0.3) / 0.45);
-      const kA = RUNGS[step], kB = RUNGS[step + 1];
-      const glow = Math.sin(Math.PI * Math.min(1, phase / 0.92));
-      if (glow > 0.01) thread(kA + (kB - kA) * s, t, rungY(kA) + (rungY(kB) - rungY(kA)) * s, 0.95 * glow, 2.2, 1.35);
-      if (t >= nextGlint || t < nextGlint - 5) {
-        const k = RUNGS[Math.floor(random() * RUNGS.length)];
-        const u = (portrait || options.full) ? 0.06 + random() * 0.88 : 0.46 + random() * 0.5;
-        glints.push({ k, x: u * W, born: t, life: 1.3 + random() * 0.8, size: 4.5 + random() * 5 });
-        nextGlint = t + 0.45 + random() * 1.0;
-      }
-      for (let i = glints.length - 1; i >= 0; i--) {
-        const g = glints[i];
-        const age = (t - g.born) / g.life;
-        if (age >= 1 || age < 0) { glints.splice(i, 1); continue; }
-        twinkle(g.x, waveY(g.k, g.x, t, rungY(g.k)), Math.pow(Math.sin(Math.PI * age), 2), g.size);
-      }
-    }
-    resize();
-    return { draw, resize };
-  }
-  window.__fractalizeLight = makeLight;          // also used to render the page's still images
-
+  const narrow = window.matchMedia('(max-width: 650px)');
   const hero = document.querySelector('.fz-hero');
-  const heroCanvas = hero && hero.querySelector('canvas.fz-light');
-  const light = heroCanvas && makeLight(heroCanvas);
-  if (light) {
-    hero.classList.add('is-lit');
-    let raf = 0, last = 0, visible = true;
-    const start = performance.now();
-    const still = 14;
-    const loop = now => {
-      raf = requestAnimationFrame(loop);
-      if (now - last < 33) return;
-      last = now;
-      light.draw(still + (now - start) / 1000);
-    };
-    const run = () => { if (!raf && visible && !document.hidden && !reduceMotion.matches) raf = requestAnimationFrame(loop); };
-    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
-    light.draw(still);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) run(); else stop(); }).observe(hero);
-    }
-    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else run(); });
-    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', () => { stop(); light.draw(still); run(); });
-    if ('ResizeObserver' in window) new ResizeObserver(() => { light.resize(); light.draw(still + (performance.now() - start) / 1000); }).observe(heroCanvas);
-    run();
-  }
+  const heroGlass = liveGlass(hero, hero && hero.querySelector('canvas.fz-glass'),
+    () => (narrow.matches ? [0.5, 0.5, 0.8, 0] : [0.665, 0.47, 0.96, 0]));
+  const sleeve = document.querySelector('.fz-listen .sleeve-frame');
+  const sleeveGlass = liveGlass(sleeve, sleeve && sleeve.querySelector('canvas.fz-glass'), () => [0.5, 0.42, 0.84, 0]);
+  const glasses = [heroGlass, sleeveGlass].filter(Boolean);
 
   /* ---------- the listening deck: Original / 9D ---------- */
   const deck = document.querySelector('.fz-listen');
@@ -181,7 +49,7 @@
     const total = deck.querySelector('#fz-total');
     const nowLabel = deck.querySelector('#fz-now');
     const context = wave.getContext('2d');
-    let data = null, mode = 'ninth', audio = null, gains = null, playing = false, frame = 0;
+    let data = null, mode = 'ninth', audio = null, gains = null, analyser = null, level = null, playing = false, frame = 0;
 
     const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
     const duration = m => (media[m].duration && isFinite(media[m].duration)) ? media[m].duration : (data ? data[m].duration : 0);
@@ -247,10 +115,24 @@
       scrub.setAttribute('aria-valuetext', fmt(t) + ' of ' + fmt(duration(mode)));
       drawWave();
     }
-    function tick() { paint(); if (playing) frame = requestAnimationFrame(tick); }
+    function listen() {                              // how loud it is right now, 0..1, for the glass to glow with
+      if (!analyser) return 0;
+      analyser.getFloatTimeDomainData(level);
+      let sum = 0;
+      for (let i = 0; i < level.length; i++) sum += level[i] * level[i];
+      const db = 10 * Math.log10(sum / level.length + 1e-12);
+      return smooth((db + 42) / 30);
+    }
+    function tick() {
+      paint();
+      const glow = playing ? listen() : 0;
+      glasses.forEach(g => g.set('glow', glow));
+      if (playing) frame = requestAnimationFrame(tick);
+    }
     function showMode() {
       modeButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
       deck.dataset.mode = mode;
+      glasses.forEach(g => g.set('fold', mode === 'ninth' ? 1 : 0));
       nowLabel.textContent = mode === 'ninth' ? 'Prism, 9D' : 'Prism, original';
       paint();
     }
@@ -264,11 +146,15 @@
       try {
         audio = new (window.AudioContext || window.webkitAudioContext)();
         gains = {};
+        analyser = audio.createAnalyser();
+        analyser.fftSize = 1024;
+        level = new Float32Array(analyser.fftSize);
+        analyser.connect(audio.destination);
         for (const m of Object.keys(media)) {
           const source = audio.createMediaElementSource(media[m]);
           gains[m] = audio.createGain();
           gains[m].gain.value = m === mode ? 1 : 0;
-          source.connect(gains[m]).connect(audio.destination);
+          source.connect(gains[m]).connect(analyser);
         }
       } catch (error) { audio = null; gains = null; }
     }
@@ -291,7 +177,7 @@
       playing = false;
       showPlaying();
       cancelAnimationFrame(frame);
-      paint();
+      tick();
     }
     async function switchTo(next) {
       if (next === mode) return;

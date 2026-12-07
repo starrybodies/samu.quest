@@ -1,12 +1,11 @@
 /* Fractalize page: built on the listening-room system (player.css + archive.css). */
 
-/* hero: the harmonic-light canvas sits where the archive keeps its artwork */
+/* hero: the glass sits where the archive keeps its artwork */
 .fz-hero { background: radial-gradient(ellipse at 78% 18%, #fff7e6 0, transparent 46%), radial-gradient(ellipse at 96% 92%, #d8e8f6 0, transparent 52%), linear-gradient(118deg, #fbf1e6 0%, #f7e6ef 38%, #ece4f9 68%, #e0eef5 100%); }
-.fz-light { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; pointer-events: none; }
-.fz-caustic { position: absolute; z-index: -2; left: 18%; right: -30%; top: -60%; height: 220%; pointer-events: none; opacity: .62;
-  background: linear-gradient(102deg, transparent 30%, rgba(255,249,216,.9) 40%, rgba(255,191,158,.38) 42%, rgba(240,162,211,.42) 44%, rgba(196,174,243,.42) 46%, rgba(151,216,239,.45) 48%, rgba(222,249,222,.42) 50%, rgba(255,250,226,.75) 53%, transparent 60%);
-  transform: skewX(-23deg) rotate(10deg); filter: blur(16px); }
-.fz-hero.is-lit .fz-still { visibility: hidden; }
+/* the live glass (glass.js) fades in over its still, in the hero and in the demo's sleeve */
+.fz-glass { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.1s ease; }
+.is-lit > .fz-glass { opacity: 1; }
+.sleeve-frame > .fz-glass { inset: 5px; z-index: 0; width: calc(100% - 10px); height: calc(100% - 10px); border-radius: 9px; }
 .fz-hero .hero-copy { max-width: 37rem; }
 .fz-hero .dateline { margin-bottom: .2rem; }
 .fz-hero .hero-copy > p:not(.dateline) { max-width: 31rem; }
@@ -102,6 +101,13 @@
   .fz-hero .hero-copy { max-width: 31rem; }
 }
 @media (max-width: 650px) {
+  /* on phones the glass gets its own band above the words instead of sitting behind them */
+  .fz-hero { --art: min(86vw, 380px); display: block; aspect-ratio: auto; }
+  .fz-hero > .fz-glass, .fz-hero > .fz-still { height: var(--art); bottom: auto; }
+  .fz-hero > .fz-still { object-position: 70% 50%; }
+  .fz-hero .hero-copy { padding-top: calc(var(--art) - 1.4rem); }
+  .fz-hero::before { background: linear-gradient(0deg, #f9eee5 0, #f9eee5 calc(100% - var(--art) + 1.4rem), #f9eee500 calc(100% - var(--art) + 5.4rem)); }
+  .sleeve-frame > .fz-glass { inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); border-radius: 6px; }
   .fz-hero .hero-copy > p:not(.dateline) { font-size: .95rem; }
   .fz-actions { gap: .5rem; margin-top: 1.05rem; }
   .fz-primary, .fz-actions .glass-button { min-height: 42px; font-size: .86rem; padding-inline: .9rem; }
