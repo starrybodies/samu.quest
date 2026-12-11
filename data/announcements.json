@@ -1,5 +1,26 @@
 [
   {
+    "id": "7536180998510723072",
+    "title": "Launching Utopia",
+    "description": "Published Utopia, a Symbiocene visual story following one seed through a tidal forest city from dawn to night.",
+    "source": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7536180998510723072/",
+    "category": "personal"
+  },
+  {
+    "id": "7535969243897458688",
+    "title": "Launching Protopia",
+    "description": "Released Protopia, a Symbiocene film drawn in text that follows a city’s journey from the present to the Symbiocene.",
+    "source": "https://www.linkedin.com/feed/update/urn:li:share:7535969243897458688/",
+    "category": "personal"
+  },
+  {
+    "id": "7535201332618612736",
+    "title": "Launching Symbiogenesis",
+    "description": "Introduced Symbiogenesis, our Genesis artificial-life study, where separate islands of organisms meet and evolve.",
+    "source": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7535201332618612736/",
+    "category": "personal"
+  },
+  {
     "id": "7533596991319146496",
     "title": "Sphere maps GPU clusters",
     "description": "Our Symbiocene team added Epoch AI’s GPU cluster data to Sphere, the AI infrastructure atlas led by Darren Zal.",
