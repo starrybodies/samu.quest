@@ -4,7 +4,7 @@
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
  <title>Samu Barnes · Projects, music &amp; collaborations</title>
- <meta name="description" content="Samuel Barnes on Salt Spring Island. Explore Sky, Kin, Fractalize and more. Book an AI session, astrology reading or intro call, or get in touch about working together.">
+ <meta name="description" content="Samuel Barnes on Salt Spring Island. Explore Five, Symbiogenesis, Sky and my research tools. Book an AI session, astrology reading or intro call, or get in touch about working together.">
  <meta name="theme-color" content="#f9f1ee">
  <link rel="canonical" href="https://samu.quest/">
  <meta property="og:type" content="website">
@@ -26,11 +26,12 @@
   } catch {}
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) page.classList.add('still');
  </script>
- <link rel="stylesheet" href="/assets/tide.css?v=rose-1">
- <script defer src="/assets/tide.js?v=rose-1"></script>
- <script defer src="/assets/light.js?v=rose-1"></script>
- <script defer src="/assets/easter-eggs.js?v=rose-1"></script>
- <script defer src="/assets/updates.js?v=island-1"></script>
+ <link rel="stylesheet" href="/assets/tide.css?v=current-1">
+ <script defer src="/assets/tide.js?v=current-1"></script>
+ <script defer src="/assets/currents.js?v=current-1"></script>
+ <script defer src="/assets/light.js?v=current-1"></script>
+ <script defer src="/assets/easter-eggs.js?v=current-1"></script>
+ <script defer src="/assets/updates.js?v=current-1"></script>
  <script defer src="/_vercel/insights/script.js"></script>
  <script defer src="https://noog.symbai.studio/portfolio-metrics.js"></script>
 </head>
@@ -69,7 +70,7 @@
  <nav class="wrap" aria-label="Main">
   <a class="brand" href="/"><img src="/assets/sun-rose.svg" width="42" height="42" alt="">samu.quest</a>
   <div id="nav">
-   <a href="#projects">Projects</a><a href="#offerings">Offerings</a><a href="#work">Experience</a><a href="#about">About</a><a href="#connect">Connect</a>
+   <a href="#projects">Projects</a><a href="#engineering">Research</a><a href="#offerings">Offerings</a><a href="#work">Experience</a><a href="#about">About</a><a href="#connect">Connect</a>
   </div>
   <div class="tools">
    <button id="theme" class="glass js-only" aria-label="Switch to dark mode" type="button"><svg aria-hidden="true"><use href="#i-sun"/></svg><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
@@ -92,6 +93,7 @@
     </svg>
    </div>
   </div>
+  <canvas id="wake" aria-hidden="true"></canvas>
   <div class="wrap intro">
    <div class="hello">
     <p class="place"><svg aria-hidden="true"><use href="#i-pin"/></svg> Salt Spring Island, BC</p>
@@ -139,6 +141,22 @@
   <span class="launch glass"><svg aria-hidden="true"><use href="#i-expand"/></svg></span>
  </a>
 </article>
+<article class="exhibit" id="five" data-id="five">
+ <a href="https://five.samu.quest/" data-preview aria-label="Open preview · Five" aria-describedby="info-five">
+  <div class="art"><img src="/images/tide/five.jpg" alt="A five made of luminous pink, gold and blue facets." width="720" height="420" loading="lazy" decoding="async"></div>
+  <div class="caption"><span>3D film</span><h3>Five</h3></div>
+  <p id="info-five">Walk through the dimensions with me. In the ninth, fractals of light pour down from above.</p>
+  <span class="launch glass"><svg aria-hidden="true"><use href="#i-expand"/></svg></span>
+ </a>
+</article>
+<article class="exhibit" id="symbiogenesis" data-id="symbiogenesis">
+ <a href="https://genesis.symbiocene.si/" data-preview aria-label="Open preview · Symbiogenesis" aria-describedby="info-symbiogenesis">
+  <div class="art"><img src="/images/tide/genesis.jpg" alt="A cluster of white cells with delicate branching filaments against black." width="720" height="420" loading="lazy" decoding="async"></div>
+  <div class="caption"><span>Artificial life</span><h3>Symbiogenesis</h3></div>
+  <p id="info-symbiogenesis">Each island evolves its own forms of life. Follow a colony of cells, a swimmer or a slime mold as the islands meet.</p>
+  <span class="launch glass"><svg aria-hidden="true"><use href="#i-expand"/></svg></span>
+ </a>
+</article>
 <article class="exhibit" data-id="kin">
  <a href="https://kin.symbiocene.si/" data-preview aria-label="Open preview · Kin" aria-describedby="info-kin">
   <div class="art"><img src="/images/tide/kin.webp" alt="A luminous, translucent marine creature with trailing tendrils." width="720" height="420" loading="lazy" decoding="async"></div>
@@ -147,19 +165,19 @@
   <span class="launch glass"><svg aria-hidden="true"><use href="#i-expand"/></svg></span>
  </a>
 </article>
+<article class="exhibit" data-id="chakra">
+ <a href="https://chakra.samu.quest/" data-preview aria-label="Open preview · Chakra" aria-describedby="info-chakra">
+  <div class="art"><img src="/images/tide/chakra.webp" alt="A seated figure surrounded by rings of intricate painted mandalas." width="720" height="420" loading="lazy" decoding="async"></div>
+  <div class="caption"><span>Interactive film</span><h3>Chakra</h3></div>
+  <p id="info-chakra">Travel through seven painted worlds of the subtle body. Follow the score or step off the path and play the landscape yourself.</p>
+  <span class="launch glass"><svg aria-hidden="true"><use href="#i-expand"/></svg></span>
+ </a>
+</article>
 <article class="exhibit" data-id="fractalize">
  <a href="/jams/fractalize/" data-preview aria-label="Open preview · Fractalize" aria-describedby="info-fractalize">
   <div class="art"><img src="/jams/fractalize/art/sleeve.webp" alt="A ribbon of prismatic glass folds back on itself." width="720" height="420" loading="lazy" decoding="async"></div>
   <div class="caption"><span>Sound design</span><h3>Fractalize</h3></div>
   <p id="info-fractalize">Hear a recording unfold into layers of its own harmonics. Switch back and forth between the original and the new arrangement.</p>
-  <span class="launch glass"><svg aria-hidden="true"><use href="#i-expand"/></svg></span>
- </a>
-</article>
-<article class="exhibit" data-id="chakra">
- <a href="https://chakra-samu.gaiaai.chatgpt.site/" data-preview aria-label="Open preview · Chakra" aria-describedby="info-chakra">
-  <div class="art"><img src="/images/tide/chakra.webp" alt="A seated figure surrounded by rings of intricate painted mandalas." width="720" height="420" loading="lazy" decoding="async"></div>
-  <div class="caption"><span>Interactive film</span><h3>Chakra</h3></div>
-  <p id="info-chakra">Travel through seven painted worlds of the subtle body. Follow the score or step off the path and play the landscape yourself.</p>
   <span class="launch glass"><svg aria-hidden="true"><use href="#i-expand"/></svg></span>
  </a>
 </article>
@@ -177,6 +195,14 @@
   <div class="caption"><span>Starry Bodies</span><h3>Zodiac Isles</h3></div>
   <p id="info-zodiac-isles">Walk the islands, befriend twelve guardians and bring the night sky back to the Star Garden. Sign in to save your journey.</p>
   <span class="launch glass"><svg aria-hidden="true"><use href="#i-game"/></svg></span>
+ </a>
+</article>
+<article class="exhibit" data-id="overshoot">
+ <a href="https://overshoot.gaiaai.xyz/" data-preview aria-label="Open preview · Overshoot" aria-describedby="info-overshoot">
+  <div class="art"><img src="/images/projects/overshoot.webp" alt="A luminous globe from the Overshoot atlas." width="720" height="420" loading="lazy" decoding="async"></div>
+  <div class="caption"><span>Material-flow atlas</span><h3>Overshoot</h3></div>
+  <p id="info-overshoot">Where did the copper in a wire come from? Follow a material through mines, ports, factories, and waste streams. The atlas keeps the sources and gaps in view.</p>
+  <span class="launch glass"><svg aria-hidden="true"><use href="#i-expand"/></svg></span>
  </a>
 </article>
 <article class="exhibit" data-id="chlorophilia">
@@ -212,6 +238,58 @@
    <a href="https://starrybodies.com/">Starry Bodies</a>
    <a href="/jams/" data-preview>Jam Sessions</a>
    <a id="cosmic-conference" href="https://cosmic.symbai.studio/">Cosmic Conference</a>
+  </div>
+ </section>
+
+ <section id="engineering" class="wrap" aria-labelledby="research-heading">
+  <div class="study-layout">
+   <div class="study-art">
+    <h2 id="research-heading">Software <em>&amp;</em> research</h2>
+    <canvas id="forms" aria-hidden="true"></canvas>
+   </div>
+   <div class="studies">
+    <!-- studies:start -->
+<article class="study" data-study="salish-sea">
+ <a href="https://www.symbiocene.si/sims/salish-sea/" aria-labelledby="title-salish-sea" aria-describedby="desc-salish-sea">
+  <span>Salish Sea shoreline model</span>
+  <h3 id="title-salish-sea">The coast in motion</h3>
+  <p id="desc-salish-sea">How much of a beach comes from the bluff above it? Change the length of the seawall and watch where the sediment goes.</p>
+ </a>
+</article>
+<article class="study" data-study="sphere">
+ <a href="https://sphere.symbiocene.si/" aria-labelledby="title-sphere" aria-describedby="desc-sphere">
+  <span>AI infrastructure atlas</span>
+  <h3 id="title-sphere">Sphere</h3>
+  <p id="desc-sphere">Find a data center near you and follow its public record. Darren Zal leads this atlas at Symbiocene.</p>
+ </a>
+</article>
+<article class="study" data-study="monitor">
+ <a href="https://monitor.symbai.studio/" aria-labelledby="title-monitor" aria-describedby="desc-monitor">
+  <span>AI benchmarks</span>
+  <h3 id="title-monitor">Symbai Monitor</h3>
+  <p id="desc-monitor">Does Claude answer differently at midnight? Compare speed and accuracy by hour, then read the answers behind the scores.</p>
+ </a>
+</article>
+<article class="study" data-study="reword">
+ <a href="https://reword.symbai.studio/" aria-labelledby="title-reword" aria-describedby="desc-reword">
+  <span>Open-source writing tool</span>
+  <h3 id="title-reword">Reword</h3>
+  <p id="desc-reword">Start with a few pieces you’ve written. Reword learns the rhythms and phrases you reach for, then helps edit your next draft in that voice.</p>
+ </a>
+</article>
+<article class="study" data-study="noog">
+ <a href="https://noog.symbai.studio/" aria-labelledby="title-noog" aria-describedby="desc-noog">
+  <span>Chrome extension</span>
+  <h3 id="title-noog">NOOG</h3>
+  <p id="desc-noog">Trade unwanted images in your feed for cats or landscapes. NOOG checks images on your device and lets you reveal any of them.</p>
+ </a>
+</article>
+<!-- studies:end -->
+   </div>
+  </div>
+  <div class="study-index">
+   <div class="work-links"><strong>More tools</strong><a href="https://atlas.symbai.studio/">Refinery Atlas</a><a href="https://gaias.symbai.studio/">gAIas</a><a href="https://unfurl.trade/">Unfurl</a><a href="https://github.com/starrybodies/overshoot">Overshoot source</a></div>
+   <div class="work-links"><strong>Publications</strong><a href="/encyclopedia-of-regeneration.html">Encyclopedia of Regeneration</a><a href="/gaian-times.html">The Gaian Times</a><a href="https://alchememes.vercel.app/">Alchememes</a></div>
   </div>
  </section>
 
@@ -302,23 +380,6 @@
    <p class="topic">I presented GAIA AI’s work on environmental intelligence and regenerative technology.</p>
    <a class="btn glass" data-talk href="https://www.youtube.com/watch?v=etqUCny5tCk&amp;t=4s"><svg aria-hidden="true"><use href="#i-play"/></svg>Watch the talk</a>
   </section>
-  <details id="engineering">
-   <summary>Software &amp; research<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
-   <div class="papers">
-    <section>
-     <h3>Overshoot</h3>
-     <p>Follow a material from a mine to a factory, a port and a waste stream. The atlas, its API and its AI tools all draw on the same records, including the dates and gaps in the evidence.</p>
-     <div class="work-links"><a href="https://overshoot.gaiaai.xyz/">Open the atlas</a><a href="https://github.com/starrybodies/overshoot">Source code</a></div>
-    </section>
-    <section>
-     <h3>GHG Calculator</h3>
-     <p>I built eight tools that let AI agents look up emissions factors, convert units and calculate greenhouse gas emissions. Each result includes the factor and source behind it.</p>
-     <div class="work-links"><a href="https://github.com/starrybodies/ghg-calculator">Source code</a></div>
-    </section>
-   </div>
-   <div class="work-links"><strong>More software</strong><a href="https://reword.symbai.studio/">Reword</a><a href="https://noog.symbai.studio/">NOOG</a><a href="https://gaias.symbai.studio/">gAIas</a><a href="https://unfurl.trade/">Unfurl</a></div>
-   <div class="work-links"><strong>Publications</strong><a href="/encyclopedia-of-regeneration.html">Encyclopedia of Regeneration</a><a href="/gaian-times.html">The Gaian Times</a><a href="https://alchememes.vercel.app/">Alchememes</a></div>
-  </details>
  </div>
  <div class="wrap feed" id="shipped-work">
   <details><summary>Latest releases<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
@@ -332,6 +393,7 @@
 </main>
 <footer id="connect">
  <div class="wrap">
+  <div class="sundown" aria-hidden="true"><div class="sun-disc"></div><div class="reflection"></div></div>
   <h2>Let’s connect</h2>
   <div class="contact">
    <a href="mailto:hi@samu.quest">hi@samu.quest</a>

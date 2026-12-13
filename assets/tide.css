@@ -40,7 +40,7 @@ nav,.tools,#nav,.brand,.actions,.place,.socials,.gallery-head,.views,.view-switc
 nav{height:var(--nav);justify-content:space-between;gap:1.25rem}
 .brand{gap:.55rem;font:600 clamp(1.4rem,1.86vw,2.05rem)/1 Bricolage,sans-serif;letter-spacing:-.058em}
 .brand img{width:1.6em;height:1.6em;transition:filter .5s}
-#nav{gap:clamp(1.6rem,2.85vw,3.75rem);font-size:clamp(1rem,1.15vw,1.23rem);letter-spacing:-.012em}
+#nav{gap:clamp(1rem,2.35vw,3rem);font-size:clamp(1rem,1.15vw,1.23rem);letter-spacing:-.012em}
 #nav a,.index-link,.more a,.footer-links a,.credit>a:last-child{position:relative;padding-block:.55rem}
 #nav a:after,.index-link:after,.more a:after,.footer-links a:after,.credit>a:last-child:after{content:"";position:absolute;bottom:.32rem;left:0;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
 .tools{gap:1.1rem}
@@ -185,7 +185,7 @@ html:has(dialog[open]){overflow:hidden}
  .btn:hover,.player button:hover,.contact button:hover{transform:translateY(-3px);box-shadow:0 8px 23px -10px #42375d77}
  #nav a:hover:after,.index-link:hover:after,.more a:hover:after,.credit>a:hover:after,.footer-links a:hover:after{transform:scaleX(1)}
  .socials a:hover{transform:translateY(-4px);color:#9861ba}
- .exhibit a:hover img{transform:scale(1.023)}
+ .exhibit a:hover img{transform:scale(1.045)}
  .exhibit a:hover .launch{background:#18132970}
  .rows a:hover{background:linear-gradient(90deg,transparent,var(--panel),transparent)}
  .rows a:hover .verb{border-color:currentColor}
@@ -316,9 +316,6 @@ html:has(dialog[open]){overflow:hidden}
 .hello .lead{animation-delay:.12s}
 .hello .actions{animation-delay:.2s}
 .hello .socials{animation-delay:.28s}
-@supports(animation-timeline:view()){
-  .rows a,.about figure{animation:surface linear backwards;animation-timeline:view();animation-range:entry 0% entry 25%}
-}
 @media(hover:hover) and (min-width:1060px){
  [data-mode=gallery] .caption{transition:transform .45s cubic-bezier(.2,.7,.3,1)}
  [data-mode=gallery] .exhibit p{width:88%;height:auto;clip-path:none;bottom:7%;left:6%;color:white;opacity:0;transform:translateY(12px);transition:opacity .3s,transform .4s;font-size:1rem;line-height:1.32;text-wrap:pretty}
@@ -376,15 +373,6 @@ html:has(dialog[open]){overflow:hidden}
 #un-talk h2{margin:.28em 0;font-size:clamp(2.4rem,4.5vw,5rem);text-wrap:balance}
 #un-talk .topic{font-size:clamp(1rem,1.24vw,1.3rem);max-width:min(46%,28em)}
 #un-talk a{margin-top:1.5rem;--panel:#3b304252;--edge:#fff8;--frost:#f8f2ff27}
-#engineering{border-block:1px solid var(--rule)}
-#engineering summary{font:400 clamp(2rem,3.25vw,3.5rem)/1.1 var(--face);letter-spacing:-.035em;padding:1.6rem 0}
-#engineering summary svg{width:1.5rem;height:1.5rem}
-#engineering[open]{padding-bottom:2.2rem}
-.papers{display:grid;grid-template-columns:1fr 1fr;gap:2rem 7%;padding:1.3rem 0 2.1rem}
-.papers h3{font-size:clamp(1.75rem,2.3vw,2.7rem)}
-.papers p{font-size:clamp(1rem,1.2vw,1.25rem);color:var(--copy);margin:1rem 0;text-wrap:pretty}
-#engineering>.work-links{margin-top:1rem}
-#engineering .work-links strong{min-width:8.5rem}
 @media(hover:hover){
  .companies a:hover .company{transform:translateY(-3px)}
  .work-links a:hover,.work-intro a:hover,.about .profile-link:hover{border-color:currentColor}
@@ -408,7 +396,7 @@ html:has(dialog[open]){overflow:hidden}
 .garden-canvas circle{fill:#fff6c5;stroke:none;filter:drop-shadow(0 0 6px #fff4ce)}
 .garden-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:.65rem}
 .secret-dialog .garden-count{margin-bottom:0}
-@media(min-width:901px) and (max-width:1100px){#nav{gap:1rem}nav{gap:.75rem}}
+@media(min-width:901px) and (max-width:1100px){#nav{gap:1.35vw;font-size:0.96rem}nav{gap:.6rem}.book{padding-inline:1em}.tools{gap:.5rem}}
 @media(max-width:1020px){
  .companies{grid-template-columns:1fr;gap:1.2rem;text-align:center}
 }
@@ -424,9 +412,88 @@ html:has(dialog[open]){overflow:hidden}
  .company img{height:1.45em;width:auto}
  .company img[src*="daylight"],.company img[src*="forta"]{height:1.16em}
  .companies a{gap:.3rem;font-size:clamp(.78rem,3.4vw,.93rem)}
- .papers{grid-template-columns:1fr}
- #engineering .work-links strong{width:100%}
  #un-talk{background:linear-gradient(0deg,#191421 25%,#191421f2 49%,#19142100 92%),url('/images/woven-light-960.webp') center 0/100% auto no-repeat,#191421;padding:35vw 1.6rem 1.75rem}
  #un-talk .topic{max-width:26rem}
  #un-talk p:first-child{font-size:.88rem;text-wrap:balance}
 }
+
+/* Through the shell. Keep the shimmer, photograph, hidden stars and the
+   non-WebGL version on the same focal point at all zoom levels. */
+.horizon{transform-origin:74% 53%}
+@media(max-width:700px){.horizon{transform-origin:108% 53%}}
+#wake{position:absolute;inset:0;pointer-events:none;z-index:-1;width:100%;height:100%}
+#projects{position:relative}
+#five .art{background:#15101a}
+#five .art img{object-fit:contain;mask-image:linear-gradient(transparent,#000 6%,#000 93%,transparent)}
+#symbiogenesis .art:after{background:linear-gradient(transparent 24%,#08051650 46%,#070513ef 100%)}
+[data-mode=gallery] #symbiogenesis h3{font-size:clamp(2rem,3.44vw,4.05rem)}
+[data-mode=list] #symbiogenesis h3{font-size:clamp(1.52rem,2.55vw,3.05rem)}
+[data-mode=gallery] .exhibit a{transform-origin:50% 86%}
+[data-mode=gallery] .art{inset:-5.5% -1px}
+[data-mode=gallery] .art:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(115deg,transparent 30%,#fff6dc29 45%,#ffeafa58 48%,#e9fdff28 52%,transparent 64%);transform:translateX(-110%);pointer-events:none}
+@media (hover:hover){
+ html:not(.still) [data-mode=gallery] .exhibit a:is(:hover,:focus-visible) .art:before{animation:polish .98s cubic-bezier(.2,.56,.28,1) both}
+ .exhibit a:hover .launch{transform:scale(1.09)}
+}
+@keyframes polish{to{transform:translateX(110%)}}
+@media (min-width:1060px) and (max-width:1170px){
+ [data-mode=gallery] .exhibit p{font-size:.96rem}
+ [data-mode=gallery] .exhibit .launch{width:2.3rem;height:2.3rem;top:.7rem;right:.7rem}
+}
+@media(max-width:700px){
+ [data-mode=gallery] #symbiogenesis h3{font-size:clamp(2.05rem,10vw,2.7rem)}
+ .gallery-head h2{font-size:clamp(2rem,8.7vw,3.25rem)}
+}
+
+/* An illustration for each study, drawn on the same continuous sheet. */
+#engineering{padding-top:clamp(2.5rem,5.2vw,6rem);--accent:#8052a3}
+[data-theme=dark] #engineering{--accent:#efbaff}
+.study-layout{display:grid;grid-template-columns:47% 47%;justify-content:space-between;align-items:start}
+.study-art{position:sticky;top:clamp(2rem,14svh,10rem);align-self:start}
+.study-art h2{font-size:clamp(2.55rem,4.85vw,5.2rem);line-height:1.1}
+.study-art em{color:var(--accent);font-style:normal}
+#forms{display:block;width:110%;height:auto;aspect-ratio:1.42;max-height:60svh;margin:1rem -5% 0;pointer-events:none}
+html:not(.js) #forms{display:none}
+.study a{display:block;position:relative;border-top:1px solid var(--rule);padding:clamp(1.45rem,2.25vw,2.9rem) 0}
+.study a:before{content:"";display:block;position:absolute;inset:-1px 0 auto;height:1px;transform:scaleX(0);transform-origin:left;transition:transform .65s cubic-bezier(.17,.6,.25,1);background:linear-gradient(90deg,#ee8f49,#cd6a91,#8d6ae3,#4f98b9,transparent)}
+.study.active a:before,.study a:focus-visible:before{transform:none}
+.study span{color:var(--muted);font-size:clamp(.9rem,1.06vw,1.12rem);transition:color .4s}
+.study.active span{color:var(--accent)}
+.study h3{font-size:clamp(2.2rem,3.2vw,3.6rem);margin:.18em 0 .25em;line-height:1.05;width:max-content;max-width:100%;background:linear-gradient(currentColor,currentColor) left bottom / 0 1px no-repeat;transition:background-size .4s}
+.study a:is(:hover,:focus-visible) h3{background-size:100% 1px}
+.study p{font-size:clamp(1.025rem,1.3vw,1.36rem);max-width:32em;color:var(--copy);text-wrap:pretty}
+.study-index{border-top:1px solid var(--rule);padding-top:1.9rem;display:grid;gap:1rem;font-size:clamp(1rem,1.14vw,1.25rem)}
+.study-index strong{min-width:8rem}
+@media(max-width:760px){
+ .study-layout{display:block}
+ .study-art{top:-1px;z-index:1;background:linear-gradient(var(--base) 85%,transparent);margin:0 calc(-1 * var(--pad));padding:1rem var(--pad) 1.5rem;pointer-events:none}
+ .study-art h2{font-size:clamp(2.04rem,9.1vw,3.2rem)}
+ #forms{width:100%;height:clamp(8.25rem,22svh,14rem);margin:0}
+ .study a{padding:1.45rem 0}
+ .study{scroll-margin-top:calc(22svh + 6rem)}
+ .study h3{font-size:2.15rem}
+ .study-index strong{width:100%}
+ html.still .study-art,html:not(.js) .study-art{position:relative}
+}
+@media(max-height:520px){.study-art{position:relative}}
+@media(min-width:761px) and (max-width:900px){[data-mode=list] #symbiogenesis h3{font-size:1.4rem}}
+/* The sea returns to the horizon at the last scroll. */
+footer:before{inset:-12%;opacity:.32}
+.sundown{position:absolute;right:4%;width:45%;height:100%;top:0;z-index:-1;pointer-events:none;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 25%,#000 76%,transparent)}
+.sun-disc,.reflection{position:absolute;left:50%;translate:-50% 0;width:min(49%,21rem);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#fffef7 18%,#ffdfae 45%,#ffb6aa 65%,#cdb8fc);box-shadow:0 0 40px 12px #fff9e89e,0 0 116px 42px #ffbd8252;bottom:calc(67% - min(4vw,5rem))}
+.sundown:before{content:"";position:absolute;inset:33% 0 0;background:linear-gradient(var(--warm),transparent 80%);border-top:1px solid #fffbf4;z-index:1}
+.reflection{top:33%;height:46%;border-radius:0 0 50% 50%;width:64%;z-index:2;background:radial-gradient(ellipse at 50% 0,#fffbed 8%,#ffd8b78c 38%,transparent 70%);box-shadow:none;mask-image:repeating-linear-gradient(#000 0 2px,transparent 3px 7px);animation:ebb 8s ease-in-out infinite alternate}
+[data-theme=dark] .sun-disc{background:linear-gradient(135deg,#fff6f1 18%,#eed7fa 45%,#d5b5fe 65%,#baa0d7);box-shadow:0 0 32px 2px #f4eeff60,0 0 125px 48px #c899f050}
+[data-theme=dark] .sundown:before{background:linear-gradient(#3c314b,transparent 80%)}
+[data-theme=dark] .reflection{opacity:.44}
+@keyframes ebb{to{transform:scaleX(.82) scaleY(1.08);mask-position:0 7px}}
+@media(max-width:700px){
+ .sundown{right:-9%;width:61%;height:24rem}
+ .sun-disc{bottom:62%}
+ .sundown:before{top:38%}
+ .reflection{top:38%}
+ .sundown{opacity:.58}
+ [data-theme=dark] .sundown{opacity:.34}
+}
+html:not(.still) dialog[open]{animation:open-glass .45s cubic-bezier(.2,.74,.25,1)}
+@keyframes open-glass{from{opacity:0;transform:translateY(1.7rem) scale(.965)}}

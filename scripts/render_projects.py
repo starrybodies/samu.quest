@@ -42,7 +42,8 @@ def featured(project):
     info = 'data-preview' if project["id"] != "zodiac-isles" else 'target="_blank" rel="noopener"'
     symbol = 'expand' if info == 'data-preview' else 'game'
     hint = 'Open preview' if info == 'data-preview' else 'Play on Starry Bodies'
-    return f'''<article class="exhibit" data-id="{project["id"]}">
+    anchor = f' id="{project["id"]}"' if project["id"] in ("five", "symbiogenesis") else ""
+    return f'''<article class="exhibit"{anchor} data-id="{project["id"]}">
  <a href="{escape(project["url"])}" {info} aria-label="{hint} · {escape(project["title"])}" aria-describedby="info-{project["id"]}">
   <div class="art">{art(project)}</div>
   <div class="caption"><span>{escape(project["kind"])}</span><h3>{escape(project["title"])}</h3></div>
@@ -50,6 +51,16 @@ def featured(project):
   <span class="launch glass"><svg aria-hidden="true"><use href="#i-{symbol}"/></svg></span>
  </a>
 </article>'''
+
+def research(project):
+    return f'''<article class="study" data-study="{project['id']}">
+ <a href="{escape(project['url'])}" aria-labelledby="title-{project['id']}" aria-describedby="desc-{project['id']}">
+  <span>{escape(project['kind'])}</span>
+  <h3 id="title-{project['id']}">{escape(project['title'])}</h3>
+  <p id="desc-{project['id']}">{escape(project['summary'])}</p>
+ </a>
+</article>'''
+
 
 def record(project):
     place = project["place"]
@@ -90,6 +101,7 @@ if __name__ == "__main__":
         if p["place"] not in PLACES or (p.get("image") and not (ROOT / p["image"].lstrip("/")).is_file()):
             raise ValueError(p["id"])
     replace_region("index.html", "featured", (featured(PROJECTS[key]) for key in DATA["featured"]))
+    replace_region("index.html", "studies", (research(PROJECTS[key]) for key in DATA["research"]))
     replace_region("projects/index.html", "catalog", map(record, PROJECTS.values()))
     replace_region("projects/index.html", "filters", (
         f'<button type="button" data-filter="{p["id"]}" aria-pressed="false">{escape(p["category"])}</button>'

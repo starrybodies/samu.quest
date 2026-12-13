@@ -45,12 +45,34 @@
   ],
   "projects": [
     {
+      "id": "five",
+      "place": "observatory",
+      "title": "Five",
+      "kind": "3D film",
+      "summary": "Walk through the dimensions with me. In the ninth, fractals of light pour down from above.",
+      "url": "https://five.samu.quest/",
+      "action": "Enter the film",
+      "image": "/images/tide/five.jpg",
+      "alt": "A five made of luminous pink, gold and blue facets."
+    },
+    {
+      "id": "symbiogenesis",
+      "place": "field-station",
+      "title": "Symbiogenesis",
+      "kind": "Artificial life",
+      "summary": "Each island evolves its own forms of life. Follow a colony of cells, a swimmer or a slime mold as the islands meet.",
+      "url": "https://genesis.symbiocene.si/",
+      "action": "Watch a world evolve",
+      "image": "/images/tide/genesis.jpg",
+      "alt": "A cluster of white cells with delicate branching filaments against black."
+    },
+    {
       "id": "chakra",
       "place": "observatory",
       "title": "Chakra",
       "kind": "Interactive film",
       "summary": "Travel through seven painted worlds of the subtle body. Follow the score or step off the path and play the landscape yourself.",
-      "url": "https://chakra-samu.gaiaai.chatgpt.site/",
+      "url": "https://chakra.samu.quest/",
       "action": "Begin the journey",
       "image": "/images/tide/chakra.webp",
       "alt": "A seated figure surrounded by rings of intricate painted mandalas."
@@ -89,6 +111,35 @@
       "alt": "A ribbon of prismatic glass folds back on itself."
     },
     {
+      "id": "sphere",
+      "place": "field-station",
+      "title": "Sphere",
+      "kind": "AI infrastructure atlas",
+      "summary": "Find a data center near you and follow its public record. Darren Zal leads this atlas at Symbiocene.",
+      "url": "https://sphere.symbiocene.si/",
+      "action": "Explore the atlas",
+      "image": "/images/tide/sphere.jpg",
+      "alt": "A globe showing clusters of data centers across North America."
+    },
+    {
+      "id": "monitor",
+      "place": "workshop",
+      "title": "Symbai Monitor",
+      "kind": "AI benchmarks",
+      "summary": "Does Claude answer differently at midnight? Compare speed and accuracy by hour, then read the answers behind the scores.",
+      "url": "https://monitor.symbai.studio/",
+      "action": "See the results"
+    },
+    {
+      "id": "salish-sea",
+      "place": "field-station",
+      "title": "The coast in motion",
+      "kind": "Salish Sea shoreline model",
+      "summary": "How much of a beach comes from the bluff above it? Change the length of the seawall and watch where the sediment goes.",
+      "url": "https://www.symbiocene.si/sims/salish-sea/",
+      "action": "Run the model"
+    },
+    {
       "id": "chlorophilia",
       "place": "library",
       "title": "Chlorophilia",
@@ -120,6 +171,15 @@
       "action": "Listen to the jams",
       "image": "/jams/assets/prismatic-wave.webp",
       "alt": "A glass ribbon throwing rainbow light."
+    },
+    {
+      "id": "protopia",
+      "place": "field-station",
+      "title": "Protopia",
+      "kind": "A film in text",
+      "summary": "Rain falls on a city drawn in letters. A new form of life appears as the city changes around it, set to Burial’s “Archangel.”",
+      "url": "https://protopia.symbiocene.si/",
+      "action": "Watch Protopia"
     },
     {
       "id": "utopia",
@@ -172,8 +232,8 @@
       "alt": "An aerial view from the Gowanus stormwater simulation.",
       "related": [
         [
-          "Salish Sea shoreline study",
-          "https://symbiocene.si/sims/salish-sea/"
+          "All four studies",
+          "https://www.symbiocene.si/sims/"
         ],
         [
           "Gowanus stormwater study",
@@ -197,7 +257,7 @@
       "place": "workshop",
       "title": "Reword",
       "kind": "Open-source writing tool",
-      "summary": "Give Reword a few pieces you love writing. It learns what makes them yours and brings that voice to a letter, a post, or the next draft.",
+      "summary": "Start with a few pieces you’ve written. Reword learns the rhythms and phrases you reach for, then helps edit your next draft in that voice.",
       "url": "https://reword.symbai.studio/",
       "action": "Try Reword",
       "image": "/images/projects/reword.webp",
@@ -218,7 +278,13 @@
       "url": "https://overshoot.gaiaai.xyz/",
       "action": "Trace a material",
       "image": "/images/projects/overshoot.webp",
-      "alt": "A luminous globe from the Overshoot atlas."
+      "alt": "A luminous globe from the Overshoot atlas.",
+      "related": [
+        [
+          "Source code",
+          "https://github.com/starrybodies/overshoot"
+        ]
+      ]
     },
     {
       "id": "white-tara",
@@ -305,7 +371,7 @@
       "place": "workshop",
       "title": "NOOG",
       "kind": "Chrome extension",
-      "summary": "Replace the parts of a feed you didn’t come for with cats, nature, or a little quiet. The image checks run on your device, and you can reveal what they cover.",
+      "summary": "Trade unwanted images in your feed for cats or landscapes. NOOG checks images on your device and lets you reveal any of them.",
       "url": "https://noog.symbai.studio/",
       "action": "See the extension",
       "image": "/images/projects/noog.webp",
@@ -482,13 +548,23 @@
   ],
   "featured": [
     "sky",
+    "five",
+    "symbiogenesis",
     "kin",
-    "fractalize",
     "chakra",
+    "fractalize",
     "sway",
     "zodiac-isles",
+    "overshoot",
     "chlorophilia",
     "white-tara",
     "utopia"
+  ],
+  "research": [
+    "salish-sea",
+    "sphere",
+    "monitor",
+    "reword",
+    "noog"
   ]
 }
