@@ -6,7 +6,7 @@
   const all = s => Array.from(document.querySelectorAll(s));
   const html = document.documentElement, hero = $('.hero'), horizon = $('.horizon');
   const grid = $('.exhibits'), cards = all('.exhibit'), studies = all('.study');
-  const fold = $('.study-layout'), panel = $('.study-art'), foot = $('footer');
+  const fold = $('.study-layout'), foot = $('footer');
   const wake = $('#wake'), forms = $('#forms'), sun = $('.sun-disc');
   const ctx = wake.getContext('2d'), pen = forms.getContext('2d');
   if (!ctx || !pen || !window.ResizeObserver || !window.IntersectionObserver) return;
@@ -123,7 +123,7 @@
     reword(out,u,v,t){
       const a=PI*(1.17*u+.105*v+.067*sin(t*.67));
       const radius=.63+v*.20;
-      out[0]=1.15*sin(a)+.11*v;out[1]=radius*sin(2*a+.32)+.13*cos(a+t*.72);out[2]=radius*cos(a);
+      out[0]=1.15*sin(a)+.11*v;out[1]=radius*.8*sin(2*a+.32)+.1*cos(a+t*.72);out[2]=radius*cos(a);
     },
     noog(out,u,v,t){
       const a=u*PI, r=.64+.157*cos(a*7+t*.44+v*1.64)+v*.122;
@@ -136,7 +136,7 @@
     const w=forms.clientWidth,h=forms.clientHeight;
     pen.clearRect(0,0,w,h);
     const t=still()?0:clock, m=min(shape,meshes.length-1), a=Math.floor(m), b=min(a+1,meshes.length-1), f=smooth(m-a);
-    const span=min(w*.324,h*.47);
+    const span=min(w*.304,h*.437);
     const yaw=.17*sin(t*.41)+mx*.24,pitch=.12*cos(t*.35)+my*.21;
     const c=cos(yaw),s=sin(yaw),d=cos(pitch),r=sin(pitch);
     const n=phone.matches?32:48, steps=phone.matches?95:141;
@@ -180,8 +180,11 @@
       const y=height*(phone.matches?.57:.47);
       const centers=studies.map(item=>{const box=item.getBoundingClientRect();return box.top+box.height*.5});
       goal=0;
-      for(let i=1;i<centers.length;i++) goal+=clamp((y-centers[i-1])/(centers[i]-centers[i-1]));
-      if(chosen!==null) goal=chosen;
+      for(let i=1;i<centers.length;i++){
+        const fraction=(y-centers[i-1])/(centers[i]-centers[i-1]);
+        goal+=smooth(clamp((fraction-.22)/.56));
+      }
+      if(chosen!==null && abs(centers[chosen]-y)<height*.55)goal=chosen;
       const nearest=Math.round(goal);
       if(nearest!==active)studies.forEach((study,i)=>study.classList.toggle('active',i===nearest));
       active=nearest;
@@ -206,7 +209,8 @@
         link.style.transform=entry<.001?'':'perspective(1050px) translateY('+(entry*26)+'px) rotateX('+(entry*10)+'deg) rotateZ('+(bank*entry*2.6)+'deg) scale('+(1-entry*.055)+')';
         art.style.translate='0 '+((.5-pos)*8).toFixed(2)+'%';
       }else{
-        const amount=1-smooth(clamp((height-box.top+5)/min(170,height*.28)));
+        const shift=parseFloat(el.style.translate.split(' ')[1])||0;
+        const amount=1-smooth(clamp((height-box.top+shift+5)/min(170,height*.28)));
         const item=el.matches('.about figure')?el.firstElementChild.firstElementChild:el;
         if(el.matches('.about figure')){
           item.style.scale=(1-.075*amount).toFixed(3);
