@@ -75,7 +75,7 @@
     for(let i=0;i<29;i++){
       const k=i/28-.5, rate=k*2.3+t;
       const reach=(.57+strength*.48)*beyond;
-      ctx.globalAlpha=(.066+strength*.18)*(1.1-abs(k));
+      ctx.globalAlpha=(.085+strength*.28)*(1.1-abs(k));
       ctx.lineWidth=i%7===0?1.45:.64;
       ctx.beginPath();
       ctx.moveTo(center,y);
@@ -130,7 +130,7 @@
       out[0]=r*cos(a);out[1]=r*sin(a);out[2]=.32*sin(7*a+v*2+t*.44)+.23*v;
     }
   };
-  const meshes=studies.map(s=>surfaces[s.dataset.study]);
+  const meshes=studies.map(s=>surfaces[s.dataset.study] || surfaces['salish-sea']);
   const start=[], end=[];
   function drawForm(){
     const w=forms.clientWidth,h=forms.clientHeight;
@@ -176,7 +176,7 @@
     const rects=Array.from(visible,el=>[el,el.getBoundingClientRect()]);
     const bottom=foot.getBoundingClientRect();
     const end=clamp((height-bottom.top)/min(height,bottom.height));
-    if(formOn){
+    if(formOn && !still()){
       const y=height*(phone.matches?.57:.47);
       const centers=studies.map(item=>{const box=item.getBoundingClientRect();return box.top+box.height*.5});
       goal=0;
@@ -250,7 +250,9 @@
       for(const el of apertures){el.style.opacity=el.style.translate=''}
       const portrait=$('.about figure img');portrait.style.scale=portrait.style.rotate='';
       for(const el of cards){el.firstElementChild.style.transform='';el.querySelector('.art').style.translate=''}
-      tx=ty=mx=my=shape=0;
+      tx=ty=mx=my=shape=goal=0;
+      active=-1;
+      studies.forEach(s=>s.classList.remove('active'));
     }
     size();
   }

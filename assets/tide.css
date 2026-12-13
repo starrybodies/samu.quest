@@ -424,7 +424,7 @@ html:has(dialog[open]){overflow:hidden}
 #wake{position:absolute;inset:0;pointer-events:none;z-index:-1;width:100%;height:100%}
 #projects{position:relative}
 #five .art{background:#15101a}
-#five .art img{object-fit:contain;mask-image:linear-gradient(transparent,#000 6%,#000 93%,transparent)}
+#five .art img{object-fit:contain;mask-image:linear-gradient(transparent 15%,#000 22%,#000 78%,transparent 85%)}
 #symbiogenesis .art:after{background:linear-gradient(transparent 24%,#08051650 46%,#070513ef 100%)}
 [data-mode=gallery] #symbiogenesis h3{font-size:clamp(2rem,3.44vw,4.05rem)}
 [data-mode=list] #symbiogenesis h3{font-size:clamp(1.52rem,2.55vw,3.05rem)}
@@ -461,6 +461,7 @@ html:not(.js) #forms{display:none}
 .study.active span{color:var(--accent)}
 .study h3{font-size:clamp(2.2rem,3.2vw,3.6rem);margin:.18em 0 .25em;line-height:1.05;width:max-content;max-width:100%;background:linear-gradient(currentColor,currentColor) left bottom / 0 1px no-repeat;transition:background-size .4s}
 .study a:is(:hover,:focus-visible) h3{background-size:100% 1px}
+@media(hover:none){.study h3{background-image:linear-gradient(var(--rule),var(--rule));background-size:100% 1px}}
 .study p{font-size:clamp(1.025rem,1.3vw,1.36rem);max-width:32em;color:var(--copy);text-wrap:pretty}
 .study-index{border-top:1px solid var(--rule);padding-top:1.9rem;display:grid;gap:1rem;font-size:clamp(1rem,1.14vw,1.25rem)}
 .study-index strong{min-width:8rem}

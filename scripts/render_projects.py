@@ -39,9 +39,13 @@ def art(project):
     return icon(project["place"])
 
 def featured(project):
-    info = 'data-preview' if project["id"] != "zodiac-isles" else 'target="_blank" rel="noopener"'
-    symbol = 'expand' if info == 'data-preview' else 'game'
-    hint = 'Open preview' if info == 'data-preview' else 'Play on Starry Bodies'
+    # These experiences need their own browsing context.
+    standalone = {
+        "zodiac-isles": ("game", "Play on Starry Bodies"),
+        "symbiogenesis": ("compass", "Explore in a new tab"),
+    }
+    symbol, hint = standalone.get(project["id"], ("expand", "Open preview"))
+    info = 'target="_blank" rel="noopener"' if project["id"] in standalone else 'data-preview'
     anchor = f' id="{project["id"]}"' if project["id"] in ("five", "symbiogenesis") else ""
     return f'''<article class="exhibit"{anchor} data-id="{project["id"]}">
  <a href="{escape(project["url"])}" {info} aria-label="{hint} · {escape(project["title"])}" aria-describedby="info-{project["id"]}">
