@@ -127,14 +127,14 @@ h1{font-size:clamp(5rem,8.5vw,9.7rem);letter-spacing:-.039em;word-spacing:.02em;
 .more span{color:var(--muted)}
 .block{padding-top:clamp(4rem,7vw,8rem)}
 .section-title{padding-bottom:2.25rem}
-.section-title img{width:clamp(3rem,5vw,5.5rem);height:auto}
+.section-title img{height:auto;width:clamp(3rem,5vw,5.5rem)}
 .rows a{display:grid;align-items:center;grid-template-columns:auto 28% 1fr 17%;gap:2.2%;padding:clamp(1.3rem,2.3vw,2.8rem) 0;border-top:1px solid var(--rule);transition:background .4s}
 .rows p,.jobs p,[data-mode=list] p{font-size:clamp(1rem,1.21vw,1.23rem);max-width:32em;line-height:1.47;text-wrap:pretty}
 .seal{height:clamp(3rem,4.4vw,4.6rem);aspect-ratio:1;display:grid;place-items:center}
 .seal svg{width:47%;height:47%;stroke-width:1.4}
 .verb{font-size:clamp(1rem,1.18vw,1.35rem);justify-self:end;border-bottom:1px solid var(--rule)}
 .about{display:grid;grid-template-columns:.82fr 1fr;gap:8%;align-items:center;border-top:1px solid var(--rule)}
-.about img{width:100%;aspect-ratio:1/1.06;object-fit:cover;object-position:center;border-radius:50% 50% 1.25rem 1.25rem}
+.about img{width:100%;height:auto;aspect-ratio:1/1.11;object-fit:cover;object-position:50% 44%;border-radius:50% 50% 1.25rem 1.25rem}
 .about p{font-size:clamp(1.125rem,1.47vw,1.65rem);letter-spacing:-.015em;margin-top:1.2em;max-width:31em}
 .experience{padding:clamp(4.4rem,8vw,9rem) 0 3rem;display:grid;grid-template-columns:32% 1fr}
 summary{display:flex;align-items:center;cursor:pointer;list-style:none;gap:1rem}
@@ -198,7 +198,7 @@ html:has(dialog[open]){overflow:hidden}
  .intro{padding:3rem 0 4rem;min-height:29rem}
  .horizon{width:94%;height:88%;right:-5%}
  .lead{width:89%;max-width:19em}
- .btn{padding:0 1.2em}
+ .btn{padding:0 1.12em}
  .rows a{grid-template-columns:auto 27% 1fr 19%}
  .about{gap:5%}
  .about img{aspect-ratio:.75}
@@ -212,7 +212,7 @@ html:has(dialog[open]){overflow:hidden}
  #nav{position:absolute;top:90%;right:var(--pad);padding:1rem 1.6rem;min-width:14rem;background:var(--base);border:1px solid var(--edge);box-shadow:0 1rem 4rem #1914332b;border-radius:1.5rem;flex-direction:column;align-items:stretch;gap:.2rem}
  .js #nav:not(.open){display:none}
  .intro{min-height:26rem}
- .horizon{height:78%;right:-6%;width:92%}
+ .horizon{height:78%;right:-4.3%;width:90%}
  .lead{font-size:1.07rem;max-width:18.3em;width:80%}
  .hello{width:57%}
  h1{font-size:9.2vw}
@@ -226,7 +226,7 @@ html:has(dialog[open]){overflow:hidden}
  .experience{display:block}
  .experience h2{margin-bottom:2rem}
  .about{grid-template-columns:35% 1fr}
- .about img{aspect-ratio:.6}
+ .about img{aspect-ratio:.72}
  .feed section>div{grid-template-columns:1fr 1fr}
 }
 @media(max-width:700px){
@@ -279,7 +279,7 @@ html:has(dialog[open]){overflow:hidden}
  .rows h3{margin-top:.16rem}
  .verb{justify-self:start;grid-column:2;grid-row:3;font-weight:600;font-size:.95rem}
  .about{display:flex;flex-direction:column;gap:2rem}
- .about img{aspect-ratio:1.1;border-radius:48% 48% 1rem 1rem}
+ .about img{aspect-ratio:1.02;border-radius:48% 48% 1rem 1rem}
  .jobs summary{gap:.5rem}
  .jobs strong{flex-basis:37%}
  .feed section>div{display:block}
@@ -329,7 +329,7 @@ html:has(dialog[open]){overflow:hidden}
 }
 @media(min-width:701px) and (max-width:790px){
  .hello .btn{padding-inline:.85em;font-size:.88rem}
- .horizon{right:-7%;width:89%;height:73%}
+ .horizon{right:-3.9%;width:86%;height:73%}
  .intro{padding-bottom:3.5rem}
 }
 @media(max-width:700px){
@@ -338,3 +338,16 @@ html:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:354px){.actions .btn svg{display:none}.brand{font-size:1.04rem}}
 @media(min-width:901px) and (max-width:965px){#nav{gap:1rem}.tools{gap:.55rem}.brand{font-size:1.35rem}}
+
+@media(max-width:700px){
+ .about figure{width:100%}
+ .about img{max-height:35rem}
+ .viewer-head a{flex:none}
+ .viewer-head button{flex:none}
+}
+@media(max-width:900px){
+ html:not(.js) nav{height:auto;flex-wrap:wrap;padding:1rem 0}
+ html:not(.js) #nav{order:3;position:static;flex-direction:row;flex-wrap:wrap;justify-content:space-between;width:100%;padding:0;background:none;border:0;box-shadow:none}
+ html:not(.js) #nav a{font-size:.9375rem}
+ html:not(.js) .hero{margin-top:0;padding-top:0}
+}
