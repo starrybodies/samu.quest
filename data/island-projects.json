@@ -45,6 +45,17 @@
   ],
   "projects": [
     {
+      "id": "chakra",
+      "place": "observatory",
+      "title": "Chakra",
+      "kind": "Interactive film",
+      "summary": "Travel through seven painted worlds of the subtle body. Follow the score or step off the path and play the landscape yourself.",
+      "url": "https://chakra-samu.gaiaai.chatgpt.site/",
+      "action": "Begin the journey",
+      "image": "/images/tide/chakra.webp",
+      "alt": "A seated figure surrounded by rings of intricate painted mandalas."
+    },
+    {
       "id": "sky",
       "place": "observatory",
       "title": "Sky",
@@ -114,7 +125,7 @@
       "id": "utopia",
       "place": "field-station",
       "title": "Utopia",
-      "kind": "Symbiocene",
+      "kind": "A film in text",
       "summary": "Follow a seed through a tidal forest city over the course of a day in this film drawn in text.",
       "url": "https://utopia.symbiocene.si/",
       "action": "Watch Utopia",
@@ -212,9 +223,9 @@
     {
       "id": "white-tara",
       "place": "glasshouse",
-      "title": "White Tara Tea & Botanicals",
-      "kind": "Botanicals & interactive altar",
-      "summary": "Mackenzie and I make tea and botanical extracts on Salt Spring. Our online tea house takes the form of an altar with incense, a prayer wheel, and objects you can pick up.",
+      "title": "White Tara",
+      "kind": "Tea & botanicals",
+      "summary": "Mackenzie and I make botanical blends on Salt Spring. Visit our online altar, turn the prayer wheel and explore the tinctures.",
       "url": "https://whitetaratea.com/",
       "action": "Visit the altar",
       "image": "/images/projects/white-tara.webp",
@@ -473,8 +484,11 @@
     "sky",
     "kin",
     "fractalize",
-    "chlorophilia",
+    "chakra",
     "sway",
-    "zodiac-isles"
+    "zodiac-isles",
+    "chlorophilia",
+    "white-tara",
+    "utopia"
   ]
 }

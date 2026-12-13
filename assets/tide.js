@@ -87,6 +87,10 @@
     const frame = document.createElement('iframe');
     frame.title = title;
     frame.allow = 'fullscreen; autoplay';
+    if(link.origin==='https://starrybodies.com' && link.pathname==='/sky') {
+      // Let Sky request its own browser permissions after the visitor opens it.
+      frame.allow += '; geolocation https://starrybodies.com; accelerometer https://starrybodies.com; gyroscope https://starrybodies.com; magnetometer https://starrybodies.com';
+    }
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.src = set ? 'https://w.soundcloud.com/player/?url='+encodeURIComponent(link.href)+'&auto_play=false&visual=true&hide_related=true' : link.href;
     $('#project-name').textContent = title;
@@ -127,3 +131,13 @@
   window.addEventListener('hashchange',followHash);
   followHash();
 })();
+
+// Make room for the exact number of lines in each card, even at larger text sizes.
+if (window.ResizeObserver) {
+  const captions = new ResizeObserver(entries => {
+    for (const {target,contentRect} of entries) {
+      target.parentElement.style.setProperty('--lift', (contentRect.height+8)+'px');
+    }
+  });
+  document.querySelectorAll('.exhibit p').forEach(summary => captions.observe(summary));
+}
