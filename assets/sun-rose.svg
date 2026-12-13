@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+ <title>Sun Rose · Samu Barnes</title>
+ <defs>
+  <linearGradient id="current" x1="14" y1="83" x2="86" y2="29" gradientUnits="userSpaceOnUse">
+   <stop stop-color="#269c9e"/><stop offset=".25" stop-color="#5188ca"/><stop offset=".48" stop-color="#8865b7"/><stop offset=".75" stop-color="#d96184"/><stop offset="1" stop-color="#e5804c"/>
+  </linearGradient>
+  <linearGradient id="amber" x1="50" x2="50" y1="3" y2="48" gradientUnits="userSpaceOnUse">
+   <stop stop-color="#f5a641"/><stop offset="1" stop-color="#e05364"/>
+  </linearGradient>
+ </defs>
+ <g fill="url(#amber)">
+  <path d="M36 36a15 15 0 0 1 29-5c-7-1-21 1-29 5Z"/>
+  <path d="M51 18Q45 12 52 0Q52 8 55 12Q55 16 51 18ZM40 21Q34 19 33 6Q35 10 42 15Q44 18 40 21ZM32 28Q23 29 16 17Q21 21 30 22Q34 23 32 28ZM29 34Q25 41 5 35Q14 35 21 31Q26 29 29 34ZM62 19Q59 13 72 5Q67 11 67 16Q66 19 62 19ZM71 26Q70 20 86 16Q82 18 78 24Q76 27 71 26Z"/>
+ </g>
+ <path fill="url(#current)" d="M95 32C76 29 25 35 23 51c-2 14 38 15 37 24-1 7-28 9-51 0 20 20 66 20 69 0 2-13-39-17-39-24 0-6 34-16 56-19Z"/>
+ <path fill="url(#current)" d="M18 60Q4 55 2 43Q9 49 17 46Q13 51 18 60ZM5 63C19 69 27 60 47 74Q21 76 5 63ZM76 60Q67 54 49 50Q59 44 81 44Q70 46 66 49Q73 52 76 60ZM30 91c18 3 44 4 53-17-2 21-31 27-53 17Z"/>
+ <path fill="#d98647" d="M88 41c0 8 2 11 9 12-7 1-9 3-9 11-1-8-3-10-10-11 7-1 9-4 10-12Z"/>
+</svg>

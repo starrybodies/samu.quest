@@ -74,7 +74,7 @@
       leaf.setAttribute('cy', point.y);
       leaf.setAttribute('r', 4);
       svg.append(branch, leaf);
-      if (!preference.matches) {
+      if (!preference.matches && !document.documentElement.classList.contains('still')) {
         const length = branch.getTotalLength();
         branch.animate([{ strokeDasharray: String(length), strokeDashoffset: length }, { strokeDasharray: String(length), strokeDashoffset: 0 }], { duration: 400, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
       }

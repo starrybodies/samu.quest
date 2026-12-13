@@ -9,7 +9,7 @@
     const switchLabel = dark ? 'Switch to light mode' : 'Switch to dark mode';
     $('#theme').setAttribute('aria-label', switchLabel);
     $('#theme').title = switchLabel;
-    $('meta[name="theme-color"]').content = dark ? '#0a0b1e' : '#f9f1ee';
+    $('meta[name="theme-color"]').content = dark ? '#171326' : '#f9f1ee';
     $('#motion').title = still ? 'Play motion' : 'Pause motion';
     $('#motion').setAttribute('aria-label', $('#motion').title);
     window.dispatchEvent(new Event('scenechange'));
@@ -82,20 +82,21 @@
     if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !viewer.showModal) return;
     event.preventDefault();
     const link = event.currentTarget;
-    const title = link.querySelector('h3')?.textContent || link.textContent.trim();
+    const talk = link.hasAttribute('data-talk');
+    const title = talk ? 'At the United Nations' : link.querySelector('h3')?.textContent || link.textContent.trim();
     const set = link.hasAttribute('data-set');
     const frame = document.createElement('iframe');
     frame.title = title;
-    frame.allow = 'fullscreen; autoplay';
+    frame.allow = talk ? 'fullscreen; encrypted-media; picture-in-picture' : 'fullscreen; autoplay';
     if(link.origin==='https://starrybodies.com' && link.pathname==='/sky') {
       // Let Sky request its own browser permissions after the visitor opens it.
       frame.allow += '; geolocation https://starrybodies.com; accelerometer https://starrybodies.com; gyroscope https://starrybodies.com; magnetometer https://starrybodies.com';
     }
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.src = set ? 'https://w.soundcloud.com/player/?url='+encodeURIComponent(link.href)+'&auto_play=false&visual=true&hide_related=true' : link.href;
+    frame.src = talk ? 'https://www.youtube.com/embed/etqUCny5tCk?start=4&rel=0' : set ? 'https://w.soundcloud.com/player/?url='+encodeURIComponent(link.href)+'&auto_play=false&visual=true&hide_related=true' : link.href;
     $('#project-name').textContent = title;
     open.href = link.href;
-    open.textContent = set ? 'SoundCloud' : 'Open site';
+    open.textContent = talk ? 'YouTube' : set ? 'SoundCloud' : 'Open site';
     const loading = document.createElement('p');
     loading.textContent = 'Opening '+title+'…';
     frame.onload = () => loading.remove();
@@ -106,7 +107,7 @@
     $('.viewer-head button').focus();
     window.dispatchEvent(new Event('scenechange'));
   }
-  document.querySelectorAll('[data-preview],[data-set]').forEach(link=>{
+  document.querySelectorAll('[data-preview],[data-set],[data-talk]').forEach(link=>{
     link.setAttribute('aria-haspopup','dialog');
     link.addEventListener('click',show);
   });
@@ -118,6 +119,17 @@
     window.dispatchEvent(new Event('scenechange'));
   });
 
+  document.querySelectorAll('.secret-dialog').forEach(dialog => {
+    dialog.addEventListener('toggle',() => window.dispatchEvent(new Event('scenechange')));
+  });
+  document.querySelectorAll('.companies a').forEach(link => {
+    link.addEventListener('click',event => {
+      if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const role = document.getElementById(link.hash.slice(1));
+      if(role) role.open = true;
+    });
+  });
+
   // Keep incoming links to the earlier portfolio sections useful.
   function followHash() {
     const key = location.hash.slice(1);
@@ -126,7 +138,7 @@
     if(['overshoot','noog','gaias','unfurl','alchememes'].includes(key)) {
       location.replace('/projects/#'+key);
     }
-    if(['engineering','shipped-personal-work','projects-title'].includes(key)) $('#projects').scrollIntoView();
+    if(['shipped-personal-work','projects-title'].includes(key)) $('#projects').scrollIntoView();
   }
   window.addEventListener('hashchange',followHash);
   followHash();

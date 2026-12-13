@@ -5,7 +5,6 @@
   const root = document.documentElement;
   const canvas = document.getElementById('ocean');
   const hero = document.querySelector('.hero');
-  const viewer = document.getElementById('viewer');
   const dark = () => root.dataset.theme === 'dark';
   const still = () => root.classList.contains('still');
   const gl = canvas.getContext('webgl', {alpha:false,antialias:false,depth:false,powerPreference:'low-power'});
@@ -30,68 +29,59 @@
     uniform float t, mixLight, response, tap;
     uniform vec2 cursor, pulse;
 
-    float wave(vec2 p) {
-      return sin(p.y*210.+cos(p.x*12.-t)*4.+t*1.43)+
-         .5*sin(p.y*470.+sin(p.x*38.+t*.7)*2.-t*1.96)+
-         .25*sin(p.y*933.-cos(p.x*79.+t)*3.+t*2.2);
-    }
-    float spark(vec2 p, vec2 center, float phase){
+    float shimmer(vec2 p, vec2 center, float phase){
       vec2 q=abs((p-center)*vec2(2.3,1.));
-      float bright=pow(max(0.,sin(phase+t*1.6)),6.);
+      float peak=max(0.,sin(phase+t*.91));
       float d=length(q);
-      float ray=max(.0,1.-d*19.);
-      return bright*(ray*ray/(1.+min(q.x,q.y)*1100.)+.5/(1.+d*d*11000.));
+      float ray=max(.0,1.-d*18.);
+      return peak*peak*peak*peak*(ray*ray/(1.+min(q.x,q.y)*790.)+.50/(1.+d*d*8800.));
     }
     void main(){
       vec2 p=uv;
-      float blueness=mixLight;
-      vec2 mouse=cursor-vec2(.66,.42);
-      vec2 delta=(p-pulse)*vec2(2.3,1.);
-      float ring=length(delta)-tap*.51;
-      float splash=exp(-ring*ring*350.)*max(0.,1.-tap*.56)*sin(64.*ring);
-      p+=delta*vec2(.015,.038)*splash;
-      float water=smoothstep(.767,.83,p.y);
-      float spread=smoothstep(.69,.92,p.y);
-      vec2 st=p;
-      if(p.y>.68){
-        vec2 q=(p-vec2(.677,.813))*vec2(1.,3.95);
-        float basin=sin(length(q)*107.-t*2.4);
-        float tide=wave(p)+basin*.54;
-        p.y+=tide*.0031*spread;
-        p.x+=.0027*spread*sin(p.y*265.+t);
+      vec2 metric=vec2(2.3,1.);
+      vec2 delta=(uv-pulse)*metric;
+      float ring=length(delta)-tap*.42;
+      float pulseFade=exp(-ring*ring*205.)*max(0.,1.-tap*.45);
+      float ripple=0.;
+
+      // Only move samples well below the lowest point of the glass.
+      // Long waves cross shorter ripples coming from its reflection.
+      if(uv.y>.787){
+        float water=smoothstep(.787,.887,uv.y);
+        vec2 basin=(uv-vec2(.674,.819))*vec2(1.,3.95);
+        float wave=sin(uv.y*165.+cos(uv.x*14.-t*.63)*3.+t*1.23)
+          +.45*sin(uv.y*363.+sin(uv.x*24.+t*.73)*2.-t*1.47)
+          +.27*sin(uv.y*505.-cos(uv.x*42.+t)*3.+t*1.79)
+          +.72*sin(length(basin)*80.-t*1.84);
+        ripple=water*wave;
+        p.y+=ripple*.00098;
+        p.x+=water*.00124*sin(uv.y*157.+t*.67);
+        p+=water*delta*vec2(.003,.006)*pulseFade*sin(45.*ring);
       }
-      // The surface tension converges on the narrow aperture of the shell.
-      vec2 hub=vec2(.739,.534);
-      vec2 d=(p-hub)*vec2(2.3,1.);
-      float r=length(d);
-      float glass=(1.-water)*smoothstep(.27,.46,p.x)*smoothstep(.0,.112,p.y);
-      float swell=sin(t*.82);
-      float twist=.024*sin(t*.59-r*5.2)+.014*cos(t*.82+d.y*8.)+.053*mouse.x*response;
-      vec2 flow=vec2(-d.y,d.x)*twist;
-      flow+=d*(.009*sin(7.4*r-t*.78)+.011*cos(t*.56));
-      flow+=vec2(.013*sin(t*.55),.018*swell)-mouse*vec2(.05,.04)*response;
-      float lens=exp(-22.*dot((p-cursor)*vec2(2.3,1.),(p-cursor)*vec2(2.3,1.)))*response;
-      flow-=(p-cursor)*lens*.29;
-      p+=flow*glass*vec2(.435,1.);
-      float beam=sin(14.*r+2.*d.x-1.36*t+sin(10.*d.y+t*.44));
-      vec2 refract=vec2(.00074,.00034)*(1.+beam+3.*lens)*glass;
       vec3 rgb;
-      if(blueness<.001) rgb=texture2D(day,p).rgb;
-      else if(blueness>.999) rgb=texture2D(night,p).rgb;
-      else rgb=mix(texture2D(day,p).rgb,texture2D(night,p).rgb,blueness);
-      if(glass>.0){
-        vec3 offset=blueness<.5?texture2D(day,p+refract).rgb:texture2D(night,p+refract).rgb;
-        rgb.rb=mix(rgb.rb,offset.rb,.42*abs(blueness*2.-1.));
-      }
+      if(mixLight<.001) rgb=texture2D(day,p).rgb;
+      else if(mixLight>.999) rgb=texture2D(night,p).rgb;
+      else rgb=mix(texture2D(day,p).rgb,texture2D(night,p).rgb,mixLight);
+
+      // Trace broad, slow sweeps over the ridges. The sculpture, its opening
+      // and the sky all retain their natural contours, even under the pointer.
+      vec2 d=(uv-vec2(.739,.534))*metric;
+      vec2 offset=(uv-cursor)*metric;
+      float halo=exp(-17.*dot(offset,offset))*response;
+      float glass=smoothstep(.30,.48,uv.x)*(1.-smoothstep(.76,.81,uv.y));
+      float bow=length(d)*13.3+1.8*d.x+1.4*sin(d.y*3.2+t*.21)-t*.84;
+      float glint=max(0.,cos(bow));
+      float ridge=glint*glint*glint*glint;
       float luma=dot(rgb,vec3(.2126,.7152,.0722));
-      float caustic=pow(max(0.,beam),12.)*glass*(.064+mixLight*.085);
-      rgb+=vec3(.94,.99,1.)*(caustic*luma+.083*lens+.08*abs(splash));
-      rgb+=spread*.055*wave(st)*luma;
-      float stars=spark(p,vec2(.586,.089),.1)+spark(p,vec2(.819,.05),1.7)
-        +spark(p,vec2(.912,.36),3.4)+spark(p,vec2(.411,.311),5.)
-        +spark(p,vec2(.647,.754),1.1)+spark(p,vec2(.77,.273),4.1)
-        +spark(p,vec2(.461,.255),2.)+spark(p,vec2(.894,.507),.4);
-      rgb+=stars*vec3(1.22,1.04,.8);
+      float light=smoothstep(.37,.94,luma);
+      vec3 prism=.86+.14*cos(bow*.45+vec3(.0,2.1,4.2));
+      rgb+=prism*glass*light*(.112*ridge+.105*halo-.030);
+      rgb+=.027*ripple*luma+vec3(1.,.91,.82)*pulseFade*.105;
+      float stars=shimmer(p,vec2(.586,.089),.1)+shimmer(p,vec2(.819,.05),1.7)
+        +shimmer(p,vec2(.912,.36),3.4)+shimmer(p,vec2(.411,.311),5.)
+        +shimmer(p,vec2(.647,.754),1.1)+shimmer(p,vec2(.77,.273),4.1)
+        +shimmer(p,vec2(.461,.255),2.)+shimmer(p,vec2(.894,.507),.4);
+      rgb+=stars*vec3(1.08,.98,.8);
       gl_FragColor=vec4(rgb,1.);
     }`;
   const program=gl.createProgram();
@@ -125,8 +115,8 @@
   }
   function tick(now) {
     frame=requestAnimationFrame(tick);
-    if(now-last<1000/42)return;
-    const dt=Math.min(.066,(now-last)*.001);
+    if(now-last<1000/60-1)return;
+    const dt=Math.min(.05,(now-last)*.001);
     last=now;
     clock+=dt;
     tap=Math.min(10,tap+dt);
@@ -146,8 +136,8 @@
   function run() {
     if(frame) cancelAnimationFrame(frame);
     frame=0;
-    if(still()||lost)canvas.classList.remove('ready');
-    if(!active||lost||still()||!visible||document.hidden||viewer.open)return;
+    if(still()||lost){blend=+dark();canvas.classList.remove('ready');}
+    if(!active||lost||still()||!visible||document.hidden||document.querySelector('dialog[open]'))return;
     last=performance.now()-30;
     frame=requestAnimationFrame(tick);
   }
@@ -159,9 +149,12 @@
   }
   hero.addEventListener('pointermove',pointer,{passive:true});
   hero.addEventListener('pointerleave',()=>hover=0);
-  hero.addEventListener('pointerdown',event=>{
+  hero.addEventListener('click',event=>{
     if(event.target.closest('button,a'))return;
-    pointer(event);px=tx;py=ty;tap=0;
+    pointer(event);
+    if(!hover || still())return;
+    px=tx;py=ty;tap=0;
+    if(event.pointerType!=='mouse')hover=0;
   },{passive:true});
   canvas.addEventListener('webglcontextlost',()=>{lost=true;run();fallback()});
   window.addEventListener('scenechange',run);
