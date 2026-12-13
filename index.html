@@ -1,193 +1,281 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en" data-theme="light">
 <head>
- <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
- <link rel="preload" href="/assets/fonts/tektur-700.woff2" as="font" type="font/woff2" crossorigin>
- <title>Samuel Barnes — Growth, Marketing &amp; Community Leadership | samu.quest</title>
- <meta name="description" content="Growth, marketing, and community leadership for the agentic era. Explore Samuel Barnes’s experience, ventures, and independent projects.">
- <meta name="theme-color" content="#090909"><link rel="canonical" href="https://samu.quest/">
- <meta property="og:title" content="Samuel Barnes — Growth, Marketing &amp; Community Leadership">
- <meta property="og:description" content="I bring products to market, grow communities, and build the agentic systems behind the work.">
- <meta property="og:type" content="website"><meta property="og:url" content="https://samu.quest/">
- <meta property="og:image" content="https://samu.quest/images/quest-island.webp">
- <meta property="og:image:width" content="1774"><meta property="og:image:height" content="887">
- <meta property="og:image:alt" content="A copper observatory, cedar workshop, and rose-lit stage around a sculpture of woven light.">
- <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="favicon.svg?v=d8fd05dae6" type="image/svg+xml">
- <script src="assets/theme.js?v=1a2bb9f0b8"></script><link rel="stylesheet" href="assets/site.css?v=fb22c8c6bb"><link rel="stylesheet" href="assets/hero-art.css?v=ecdcac8c7a"><link rel="stylesheet" href="assets/unfurl.css?v=7d3ccad656"><script src="assets/hero-art.js?v=72598f3f7a" defer></script><script src="assets/site.js?v=ae59f50cda" defer></script><script src="assets/motion.js?v=cb957264b2" defer></script><script src="assets/easter-eggs.js?v=29e3e66fe4" defer></script><script src="assets/updates.js?v=island-1" defer></script>
-  <script defer src="/_vercel/insights/script.js"></script>
-  <script defer src="https://noog.symbai.studio/portfolio-metrics.js"></script>
- <link rel="stylesheet" href="/assets/quest.css?v=7a85e91af2">
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <title>Samu Barnes · Projects, music &amp; collaborations</title>
+ <meta name="description" content="Samuel Barnes on Salt Spring Island. Explore Sky, Kin, Fractalize and more. Book an AI session, astrology reading or intro call, or get in touch about working together.">
+ <meta name="theme-color" content="#f9f1ee">
+ <link rel="canonical" href="https://samu.quest/">
+ <meta property="og:type" content="website">
+ <meta property="og:url" content="https://samu.quest/">
+ <meta property="og:title" content="Samu Barnes · samu.quest">
+ <meta property="og:description" content="A collection of things I make with light, sound, code and friends.">
+ <meta property="og:image" content="https://samu.quest/images/tide/dawn.webp">
+ <meta property="og:image:alt" content="Sunlight refracts through a floating glass shell above the sea.">
+ <meta name="twitter:card" content="summary_large_image">
+ <link rel="icon" href="/assets/prism.svg" type="image/svg+xml">
+ <link rel="preload" as="font" href="/great-gifts/instrument-serif.woff" type="font/woff" crossorigin>
+ <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-400.woff2" type="font/woff2" crossorigin>
+ <script>
+  const page=document.documentElement;
+  page.classList.add('js');
+  try {
+    if(localStorage.getItem('samu-quest-theme')==='dark') page.dataset.theme='dark';
+    if(localStorage.getItem('samu-still')==='yes') page.classList.add('still');
+  } catch {}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) page.classList.add('still');
+ </script>
+ <link rel="stylesheet" href="/assets/tide.css">
+ <script defer src="/assets/tide.js"></script>
+ <script defer src="/assets/light.js"></script>
+ <script defer src="/assets/updates.js?v=island-1"></script>
+ <script defer src="/_vercel/insights/script.js"></script>
+ <script defer src="https://noog.symbai.studio/portfolio-metrics.js"></script>
 </head>
-<body class="quest-shell">
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.6 14.9a9.1 9.1 0 0 1-11.5-11.5 9 9 0 1 0 11.5 11.5Z"/></symbol>
+ <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4m-9 7h1m3.5 0h1m3.5 0h1m-10 3h1m3.5 0h1"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+ <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="m16.6 7.4-3 6.2-6.2 3 3-6.2 6.2-3Z"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></symbol>
+ <symbol id="i-game" viewBox="0 0 24 24"><path d="M8 6h8q3.7 0 4.5 4l1.2 6.9q.3 2.3-1.9 2.3-1 0-2.2-1.4L15.4 15H8.6l-2.2 2.8q-1.2 1.4-2.2 1.4-2.2 0-1.9-2.3L3.5 10Q4.3 6 8 6Z"/><path d="M6 10.5h4m-2-2v4m7-1h.1m2.4-2h.1"/></symbol>
+ <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8.5 3H5a2 2 0 0 0-2 2v3.5M15.5 3H19a2 2 0 0 1 2 2v3.5M8.5 21H5a2 2 0 0 1-2-2v-3.5M15.5 21H19a2 2 0 0 0 2-2v-3.5"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></symbol>
+ <symbol id="i-sound" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-16v20m4-14v8m4-11v14m4-9v4"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+ <symbol id="i-ai" viewBox="0 0 24 24"><path d="M12 2C11 9 9 11 2 12c7 1 9 3 10 10 1-7 3-9 10-10-7-1-9-3-10-10Zm7 0v5m-2.5-2.5h5M5 17v4m-2-2h4"/></symbol>
+ <symbol id="i-stars" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l14 14M5 19 19 5"/><circle cx="12" cy="12" r="6"/></symbol>
+ <symbol id="i-flower" viewBox="0 0 24 24"><path d="M12 21C4 20 2 15 2 10c7 1 10 5 10 11Zm0 0c8-1 10-6 10-11-7 1-10 5-10 11Zm-5-9c0-4 2-7 5-10 3 3 5 6 5 10"/></symbol>
+ <symbol id="i-work" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4c0-2 8-2 8 0v3M2 12q10 4 20 0m-10 0v4"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+ <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke-width="2"/><circle cx="12" cy="12" r="4.6" stroke-width="2"/><circle cx="17.7" cy="6.3" r="1.25" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M18.9 2H22l-7.6 8.7 9 11.3h-7l-5.6-7.4L4 22H.9l8.4-9.6L.6 2h7.2l5.1 6.8zm-1.6 18H19L6.9 3.9H5z"/></symbol>
+ <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3.5 1.5h17a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2ZM5 9v10h3V9zm1.5-4.9A1.75 1.75 0 1 0 6.5 7.6 1.75 1.75 0 1 0 6.5 4.1ZM10 9v10h3v-5.4c0-2.8 3.4-3 3.4 0V19h3v-6.5c0-4.5-4.7-4.5-6.5-2.3V9z"/></symbol>
+ <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.3 11.3 0 0 0-3.58 22c.57.1.77-.24.77-.54v-2.1c-3.14.69-3.8-1.34-3.8-1.34-.51-1.31-1.26-1.66-1.26-1.66-1.03-.7.07-.69.07-.69 1.14.08 1.73 1.17 1.73 1.17 1 1.74 2.65 1.24 3.29.95.1-.73.39-1.24.71-1.53-2.5-.28-5.14-1.25-5.14-5.58 0-1.23.44-2.24 1.16-3.04-.11-.29-.5-1.44.12-3 0 0 .95-.31 3.11 1.16a10.74 10.74 0 0 1 5.64 0c2.16-1.47 3.1-1.16 3.1-1.16.62 1.56.23 2.71.11 3a4.4 4.4 0 0 1 1.17 3.04c0 4.34-2.65 5.29-5.16 5.57.4.36.77 1.04.77 2.11v3.1c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .9Z"/></symbol>
+ <symbol id="i-soundcloud" viewBox="0 0 24 24"><path stroke-width="1.45" d="M1 13v3m2-5v6m2-8v9m2-10v10m2-9v9"/><path d="M11 17.6V6.8a6.3 6.3 0 0 1 9 5 3 3 0 1 1 0 6H11Z" fill="currentColor" stroke-width="1.1"/></symbol>
+ <symbol id="i-substack" viewBox="0 0 24 24"><path d="M3 2h18v2H3zm0 4h18v2H3zm0 4h18v12l-9-5-9 5z" fill="currentColor" stroke="none"/></symbol>
+</defs></svg>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
- <nav class="nav wrap" aria-label="Primary navigation">
-  <a class="brand" href="index.html"><img src="assets/samu-mark.svg?v=5dd25cfee5" width="32" height="32" alt="">samu.quest</a>
-  <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">Menu</button>
-  <div class="nav-links" id="site-navigation">
-   <a href="/projects/">Projects</a><a href="/world/" class="nav-world"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="m15.7 8.3-2.3 5.1-5.1 2.3 2.3-5.1z"/></svg> Quest</a><a href="#work">Experience</a><a href="#about">About</a>
-   <a class="nav-resume" href="/cv/">CV <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M8 6h6v6"/></svg></a>
-   <a class="nav-contact" href="index.html#connect">Get in touch</a>
+<header id="top">
+ <nav class="wrap" aria-label="Main">
+  <a class="brand" href="/"><img src="/assets/prism.svg" width="42" height="42" alt="">samu.quest</a>
+  <div id="nav">
+   <a href="#projects">Projects</a><a href="#offerings">Offerings</a><a href="#about">About</a><a href="#connect">Connect</a>
   </div>
-  <button class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg></button>
+  <div class="tools">
+   <button id="theme" class="glass js-only" aria-label="Switch to dark mode" type="button"><svg aria-hidden="true"><use href="#i-sun"/></svg><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
+   <a class="solid btn book" href="https://cal.com/symbai/intro" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-calendar"/></svg>Book a call</a>
+   <button class="mobile-toggle js-only" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><svg aria-hidden="true"><use href="#i-menu"/></svg><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
  </nav>
-</header><main id="main" tabindex="-1">
-<section class="quest-cover" aria-labelledby="hero-title">
- <div class="quest-landscape" id="island-artwork"><div class="island-print">
-  <picture><source media="(max-width: 680px)" srcset="/images/quest-island-mobile.webp"><img src="/images/quest-island.webp" width="1774" height="887" fetchpriority="high" alt="A copper observatory, mint glasshouse, and rose-lit waterfront stage on a Gulf Island threaded with light."></picture>
-  <svg class="island-lights" aria-hidden="true" focusable="false">
-   <defs>
-    <radialGradient id="lens-light"><stop stop-color="#fff5cd" stop-opacity=".9"/><stop offset=".24" stop-color="#ffd2a0" stop-opacity=".6"/><stop offset="1" stop-color="#f7b79e" stop-opacity="0"/></radialGradient>
-    <g id="painted-lights" fill="none">
-     <path class="light-thread sky-thread" pathLength="100" stroke="#f7b79e" d="M561 17C602 -9 622 34 666 18S701 2 723 -3"/>
-     <path class="light-thread sky-thread blue" pathLength="100" stroke="#b3dfff" d="M600 15C650 39 665 -4 711 15S760 17 796 -5"/>
-     <path class="light-thread sculpture-thread" pathLength="100" stroke="#a9d7f5" d="M540 129C561 150 531 158 527 175Q523 188 540 202"/>
-     <path class="light-thread sculpture-thread copper" pathLength="100" stroke="#ffce9a" d="M544 136C516 156 551 163 555 181Q558 190 541 204"/>
-     <ellipse class="lighthouse-glow" cx="811" cy="92" rx="15" ry="7" fill="url(#lens-light)"/>
-    </g>
-   </defs>
-   <svg class="lights-wide" width="100%" height="100%" viewBox="0 0 870 435" preserveAspectRatio="xMidYMid slice"><use href="#painted-lights"/></svg>
-   <svg class="lights-mobile" width="100%" height="100%" viewBox="252 0 618 435" preserveAspectRatio="xMidYMid slice"><use href="#painted-lights"/></svg>
-  </svg>
- </div></div>
- <div class="wrap quest-cover-inner"><div class="cover-copy">
-  <p class="cover-byline">Samuel Barnes <span aria-hidden="true">/</span> Salt Spring Island, BC</p>
-  <h1 id="hero-title" aria-label="SAMU"><a class="name-trigger" href="/sun-rose.html" aria-label="SAMU, discover Sun Rose"><span class="name-letters" aria-hidden="true"><span>S</span><span>A</span><span>M</span><span>U</span></span></a></h1>
-  <div class="hero-summary">
-   <p class="hero-role">Growth, marketing, and community leadership for the agentic era.</p>
-   <p class="hero-intro">I bring products to market, grow communities, and build the agentic systems behind the work.</p>
+</header>
+<main id="main">
+ <section class="hero" aria-labelledby="title">
+  <div class="scene" aria-hidden="true">
+   <div class="horizon">
+    <img id="dawn" src="/images/tide/dawn.webp" alt="" width="1902" height="827" fetchpriority="high">
+    <img id="night" src="/images/tide/night.webp" alt="" width="1902" height="827" fetchpriority="low">
+    <canvas id="ocean"></canvas>
+   </div>
   </div>
-  <div class="quest-actions">
-   <a class="quest-button primary" href="#work">View experience</a>
-   <a class="quest-button cover-cv" href="/samuel-barnes-cv.pdf" download="Samuel-Barnes-CV.pdf">Download CV <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3v9m-3.5-3.5L10 12l3.5-3.5M4 13v3h12v-3"/></svg></a>
+  <div class="wrap intro">
+   <div class="hello">
+    <p class="place"><svg aria-hidden="true"><use href="#i-pin"/></svg> Salt Spring Island, BC</p>
+    <h1 id="title">Samu Barnes</h1>
+    <p class="lead">I build software for stargazers and ecologists, teach people to create with AI, and make music as <a href="/sun-rose.html">Sun Rose</a>.</p>
+    <div class="actions">
+     <a class="btn solid" href="#projects"><svg aria-hidden="true"><use href="#i-grid"/></svg>Explore projects</a>
+     <a class="btn glass" href="/world/"><svg aria-hidden="true"><use href="#i-compass"/></svg>Enter the Quest</a>
+    </div>
+    <div class="socials" aria-label="Social profiles">
+   <a href="https://instagram.com/samusunrose/" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
+   <a href="https://x.com/SamuJRiver" aria-label="X" title="X" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-x"/></svg></a>
+   <a href="https://www.linkedin.com/in/samueljbarnes/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+   <a href="https://github.com/starrybodies" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
+   <a href="https://soundcloud.com/djsunrose" aria-label="SoundCloud" title="SoundCloud" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-soundcloud"/></svg></a>
+   <a href="https://bodymadeofstars.substack.com/" aria-label="Substack" title="Substack" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-substack"/></svg></a>
+    </div>
+   </div>
+   <div class="player js-only">
+    <button id="score" class="glass" aria-pressed="false" title="Play the score from Chlorophilia"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button>
+    <audio id="music" preload="none" loop src="/audio/chlorophilia.mp3"></audio>
+    <button class="glass" id="motion" aria-label="Pause motion" title="Pause motion"><svg aria-hidden="true"><use href="#i-pause"/></svg><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+   </div>
   </div>
- </div></div>
- <div class="cover-art-controls">
-  <a class="quest-button glass" href="/world/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7.3 6.5h9.4c2.5 0 3.5 2.1 4.3 7.3.7 4.5-1.4 5.6-4.1 2.6l-1.6-1.5H8.7l-1.6 1.5C4.4 19.4 2.3 18.3 3 13.8c.8-5.2 1.8-7.3 4.3-7.3Z"/><path d="M7.8 9.1v4M5.8 11.1h4"/><circle cx="16" cy="11.8" r=".65"/><circle cx="18.1" cy="9.9" r=".65"/></svg> Enter the quest</a>
-  <button class="art-motion-toggle" type="button" aria-controls="island-artwork hero-artwork" aria-pressed="false" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause-icon" d="M5 3v10m6-10v10"/><path class="play-icon" d="m5 3 7 5-7 5Z"/></svg><span class="sr-only">Pause motion</span></button>
- </div>
-</section>
-<section class="quest-selected wrap" id="projects" aria-labelledby="selected-title">
- <div class="collection-heading"><div><p class="quest-kicker">Autumn 2026</p><h2 id="selected-title">Recent <em>work.</em></h2></div><a class="underlink" href="/projects/">Full project index</a></div>
- <div class="exhibition">
- <!-- featured:start -->
-<article class="exhibit" data-place="observatory">
- <a href="https://starrybodies.com/"><div class="exhibit-art"><img src="/images/projects/starry.webp" alt="Apollo and Selene beneath the constellations of Starry Bodies." width="720" height="420" loading="lazy" decoding="async"></div>
- <div class="exhibit-caption"><div><p class="art-kind">Astrology software</p><h3>Starry Bodies</h3></div></div>
- <p class="exhibit-summary">Lay today’s sky over your natal chart, follow your planetary lines across a map, or put the whole family in one synastry wheel.</p><span class="exhibit-action">Cast a chart</span></a>
+ </section>
+
+ <section class="wrap gallery" id="projects" aria-labelledby="selected">
+  <div class="gallery-head">
+   <h2 id="selected">Selected projects</h2>
+   <div class="views">
+    <a href="/projects/" class="index-link">All projects</a>
+    <div class="view-switch glass js-only" role="group" aria-label="Project layout">
+     <button aria-label="Gallery view" title="Gallery view" data-view="gallery" aria-pressed="true"><svg aria-hidden="true"><use href="#i-grid"/></svg></button>
+     <button aria-label="List view" title="List view" data-view="list" aria-pressed="false"><svg aria-hidden="true"><use href="#i-list"/></svg></button>
+    </div>
+   </div>
+  </div>
+  <div class="exhibits" data-mode="gallery">
+   <!-- featured:start -->
+<article class="exhibit" data-id="sky">
+ <a href="https://starrybodies.com/sky" data-preview aria-label="Open preview · Sky" aria-describedby="info-sky">
+  <div class="art"><img src="/images/tide/geminids.webp" alt="Stargazers watching the Geminids from a terrace above the water." width="720" height="420" loading="lazy" decoding="async"></div>
+  <div class="caption"><span>Starry Bodies</span><h3>Sky</h3></div>
+  <p id="info-sky">Point your phone at a star, trace a constellation, or turn back the clock to see the sky you were born under.</p>
+  <span class="launch glass"><svg aria-hidden="true"><use href="#i-expand"/></svg></span>
+ </a>
 </article>
-<article class="exhibit" data-place="field-station">
- <a href="https://symbiocene.si/"><div class="exhibit-art"><img src="/images/projects/symbiocene.webp" alt="An aerial view from the Gowanus stormwater simulation." width="720" height="420" loading="lazy" decoding="async"></div>
- <div class="exhibit-caption"><div><p class="art-kind">Ecological intelligence</p><h3>Symbiocene · GAIA AI</h3></div></div>
- <p class="exhibit-summary">Shawn Anderson, Darren Zal, and I build tools for reading landscapes. Four interactive studies follow water from Sacramento farms to the shorelines of the Salish Sea.</p><span class="exhibit-action">Explore the studies</span></a>
+<article class="exhibit" data-id="kin">
+ <a href="https://kin.symbiocene.si/" data-preview aria-label="Open preview · Kin" aria-describedby="info-kin">
+  <div class="art"><img src="/images/tide/kin.webp" alt="A luminous, translucent marine creature with trailing tendrils." width="720" height="420" loading="lazy" decoding="async"></div>
+  <div class="caption"><span>Symbiocene</span><h3>Kin</h3></div>
+  <p id="info-kin">Choose two imaginary sea creatures and watch their offspring inherit the shape, movement and music of both parents.</p>
+  <span class="launch glass"><svg aria-hidden="true"><use href="#i-expand"/></svg></span>
+ </a>
 </article>
-<article class="exhibit" data-place="stage">
- <a href="https://cosmic.symbai.studio/"><div class="exhibit-art"><img src="/images/projects/cosmic.webp" alt="The glass pavilion and glowing landscape of Cosmic Conference." width="720" height="420" loading="lazy" decoding="async"></div>
- <div class="exhibit-caption"><div><p class="art-kind">Gathering &amp; digital archive</p><h3>Cosmic Conference</h3></div></div>
- <p class="exhibit-summary">On Halloween we turned Entelechy on Salt Spring into a conference for interdimensional visitors. The program, delegate badges, photo album, and midnight set live on.</p><span class="exhibit-action">Visit the afterglow</span></a>
+<article class="exhibit" data-id="fractalize">
+ <a href="/jams/fractalize/" data-preview aria-label="Open preview · Fractalize" aria-describedby="info-fractalize">
+  <div class="art"><img src="/jams/fractalize/art/sleeve.webp" alt="A ribbon of prismatic glass folds back on itself." width="720" height="420" loading="lazy" decoding="async"></div>
+  <div class="caption"><span>Sound design</span><h3>Fractalize</h3></div>
+  <p id="info-fractalize">Hear a recording unfold into layers of its own harmonics. Switch back and forth between the original and the new arrangement.</p>
+  <span class="launch glass"><svg aria-hidden="true"><use href="#i-expand"/></svg></span>
+ </a>
 </article>
-<article class="exhibit" data-place="workshop">
- <a href="https://reword.symbai.studio/"><div class="exhibit-art"><img src="/images/projects/reword.webp" alt="Reword’s light interface, monospaced wordmark, and electric-lime cursor." width="720" height="420" loading="lazy" decoding="async"></div>
- <div class="exhibit-caption"><div><p class="art-kind">Open-source writing tool</p><h3>Reword</h3></div></div>
- <p class="exhibit-summary">Give Reword a few pieces you love writing. It learns what makes them yours and brings that voice to a letter, a post, or the next draft.</p><span class="exhibit-action">Try Reword</span></a>
+<article class="exhibit" data-id="chlorophilia">
+ <a href="https://chlorophilia.samu.quest/" data-preview aria-label="Open preview · Chlorophilia" aria-describedby="info-chlorophilia">
+  <div class="art"><img src="/images/tide/fern.webp" alt="A green fiddlehead emerging against black." width="720" height="420" loading="lazy" decoding="async"></div>
+  <div class="caption"><span>Poetry</span><h3>Chlorophilia</h3></div>
+  <p id="info-chlorophilia">A collection of poems written over more than a decade. A monarch, a mayfly and a handful of blackberries lead the way.</p>
+  <span class="launch glass"><svg aria-hidden="true"><use href="#i-expand"/></svg></span>
+ </a>
 </article>
-<article class="exhibit" data-place="field-station">
- <a href="https://overshoot.gaiaai.xyz/"><div class="exhibit-art"><img src="/images/projects/overshoot.webp" alt="A luminous globe from the Overshoot atlas." width="720" height="420" loading="lazy" decoding="async"></div>
- <div class="exhibit-caption"><div><p class="art-kind">Material-flow atlas</p><h3>Overshoot</h3></div></div>
- <p class="exhibit-summary">Where did the copper in a wire come from? Follow a material through mines, ports, factories, and waste streams. The atlas keeps the sources and gaps in view.</p><span class="exhibit-action">Trace a material</span></a>
+<article class="exhibit" data-id="sway">
+ <a href="https://sway.symbiocene.si/" data-preview aria-label="Open preview · Sway" aria-describedby="info-sway">
+  <div class="art"><img src="/images/tide/sway.webp" alt="A monochrome tree on a shore at sunset." width="720" height="420" loading="lazy" decoding="async"></div>
+  <div class="caption"><span>Symbiocene</span><h3>Sway</h3></div>
+  <p id="info-sway">Watch a landscape move in black and white. Thousands of characters bend into branches, light and water.</p>
+  <span class="launch glass"><svg aria-hidden="true"><use href="#i-expand"/></svg></span>
+ </a>
 </article>
-<article class="exhibit" data-place="glasshouse">
- <a href="https://tara.samu.quest/"><div class="exhibit-art"><img src="/images/projects/white-tara.webp" alt="The illuminated White Tara altar with bottles and offerings." width="720" height="420" loading="lazy" decoding="async"></div>
- <div class="exhibit-caption"><div><p class="art-kind">Botanicals &amp; interactive altar</p><h3>White Tara Tea &amp; Botanicals</h3></div></div>
- <p class="exhibit-summary">Mackenzie and I make tea and botanical extracts on Salt Spring. Our online tea house takes the form of an altar with incense, a prayer wheel, and objects you can pick up.</p><span class="exhibit-action">Visit the altar</span></a>
+<article class="exhibit" data-id="zodiac-isles">
+ <a href="https://starrybodies.com/isles" target="_blank" rel="noopener" aria-label="Play on Starry Bodies · Zodiac Isles" aria-describedby="info-zodiac-isles">
+  <div class="art"><img src="/images/tide/isles.webp" alt="An island path through a garden with a golden compass rose." width="720" height="420" loading="lazy" decoding="async"></div>
+  <div class="caption"><span>Starry Bodies</span><h3>Zodiac Isles</h3></div>
+  <p id="info-zodiac-isles">Walk the islands, befriend twelve guardians and bring the night sky back to the Star Garden. Sign in to save your journey.</p>
+  <span class="launch glass"><svg aria-hidden="true"><use href="#i-game"/></svg></span>
+ </a>
 </article>
 <!-- featured:end -->
- </div>
-</section>
-<section class="career-line" aria-label="Previous leadership experience"><div class="wrap"><p>Selected experience</p><ul aria-label="Previous companies">
- <li><a href="#worldcoin"><span class="company-lockup"><span class="company-orb"><img src="images/worldcoin-logo.svg?v=cf51f150a7" width="1024" height="1024" alt="" draggable="false"></span><span>Worldcoin</span></span><span class="company-role">Head of Community</span></a></li>
- <li><a href="#daylight"><span class="company-lockup"><img class="company-wordmark monochrome-logo" src="images/daylight-logo.svg" width="111" height="21" alt="Daylight" draggable="false"></span><span class="company-role">Head of Marketing</span></a></li>
- <li><a href="#power-finance"><span class="company-lockup"><img class="company-power" src="images/power-finance-logo.svg" width="181" height="181" alt="" draggable="false"><span>Power Finance</span></span><span class="company-role">Head of Growth</span></a></li>
- <li><a href="#forta"><span class="company-lockup"><img class="company-wordmark monochrome-logo" src="images/forta-logo.svg" width="76" height="16" alt="Forta" draggable="false"></span><span class="company-role">Community Manager</span></a></li>
- </ul></div></section>
-<section class="work-section" id="work" aria-labelledby="work-title"><div class="wrap">
- <div class="work-head quest-career"><div><p class="quest-kicker">Samuel Barnes</p><h2 id="work-title">Professional<br>experience.</h2><p>My work covers positioning, partnerships, launches, and global community operations.</p><a class="text-link" href="growth-practice.html">Leadership &amp; consulting</a></div><figure class="hero-art" aria-labelledby="art-caption">
-  <div class="art-viewport" id="hero-artwork"><div class="art-perspective">
-   <img class="art-image art-night" src="images/woven-light.webp" srcset="images/woven-light-960.webp 960w, images/woven-light.webp 1536w" sizes="(max-width: 700px) 100vw, 55vw" width="1536" height="1024" loading="lazy" alt="Fine copper, blue, and rose filaments weave into a flowing fabric of light.">
-   <img class="art-image art-daylight" src="images/woven-daylight.webp" srcset="images/woven-daylight-960.webp 960w, images/woven-daylight.webp 1536w" sizes="(max-width: 700px) 100vw, 55vw" width="1536" height="1024" loading="lazy" alt="Copper, slate-blue, and rose threads form the same flowing weave in soft daylight.">
-   <svg class="art-filaments" viewBox="0 0 600 600" fill="none" aria-hidden="true"><g class="filament-front"><path d="M-40 570C170 560 500 260 670-60"/><path d="M-50 530C210 590 420 220 690-30"/><path d="M-70 500C220 560 500 170 660-80"/></g><g class="filament-back"><path d="M-70 330C130 40 390 70 670 470"/><path d="M-90 350C170 70 400 30 700 490"/></g></svg>
-  </div></div>
-  <figcaption id="art-caption"><span>Growth × engineering × community</span><button class="art-motion-toggle" type="button" aria-pressed="false" aria-controls="island-artwork hero-artwork" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause-icon" d="M5 4v8m6-8v8"/><path class="play-icon" d="m6 3 6 5-6 5Z"/></svg><span>Pause motion</span></button></figcaption>
- </figure></div>
- <div class="case-list">
-<details class="case-study" id="refinery" open><summary><span class="case-sector">AI infrastructure</span><span class="case-identity"><span class="case-heading" role="heading" aria-level="3">Refinery</span><span class="case-role">Head of Growth</span><span class="case-description">Growth, partnerships, and go-to-market for AI micro data centers.</span></span><span class="case-date">2026 engagement</span><span class="case-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16"/><path class="vertical" d="M12 4v16"/></svg></span></summary><div class="case-body"><div class="brand-panel case-brand"><img src="images/refinery-logo.svg" width="152" height="200" alt="Refinery logo" loading="lazy"></div><div><h4>Responsibilities</h4><p>I worked on growth, positioning, and partnerships for an AI infrastructure company. I helped build its site, documentation, and Atlas for assessing industrial locations with existing power.</p><a class="text-link" href="https://refinery.io" target="_blank" rel="noopener noreferrer">Visit Refinery <span aria-hidden="true">↗</span></a></div></div></details>
-<details class="case-study" id="worldcoin"><summary><span class="case-sector">Identity / Web3</span><span class="case-identity"><span class="case-heading" role="heading" aria-level="3">Worldcoin</span><span class="case-role">Head of Community</span><span class="case-description">Global community leadership during the Worldcoin launch.</span></span><span class="case-date">Jan–Sep 2023</span><span class="case-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16"/><path class="vertical" d="M12 4v16"/></svg></span></summary><div class="case-body"><div><h4>Responsibilities</h4><p>I hired and managed five moderators and advocates across time zones. I oversaw signup events in Berlin, New York, and Tokyo, coordinating contractors, delivery, and reporting.</p></div><div><h4>Marketing team results during my tenure</h4><div class="result"><strong>15K → 200K+</strong><span>X audience</span></div><div class="result"><strong>5K → 50K</strong><span>Discord members</span></div><p>Telegram grew from 3K to 15K; LinkedIn from under 2K to 10K+. Audience growth reflects the work of our marketing team; my responsibilities focused on community leadership and operations.</p></div></div></details>
-<details class="case-study"><summary><span class="case-sector">Environmental AI</span><span class="case-identity"><span class="case-heading" role="heading" aria-level="3">Symbiocene · GAIA AI</span><span class="case-role">Founder &amp; CEO</span><span class="case-description">Founded an environmental AI venture and secured a five-figure monthly client engagement.</span></span><span class="case-date">Founded Dec 2024</span><span class="case-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16"/><path class="vertical" d="M12 4v16"/></svg></span></summary><div class="case-body"><div><h4>Responsibilities</h4><p>I founded GAIA AI and co-founded Symbiocene with Shawn Anderson and Darren Zal. I lead venture strategy, partnerships, positioning, and ecosystem development, with a focus on environmental intelligence and regenerative finance.</p></div><div><h4>Commercial results</h4><p>I secured a five-figure monthly recurring revenue engagement with Regen Network for AI and movement-building services, and presented the work at the United Nations.</p><a class="text-link" href="gaia-ai.html">Explore GAIA AI <span aria-hidden="true">↗</span></a></div></div></details>
-<details class="case-study" id="daylight"><summary><span class="case-sector">Renewable energy</span><span class="case-identity"><span class="case-heading" role="heading" aria-level="3">Daylight</span><span class="case-role">Head of Marketing</span><span class="case-description">Led brand, acquisition, and community for a renewable-energy platform.</span></span><span class="case-date">May–Dec 2024</span><span class="case-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16"/><path class="vertical" d="M12 4v16"/></svg></span></summary><div class="case-body"><div><h4>Responsibilities</h4><p>I led marketing and growth for a renewable-energy and Web3 platform, with responsibility for brand, user acquisition, community engagement, and marketing operations.</p></div><div><h4>Campaigns &amp; communications</h4><p>I ran campaigns across Layer3, Galxe, social, and community channels, and developed thought leadership connecting renewable energy with emerging digital infrastructure.</p></div></div></details>
-<details class="case-study" id="power-finance"><summary><span class="case-sector">Energy finance</span><span class="case-identity"><span class="case-heading" role="heading" aria-level="3">Power Finance</span><span class="case-role">Head of Growth</span><span class="case-description">Brand, positioning, and partnerships for energy finance.</span></span><span class="case-date">Jan–Sep 2025</span><span class="case-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16"/><path class="vertical" d="M12 4v16"/></svg></span></summary><div class="case-body"><div><h4>Responsibilities</h4><p>Power Finance developed a yield-bearing synthetic dollar backed by the U.S. electricity market. I led growth, brand, marketing, and partnerships.</p></div><div><h4>Positioning &amp; partnerships</h4><p>I developed product positioning, naming, design, and partner strategy to communicate the product’s structure and value to prospective users and partners.</p></div></div></details>
-<details class="case-study" id="forta"><summary><span class="case-sector">Network security</span><span class="case-identity"><span class="case-heading" role="heading" aria-level="3">Forta</span><span class="case-role">Community Manager</span><span class="case-description">Built a 35K+ Discord community and an ambassador network across 20+ countries.</span></span><span class="case-date">Nov 2021–Aug 2022</span><span class="case-toggle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16"/><path class="vertical" d="M12 4v16"/></svg></span></summary><div class="case-body"><div><h4>Community operations</h4><p>I built and managed a 35K+ member Discord, a 16K+ X audience, and an ambassador network spanning more than 20 countries.</p></div><div><h4>Ecosystem relationships</h4><p>I worked with investor and partner teams including Aave, Compound, and OpenSea, while developing CRM and remote-team operating practices.</p></div></div></details>
-</div><div class="work-foot"><p>Additional experience: Electron Economy strategy with Montauk Climate.<br>Some roles overlapped; dates reflect each engagement.</p><a class="text-link" href="samuel-barnes-cv.pdf" download="Samuel-Barnes-CV.pdf">Download full CV <span aria-hidden="true">↓</span></a></div>
- <section class="engineering-section" id="engineering" aria-labelledby="engineering-title">
-  <div class="engineering-head"><div><p class="section-label">Hands-on technical work</p><h3 id="engineering-title">Agentic<br>engineering.</h3></div><div><p>I work from architecture through implementation: agent tools, data pipelines, interfaces, and production workflows.</p><p>These projects show how I build: source-backed results, explicit permissions, and clear boundaries between what an agent can observe and what it can change.</p><a class="text-link" href="https://github.com/starrybodies" target="_blank" rel="noopener noreferrer">Explore my GitHub <span aria-hidden="true">↗</span></a></div></div>
-  <div class="engineering-records">
-   <article class="engineering-record"><p class="engineering-index">Agent-ready data</p><div><h4>Overshoot</h4><p>One evidence base powers the website, JSON API, and remote agent interface. Agents can query material flows while retaining source dates, units, and data gaps.</p><p class="engineering-detail">Shared data architecture / MCP / bounded queries</p></div><div class="engineering-links"><a href="https://overshoot.gaiaai.xyz" target="_blank" rel="noopener noreferrer">Live project ↗</a><a href="https://github.com/starrybodies/overshoot" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></article>
-   <article class="engineering-record"><p class="engineering-index">Domain-specific tools</p><div><h4>GHG Calculator</h4><p>Eight agent tools cover emissions calculations, factor lookup, unit conversion, and reporting. Typed activity records feed a deterministic engine that returns factor references with each result.</p><p class="engineering-detail">Python / typed inputs / MCP / traceable calculations</p></div><div class="engineering-links"><a href="https://github.com/starrybodies/ghg-calculator" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></article>
   </div>
-  <div id="shipped-work" class="shipped-work" hidden><h4>More shipped work.</h4><div id="shipped-professional" class="shipped-list"></div></div>
-  <div class="shipped-work" hidden><h4>Recent announcements.</h4><div id="announcements-professional" class="shipped-list"></div></div>
+  <div class="more">
+   <span>More to explore</span>
+   <a id="symbai" href="https://symbai.studio/">Symbai Studios</a>
+   <a href="https://www.symbiocene.si/">Symbiocene</a>
+   <a href="https://starrybodies.com/">Starry Bodies</a>
+   <a href="/jams/" data-preview>Jam Sessions</a>
+   <a id="cosmic-conference" href="https://cosmic.symbai.studio/">Cosmic Conference</a>
+  </div>
  </section>
- <section class="project-showcase" aria-labelledby="projects-title">
-  <div class="projects-heading"><h3 id="projects-title">Products &amp; platforms.</h3><p>Applied AI, environmental intelligence, and tools for better decisions.</p></div>
-  <div class="professional-projects">
-   <a class="professional-project" id="symbai" href="https://symbai.studio" target="_blank" rel="noopener noreferrer"><figure class="brand-panel"><img src="images/symbai-logo.png" width="600" height="600" alt="Symbai Studio logo" loading="lazy"></figure><div class="professional-project-title"><h4>Symbai Studio</h4><span aria-hidden="true">↗</span></div><p class="professional-project-kind">AI transformation studio</p><p>AI adoption through working software: custom agents, connected workflows, and digital products. Training helps teams put those systems to use.</p><dl class="project-capabilities"><div><dt>Systems</dt><dd>Custom agents &amp; connected workflows</dd></div><div><dt>Adoption</dt><dd>Practical training for teams</dd></div></dl><span class="professional-project-domain">Explore Symbai Studio <span aria-hidden="true">↗</span></span></a>
-   <a class="professional-project" id="overshoot" href="https://overshoot.gaiaai.xyz" target="_blank" rel="noopener noreferrer"><figure class="brand-panel brand-overshoot"><img src="images/overshoot-logo.png" width="1500" height="750" alt="Overshoot logo" loading="lazy"></figure><div class="professional-project-title"><h4>Overshoot</h4><span aria-hidden="true">↗</span></div><p class="professional-project-kind">GAIA AI / material-flow atlas</p><p>A planetary atlas built to answer where materials come from and where they go. Interactive maps make the flows visible; an API and agent tools make the evidence usable.</p><dl class="project-capabilities"><div><dt>Explore</dt><dd>Maps &amp; material-flow journeys</dd></div><div><dt>Build</dt><dd>JSON API &amp; remote agent tools</dd></div></dl><span class="professional-project-domain">Explore Overshoot <span aria-hidden="true">↗</span></span></a>
-   <a class="professional-project" id="noog" href="https://noog.symbai.studio" target="_blank" rel="noopener noreferrer"><figure class="brand-panel brand-noog"><img src="images/noog-wordmark.png" width="131" height="37" alt="NOOG logo" loading="lazy"><span class="brand-note">Chrome extension</span></figure><div class="professional-project-title"><h4>NOOG</h4><span aria-hidden="true">↗</span></div><p class="professional-project-kind">Browser tools / attention &amp; agency</p><p>A Chrome extension that gives people more control over their feeds. Local rules and an on-device image model filter unwanted content, replacing it with cats, nature, wisdom, or quiet.</p><dl class="project-capabilities"><div><dt>Privacy</dt><dd>Local caption rules &amp; image checks</dd></div><div><dt>Control</dt><dd>Custom filters &amp; selectable replacements</dd></div></dl><span class="professional-project-domain">Explore NOOG <span aria-hidden="true">↗</span></span></a>
-   <a class="professional-project" id="gaias" href="https://gaias.symbai.studio" target="_blank" rel="noopener noreferrer"><figure class="brand-panel brand-gaias"><img src="images/gaias-portal.webp" width="256" height="256" alt="gAIas orbital galaxy mark" loading="lazy" draggable="false"><span aria-hidden="true">gAIas</span></figure><div class="professional-project-title"><h4>gAIas</h4><span aria-hidden="true">↗</span></div><p class="professional-project-kind">Community for people building with AI</p><p>A community for people putting AI into practice. Share work, find collaborators, get thoughtful feedback, and help other builders bring their projects into the world.</p><dl class="project-capabilities"><div><dt>Connect</dt><dd>Member &amp; project directories</dd></div><div><dt>Contribute</dt><dd>Project feedback &amp; launch support</dd></div></dl><span class="professional-project-domain">Explore gAIas <span aria-hidden="true">↗</span></span></a>
-   <a class="professional-project unfurl-project" id="unfurl" href="https://unfurl.trade/" target="_blank" rel="noopener noreferrer">
-    <figure class="unfurl-art"><img src="images/unfurl-winged-u.webp" width="800" height="800" alt="Unfurl’s botanical winged U" loading="lazy" draggable="false"><figcaption aria-hidden="true">unfurl</figcaption></figure>
-    <div class="unfurl-copy"><div class="professional-project-title"><h4>Unfurl</h4><span aria-hidden="true">↗</span></div><p class="professional-project-kind">Private automated trading</p><p>A private trading system connecting quantitative research, capital allocation, automated execution, and performance review. Strategies operate within defined exposure limits and execution permissions.</p><dl class="project-capabilities"><div><dt>System</dt><dd>Research, allocation, execution &amp; review</dd></div><div><dt>Access</dt><dd>By invitation, with defined trading mandates</dd></div></dl><span class="professional-project-domain">Open Unfurl <span aria-hidden="true">↗</span></span></div>
+
+ <section class="wrap block" id="offerings" aria-labelledby="offerings-title">
+  <div class="section-title"><h2 id="offerings-title">Offerings</h2><img src="/assets/prism.svg" alt="" width="48" height="48"></div>
+  <div class="rows">
+   <a href="https://cal.com/symbai/intro" target="_blank" rel="noopener">
+    <span class="seal glass"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span><h3>Book a call</h3><p>Meet me for a 30-minute conversation about what you’re working on.</p><span class="verb">Choose a time</span>
+   </a>
+   <a href="https://symbai.studio/empowerment#sessions" target="_blank" rel="noopener">
+    <span class="seal glass"><svg aria-hidden="true"><use href="#i-ai"/></svg></span><h3>AI Empowerment</h3><p>Bring an idea or a work in progress. We’ll build it together in a one-on-one session.</p><span class="verb">Book a session</span>
+   </a>
+   <a href="https://starrybodies.com/read" target="_blank" rel="noopener">
+    <span class="seal glass"><svg aria-hidden="true"><use href="#i-stars"/></svg></span><h3>Astrology readings</h3><p>Bring a question about a relationship, a place or a turning point. We’ll look at your chart together.</p><span class="verb">Book a reading</span>
+   </a>
+   <a href="https://whitetaratea.com/shop" target="_blank" rel="noopener">
+    <span class="seal glass"><svg aria-hidden="true"><use href="#i-flower"/></svg></span><h3>White Tara tinctures</h3><p>Explore the botanical extracts we make in small batches on Salt Spring Island.</p><span class="verb">Shop tinctures</span>
+   </a>
+   <a href="mailto:hi@samu.quest?subject=Consulting%20inquiry">
+    <span class="seal glass"><svg aria-hidden="true"><use href="#i-work"/></svg></span><h3>Consulting</h3><p>I work with founders on launches, positioning, partnerships and community growth.</p><span class="verb">Discuss a project</span>
+   </a>
+   <a href="mailto:hi@samu.quest?subject=Leadership%20opportunity">
+    <span class="seal glass"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><h3>Open roles</h3><p>I’m open to growth, marketing and community leadership roles, including founding teams.</p><span class="verb">Send a role</span>
    </a>
   </div>
  </section>
- <div class="ecosystem-links"><div><h3>GAIA AI publications</h3><p>Environmental intelligence, knowledge, and publishing.</p></div><a href="encyclopedia-of-regeneration.html">Encyclopedia of Regeneration <span aria-hidden="true">↗</span></a><a href="gaian-times.html">The Gaian Times <span aria-hidden="true">↗</span></a></div>
- <section class="talk-feature" id="un-talk" aria-labelledby="talk-title">
-  <div><p class="talk-context">United Nations / 18 September 2025</p><h3 id="talk-title">United Nations<br>presentation.</h3><p>I presented GAIA AI’s work on environmental intelligence and regenerative technology at the GloCha Emerging Technologies Summit, held at the United Nations.</p><a class="text-link" href="https://www.youtube.com/watch?v=etqUCny5tCk&amp;t=4s" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span></a></div>
-  <div class="talk-player"><iframe src="https://www.youtube.com/embed/etqUCny5tCk?start=4&amp;rel=0" title="Samuel Barnes at the UN GloCha Emerging Technologies Summit, 18 September 2025" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
- </section>
-</div></section>
-<section class="personal section" id="personal" aria-labelledby="personal-title"><div class="wrap">
- <div class="personal-heading"><div><p class="section-label">Outside work</p><h2 id="personal-title">Creative<br>practice.</h2></div><p class="personal-note">Music, gatherings, publishing, and botanical tea. Different ways of making things people connect with.</p></div>
- <div class="personal-grid">
-  <a class="personal-project cosmic-project" id="cosmic-conference" href="https://cosmic.symbai.studio" target="_blank" rel="noopener noreferrer"><figure class="creative-brand brand-cosmic"><img src="images/cosmic-portfolio-logo.webp" width="960" height="640" loading="lazy" alt="Cosmic Conference logo"><span class="project-sticker">31 October 2026</span></figure><div class="project-title"><h3>Cosmic Conference</h3><span aria-hidden="true">↗</span></div><p>Our Halloween gathering at Entelechy on Salt Spring Island, with talks, live music, and DJs. I built its digital world: the program, delegate guide, and interactive badge experience.</p><span class="creative-link">Explore the conference <span aria-hidden="true">↗</span></span></a>
-  <a class="personal-project music-project" href="sun-rose.html"><figure><img src="images/sunrose.jpg" width="1080" height="1080" loading="lazy" alt="Sun Rose's radiant figure in cosmic fire"><span class="project-sticker">Music</span></figure><div class="project-title"><h3>Sun Rose</h3><span aria-hidden="true">↗</span></div><p>Original bass music and live recordings from my Sun Rose project, including the midnight set from Cosmic Conference.</p></a>
-  <a class="personal-project gathering-project" id="sacred-saucy" href="https://saucy.samu.quest" target="_blank" rel="noopener noreferrer"><figure class="creative-brand brand-saucy"><img src="assets/sacred-saucy-card.png" width="1200" height="630" loading="lazy" alt="Sacred/Saucy Productions emblem"><span class="project-sticker">Events &amp; production</span></figure><div class="project-title"><h3>Sacred/Saucy</h3><span aria-hidden="true">↗</span></div><p>Music-led gatherings on Salt Spring Island, alongside event production and sound-system rentals. A home for the experiences I organize beyond the screen.</p><span class="creative-link">Explore Sacred/Saucy <span aria-hidden="true">↗</span></span></a>
-  <a class="personal-project tea-project" href="white-tara-tea.html"><figure><img src="images/whitetara.png" width="240" height="240" loading="lazy" alt="White Tara Tea's ornamental lotus"><span class="project-sticker">Botanical tea</span></figure><div class="project-title"><h3>White Tara Tea &amp; Botanicals</h3><span aria-hidden="true">↗</span></div><p>Mackenzie and I make botanical blends and extracts on Salt Spring. Our travelling tea house now has an interactive altar online.</p></a>
- </div>
- <div class="publishing-note" id="alchememes"><div><p class="section-label">Independent publishing</p><h3>Alchememes</h3></div><p>A cultural publishing project spanning social media and a daily curated edition. Explore the publication and its growing archive.</p><a class="text-link" href="https://alchememes.vercel.app" target="_blank" rel="noopener noreferrer">Read Alchememes <span aria-hidden="true">↗</span></a></div>
- <div id="shipped-personal-work" class="shipped-work" hidden><h3>More personal projects.</h3><div id="shipped-personal" class="shipped-list"></div></div>
- <div class="shipped-work" hidden><h3>Personal announcements.</h3><div id="announcements-personal" class="shipped-list"></div></div>
-</div></section>
-<section class="about-section section" id="about" aria-labelledby="about-title"><div class="wrap about-grid">
- <figure class="about-photo"><img src="images/family-wedding.jpg" width="1080" height="1440" loading="lazy" alt="Samuel with his wife and baby on their wedding day, in golden evening light"><figcaption>With my family, on our wedding day. <a href="https://www.instagram.com/p/DdFjdGAGSXK/?img_index=3" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a></figcaption></figure>
- <div class="about-copy"><p class="section-label">Background</p><h2 id="about-title">Samuel<br>Barnes.</h2><p>I’m Samuel Barnes, a founder, growth leader, and builder based on Salt Spring Island. An MPA in Environmental Science and Policy from Columbia University shaped my work across climate, energy, Web3, and AI.</p><p>I work across the commercial and technical sides of a product: who it serves, how it works, and how it reaches people. Away from work, I make music, organize gatherings, and spend time with my family. I’m based between Brooklyn and Vancouver.</p><div class="about-facts"><p><strong>Columbia University</strong><span>MPA, 2019 / Dean’s Fellowship</span></p><p><strong>Brooklyn / Vancouver</strong><span>Professional Spanish</span></p></div><a class="text-link" href="https://linkedin.com/in/samueljbarnes" target="_blank" rel="noopener noreferrer">View LinkedIn profile <span aria-hidden="true">↗</span></a></div>
-</div></section>
-<section class="contact section" id="connect" aria-labelledby="contact-title"><div class="wrap">
- <div class="contact-heading"><h2 id="contact-title">GET IN<br>TOUCH.</h2><button class="mark-trigger" type="button" disabled aria-label="Explore the hidden network"><img src="assets/samu-mark.svg?v=5dd25cfee5" width="160" height="160" alt=""></button></div>
- <div class="contact-grid"><div><h3>Leadership roles</h3><p>Open to Head of Growth, Head of Community, CMO, and founding-team roles. Tell me what you’re building, where you need leadership, and what success would look like.</p><a class="contact-link" href="mailto:hi@samu.quest?subject=Leadership%20opportunity">Email about a role <span aria-hidden="true">↗</span></a></div><div><h3>Consulting &amp; contract work</h3><p>Work with me on positioning, launches, partnerships, community, or fractional growth leadership. For custom AI systems and team training, visit <a href="https://symbai.studio" target="_blank" rel="noopener noreferrer">Symbai Studio</a>.</p><a class="contact-link" href="https://calendly.com/starrybodies" target="_blank" rel="noopener noreferrer">Book a conversation <span aria-hidden="true">↗</span></a></div></div>
- <div class="contact-bottom"><a class="email-link" href="mailto:hi@samu.quest">hi@samu.quest <span aria-hidden="true">↗</span></a><a class="contact-link" href="samuel-barnes-cv.pdf" download="Samuel-Barnes-CV.pdf">Download CV <span aria-hidden="true">↓</span></a></div>
-</div></section>
-</main>
-<dialog class="secret-dialog" id="network-garden" aria-labelledby="garden-title" aria-describedby="garden-description">
- <form method="dialog"><button class="dialog-close" aria-label="Close network garden">×</button></form>
- <p class="section-label">Hidden connection / 01</p><h2 id="garden-title">Network garden.</h2><p id="garden-description">Click or tap to grow a connection. You can also use the button below.</p>
- <svg class="garden-canvas" viewBox="0 0 600 360" aria-label="Your growing network" role="img"></svg>
- <div class="garden-controls"><button class="button grow-network" type="button">Grow a connection</button><button class="button secondary reset-network" type="button">Reset</button></div><p class="garden-count" role="status">0 connections</p>
-</dialog>
-<dialog class="secret-dialog music-dialog" id="music-signal" aria-labelledby="music-title">
- <form method="dialog"><button class="dialog-close" aria-label="Close music discovery">×</button></form>
- <p class="section-label">Hidden connection / 02</p><h2 id="music-title">Sun Rose.</h2><img src="images/sunrose.jpg" width="1080" height="1080" alt="Sun Rose artwork" loading="lazy"><p>Outside work, I produce and perform electronic music as Sun Rose.</p><a class="button" href="sun-rose.html">Explore the music <span aria-hidden="true">↗</span></a>
-</dialog>
 
-<footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="index.html"><img src="assets/samu-mark.svg?v=5dd25cfee5" width="28" height="28" alt="">samu.quest</a><p>Samuel Barnes / 2026</p><div class="footer-links"><a href="https://linkedin.com/in/samueljbarnes" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/starrybodies" target="_blank" rel="noopener noreferrer">GitHub</a><a href="/cv/">CV</a></div></div></footer>
+ <section id="about" class="wrap block about" aria-labelledby="about-title">
+  <figure><img src="/images/family-wedding.jpg" width="1080" height="1440" loading="lazy" alt="My family on our wedding day, in the last light at Shell Beach."></figure>
+  <div>
+   <h2 id="about-title">About me</h2>
+   <p>My name is Samuel Barnes. Most people call me Samu. I live on Salt Spring Island, where I make music, host <a href="https://saucy.samu.quest/" id="sacred-saucy">gatherings</a> and raise a little boy with my wife.</p>
+   <p>I came to technology through environmental science. After my master’s at Columbia, I worked on renewable energy, digital identity and the communities around them. Now I co-lead <a href="https://www.symbiocene.si/">Symbiocene</a> and run <a href="https://symbai.studio/">Symbai Studios</a>.</p>
+   <p>Some of my favorite things begin with a few friends and no plan for the evening. You can hear what that sounds like in <a href="/jams/" data-preview>Jam Sessions</a>.</p>
+   <div class="actions"><a class="solid btn" href="/cv/">View CV</a><a href="/samuel-barnes-cv.pdf" class="btn glass" download>Download PDF</a></div>
+  </div>
+ </section>
+ <section id="work" class="wrap experience" aria-labelledby="experience">
+  <h2 id="experience">Experience</h2>
+  <div class="jobs">
+   <details id="symbiocene"><summary><strong>Symbiocene</strong><span>Co-founder</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+    <p>I founded GAIA AI and co-founded Symbiocene with Shawn Anderson and Darren Zal. We build tools for reading landscapes. I lead strategy and partnerships and presented our early work at the United Nations. <a href="https://www.symbiocene.si/">Visit Symbiocene</a> <a id="un-talk" href="https://www.youtube.com/watch?v=etqUCny5tCk&amp;t=4s">Watch the talk</a></p>
+   </details>
+   <details id="refinery"><summary><strong>Refinery</strong><span>Head of Growth</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+    <p>I worked on positioning and partnerships for AI micro data centers and helped build an atlas of industrial sites with existing power. <a href="https://refinery.io">Visit Refinery</a></p>
+   </details>
+   <details id="power-finance"><summary><strong>Power Finance</strong><span>Head of Growth</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+    <p>I led growth, brand and partnerships for an energy finance platform tied to the US electricity market.</p>
+   </details>
+   <details id="daylight"><summary><strong>Daylight</strong><span>Head of Marketing</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+    <p>I led marketing for a renewable energy platform, from brand and acquisition campaigns to community operations.</p>
+   </details>
+   <details id="worldcoin"><summary><strong>Worldcoin</strong><span>Head of Community</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+    <p>During the global launch I managed a team of five moderators and advocates, and coordinated sign-up events in Berlin, New York and Tokyo.</p>
+   </details>
+   <details id="forta"><summary><strong>Forta</strong><span>Community Manager</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+    <p>I built a community of over 35,000 people on Discord and an ambassador network across more than 20 countries.</p>
+   </details>
+  </div>
+ </section>
+ <div class="wrap feed" id="shipped-work">
+  <details><summary>Latest releases<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+   <section hidden><h3>Projects</h3><div id="shipped-professional"></div></section>
+   <section hidden><h3>From the studio</h3><div id="announcements-professional"></div></section>
+   <section hidden><h3>Independent work</h3><div id="shipped-personal"></div></section>
+   <section hidden><h3>New releases</h3><div id="announcements-personal"></div></section>
+   <a href="/projects/">Browse the project index</a>
+  </details>
+ </div>
+</main>
+<footer id="connect">
+ <div class="wrap">
+  <h2>Let’s connect</h2>
+  <div class="contact">
+   <a href="mailto:hi@samu.quest">hi@samu.quest</a>
+   <button class="glass js-only" id="copy" aria-label="Copy email address" title="Copy email address"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+   <a class="btn solid" href="https://cal.com/symbai/intro" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-calendar"/></svg>Book a call</a>
+  </div>
+  <div class="footer-links">
+   <div><h3>Find me</h3><a href="https://instagram.com/samusunrose/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/SamuJRiver" target="_blank" rel="noopener">X</a><a href="https://www.linkedin.com/in/samueljbarnes/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/starrybodies" target="_blank" rel="noopener">GitHub</a><a href="https://soundcloud.com/djsunrose" target="_blank" rel="noopener">SoundCloud</a><a href="https://bodymadeofstars.substack.com/" target="_blank" rel="noopener">Substack</a></div>
+   <div><h3>On Instagram</h3><a href="https://www.instagram.com/djsunrose/" target="_blank" rel="noopener">Sun Rose</a><a href="https://www.instagram.com/starry.bodies/" target="_blank" rel="noopener">Starry Bodies</a><a href="https://www.instagram.com/symbiocene__/" target="_blank" rel="noopener">Symbiocene</a><a href="https://www.instagram.com/sacredsaucy/" target="_blank" rel="noopener">Sacred/Saucy</a><a href="https://www.instagram.com/whitetaratea/" target="_blank" rel="noopener">White Tara</a><a href="https://www.instagram.com/alchememes__/" target="_blank" rel="noopener">Alchememes</a></div>
+   <div id="personal"><h3>Listen &amp; play</h3><a href="/sun-rose.html">Sun Rose</a><a href="https://soundcloud.com/djsunrose/cosmic" data-set>Cosmic Conference set</a><a href="/jams/" data-preview>Jam Sessions</a><a href="/jams/fractalize/" data-preview>Fractalize</a><a href="/world/">Island Quest</a></div>
+  </div>
+  <div class="credit"><a class="brand" href="#top"><img src="/assets/prism.svg" width="34" height="34" alt="">samu.quest</a><span>© Samuel Barnes 2026</span><a href="#top">Back to top</a></div>
+ </div>
+</footer>
+<dialog id="viewer" aria-labelledby="project-name">
+ <div class="viewer-head">
+  <h2 id="project-name"></h2>
+  <a href="/projects/" target="_blank" rel="noopener">Open site</a>
+  <button aria-label="Close project" class="glass"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+ </div>
+ <div class="stage"></div>
+</dialog>
+<div id="notice" role="status"></div>
 </body>
 </html>

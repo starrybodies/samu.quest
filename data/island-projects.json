@@ -45,6 +45,94 @@
   ],
   "projects": [
     {
+      "id": "sky",
+      "place": "observatory",
+      "title": "Sky",
+      "kind": "Starry Bodies",
+      "summary": "Point your phone at a star, trace a constellation, or turn back the clock to see the sky you were born under.",
+      "url": "https://starrybodies.com/sky",
+      "action": "Explore the sky",
+      "image": "/images/tide/geminids.webp",
+      "alt": "Stargazers watching the Geminids from a terrace above the water."
+    },
+    {
+      "id": "kin",
+      "place": "field-station",
+      "title": "Kin",
+      "kind": "Symbiocene",
+      "summary": "Choose two imaginary sea creatures and watch their offspring inherit the shape, movement and music of both parents.",
+      "url": "https://kin.symbiocene.si/",
+      "action": "Grow a generation",
+      "image": "/images/tide/kin.webp",
+      "alt": "A luminous, translucent marine creature with trailing tendrils."
+    },
+    {
+      "id": "fractalize",
+      "place": "stage",
+      "title": "Fractalize",
+      "kind": "Sound design",
+      "summary": "Hear a recording unfold into layers of its own harmonics. Switch back and forth between the original and the new arrangement.",
+      "url": "/jams/fractalize/",
+      "action": "Try the instrument",
+      "image": "/jams/fractalize/art/sleeve.webp",
+      "alt": "A ribbon of prismatic glass folds back on itself."
+    },
+    {
+      "id": "chlorophilia",
+      "place": "library",
+      "title": "Chlorophilia",
+      "kind": "Poetry",
+      "summary": "A collection of poems written over more than a decade. A monarch, a mayfly and a handful of blackberries lead the way.",
+      "url": "https://chlorophilia.samu.quest/",
+      "action": "Explore the book",
+      "image": "/images/tide/fern.webp",
+      "alt": "A green fiddlehead emerging against black."
+    },
+    {
+      "id": "sway",
+      "place": "field-station",
+      "title": "Sway",
+      "kind": "Symbiocene",
+      "summary": "Watch a landscape move in black and white. Thousands of characters bend into branches, light and water.",
+      "url": "https://sway.symbiocene.si/",
+      "action": "Visit Sway",
+      "image": "/images/tide/sway.webp",
+      "alt": "A monochrome tree on a shore at sunset."
+    },
+    {
+      "id": "jams",
+      "place": "stage",
+      "title": "Jam Sessions",
+      "kind": "Live recordings",
+      "summary": "Pull up a seat for an evening of improvised music with friends. Start with Great Gifts, our thirteen-track session.",
+      "url": "/jams/",
+      "action": "Listen to the jams",
+      "image": "/jams/assets/prismatic-wave.webp",
+      "alt": "A glass ribbon throwing rainbow light."
+    },
+    {
+      "id": "utopia",
+      "place": "field-station",
+      "title": "Utopia",
+      "kind": "Symbiocene",
+      "summary": "Follow a seed through a tidal forest city over the course of a day in this film drawn in text.",
+      "url": "https://utopia.symbiocene.si/",
+      "action": "Watch Utopia",
+      "image": "/images/tide/utopia.webp",
+      "alt": "A forest city rendered in white characters."
+    },
+    {
+      "id": "zodiac-isles",
+      "place": "observatory",
+      "title": "Zodiac Isles",
+      "kind": "Starry Bodies",
+      "summary": "Walk the islands, befriend twelve guardians and bring the night sky back to the Star Garden. Sign in to save your journey.",
+      "url": "https://starrybodies.com/isles",
+      "action": "Enter the Isles",
+      "image": "/images/tide/isles.webp",
+      "alt": "An island path through a garden with a golden compass rose."
+    },
+    {
       "id": "starry-bodies",
       "place": "observatory",
       "title": "Starry Bodies",
@@ -127,14 +215,14 @@
       "title": "White Tara Tea & Botanicals",
       "kind": "Botanicals & interactive altar",
       "summary": "Mackenzie and I make tea and botanical extracts on Salt Spring. Our online tea house takes the form of an altar with incense, a prayer wheel, and objects you can pick up.",
-      "url": "https://tara.samu.quest/",
+      "url": "https://whitetaratea.com/",
       "action": "Visit the altar",
       "image": "/images/projects/white-tara.webp",
       "alt": "The illuminated White Tara altar with bottles and offerings.",
       "related": [
         [
-          "The travelling tea house",
-          "/white-tara-tea.html"
+          "Shop tinctures",
+          "https://whitetaratea.com/shop"
         ]
       ]
     },
@@ -382,11 +470,11 @@
     }
   ],
   "featured": [
-    "starry-bodies",
-    "symbiocene",
-    "cosmic-conference",
-    "reword",
-    "overshoot",
-    "white-tara"
+    "sky",
+    "kin",
+    "fractalize",
+    "chlorophilia",
+    "sway",
+    "zodiac-isles"
   ]
 }

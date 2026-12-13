@@ -39,10 +39,16 @@ def art(project):
     return icon(project["place"])
 
 def featured(project):
-    return f'''<article class="exhibit" data-place="{project["place"]}">
- <a href="{escape(project["url"])}"><div class="exhibit-art">{art(project)}</div>
- <div class="exhibit-caption"><div><p class="art-kind">{escape(project["kind"])}</p><h3>{escape(project["title"])}</h3></div></div>
- <p class="exhibit-summary">{escape(project["summary"])}</p><span class="exhibit-action">{escape(project["action"])}</span></a>
+    info = 'data-preview' if project["id"] != "zodiac-isles" else 'target="_blank" rel="noopener"'
+    symbol = 'expand' if info == 'data-preview' else 'game'
+    hint = 'Open preview' if info == 'data-preview' else 'Play on Starry Bodies'
+    return f'''<article class="exhibit" data-id="{project["id"]}">
+ <a href="{escape(project["url"])}" {info} aria-label="{hint} · {escape(project["title"])}" aria-describedby="info-{project["id"]}">
+  <div class="art">{art(project)}</div>
+  <div class="caption"><span>{escape(project["kind"])}</span><h3>{escape(project["title"])}</h3></div>
+  <p id="info-{project["id"]}">{escape(project["summary"])}</p>
+  <span class="launch glass"><svg aria-hidden="true"><use href="#i-{symbol}"/></svg></span>
+ </a>
 </article>'''
 
 def record(project):
