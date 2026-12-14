@@ -77,16 +77,16 @@ header .brand img{object-fit:contain;width:1.48em;height:1.22em}
 .hello a{pointer-events:auto}
 /* The original cut letters, with a shared band of reflected light. */
 h1{font:700 min(14.7vw,15.8rem)/.948 Tektur,system-ui,sans-serif;letter-spacing:-.046em;margin:0 0 .12em -.024em}
-.name-trigger,.name-letters,.name-letters>span{display:inline-block;vertical-align:top}
+.facet-key,.name-letters,.facet-key>span{display:inline-block;vertical-align:top}
 .name-letters{white-space:nowrap;perspective:900px;--spectrum:linear-gradient(156deg,#221b32 7%,#473256 32%,#242139 47%,#3e4871 65%,#2d1e42 83%)}
 [data-theme=dark] .name-letters{--spectrum:linear-gradient(155deg,#fffcf4 9%,#ffdec3 31%,#fefbff 46%,#d7d1ff 71%,#fff3f4 92%)}
-.name-letters>span{
+.facet-key>span{
   --phase:calc(var(--i) * .085s);
   transform-origin:center 75%;transition:translate .42s cubic-bezier(.19,.84,.3,1.45);
   animation:arrive .91s cubic-bezier(.17,.76,.24,1.02) var(--phase) backwards,drift 5s ease-in-out calc(1s + var(--i)*.32s) infinite;
 }
 @supports (background-clip:text) or (-webkit-background-clip:text){
- .name-letters>span{
+ .facet-key>span{
   background:linear-gradient(112deg,transparent 39%,#3abaca80 45%,#9773efa1 48%,#ffc1aee0 50%,#fc91b68a 52%,transparent 58%) 100% 0 / 390% 100% no-repeat,var(--spectrum);
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 .008em 0 #fffaff) drop-shadow(-.009em .016em 0 #9ab5e2aa) drop-shadow(.009em .011em 0 #d482a670);
@@ -95,10 +95,8 @@ h1{font:700 min(14.7vw,15.8rem)/.948 Tektur,system-ui,sans-serif;letter-spacing:
   animation-iteration-count:1,infinite,infinite;animation-timing-function:cubic-bezier(.17,.76,.24,1.02),ease-in-out,linear;
   animation-fill-mode:backwards,none,none;
  }
- [data-theme=dark] .name-letters>span{filter:drop-shadow(0 .013em 0 #927db3) drop-shadow(.008em .023em 0 #d38dab94) drop-shadow(0 0 .14em #f4cddd35)}
+ [data-theme=dark] .facet-key>span{filter:drop-shadow(0 .013em 0 #927db3) drop-shadow(.008em .023em 0 #d38dab94) drop-shadow(0 0 .14em #f4cddd35)}
 }
-html:not(.still) .name-trigger:is(:hover,:focus-visible) .name-letters>span{translate:0 -.058em}
-html:not(.still) .name-trigger:is(:hover,:focus-visible) .name-letters>span:nth-child(even){translate:0 -.104em}
 @keyframes arrive{0%{opacity:0;transform:translateY(.24em) rotateX(-45deg) rotate(4deg)}70%{opacity:1;transform:translateY(-.025em) rotateX(4deg)}100%{transform:none}}
 @keyframes drift{0%,100%{transform:none}45%{transform:translateY(-.038em) rotate(-.8deg)}}
 @keyframes refraction{0%{background-position:100% 0,0 0}20%,100%{background-position:0 0,0 0}}
@@ -114,7 +112,7 @@ html:not(.still) .name-trigger:is(:hover,:focus-visible) .name-letters>span:nth-
  .hero-role{font-size:clamp(1.35rem,5.75vw,1.85rem);margin-inline:auto;max-width:16em;line-height:1.14}
  .hero-intro{width:100%;margin:.8rem auto 0;font-size:clamp(1rem,4.1vw,1.15rem);max-width:23em;text-wrap:balance}
 }
-@media(forced-colors:active){.name-letters>span{color:CanvasText;filter:none!important}}
+@media(forced-colors:active){.facet-key>span{color:CanvasText;filter:none!important}}
 
 .actions{gap:.85rem;margin-top:clamp(1.5rem,2.1vw,2.35rem)}
 .socials{margin-top:clamp(1.2rem,1.75vw,1.95rem);gap:clamp(.2rem,.55vw,.78rem);margin-left:-.48rem}
@@ -344,7 +342,7 @@ html:has(dialog[open]){overflow:hidden}
 @media(max-width:335px){.actions .btn svg{display:none}}
 .still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
 @keyframes glow{from{opacity:0}to{opacity:.5}}
-.soft-motion .horizon:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 28% 36% at 67% 43%,#fffaf652,transparent);animation:glow 5s alternate ease-in-out infinite}
+.soft-motion .horizon:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 28% 36% at 67% 43%,#fffaf652,transparent);animation:glow 3.2s alternate ease-in-out infinite}
 @keyframes surface{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
 .hello>:not(h1){animation-name:surface;animation-timing-function:cubic-bezier(.18,.65,.22,1);animation-duration:.8s;animation-fill-mode:backwards}
 .hello .actions{animation-delay:.2s}
@@ -424,7 +422,6 @@ html:has(dialog[open]){overflow:hidden}
 .secret-dialog h2{font-size:clamp(2.25rem,5vw,4rem);margin:.4rem 2rem 1.1rem}
 .secret-dialog p{color:var(--copy);margin:1rem auto;max-width:24em}
 .dialog-close{position:absolute;top:1rem;right:1rem;width:2.7rem;height:2.7rem;display:grid;place-items:center}
-#music-signal img{width:min(56%,31vh);height:auto;border-radius:50%;object-fit:cover}
 .garden-canvas{width:100%;height:auto;cursor:crosshair;background:radial-gradient(ellipse at 60% 110%,#564995,#33234b 60%,#151128);border-radius:1.25rem;color:#ecdfff;margin-bottom:1.4rem}
 .garden-canvas circle{fill:#fff6c5;stroke:none;filter:drop-shadow(0 0 6px #fff4ce)}
 .garden-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:.65rem}
@@ -536,7 +533,7 @@ html:not(.still) dialog[open]{animation:open-glass .45s cubic-bezier(.2,.74,.25,
 
 /* Carry the reflections into the margins without covering any content. */
 #undertow{display:none}
-@media(max-width:760px),(pointer:coarse) and (max-width:1024px){
+@media screen{
  html:not(.still) #undertow{display:block;position:fixed;inset:0 0 auto;z-index:-1;pointer-events:none;width:100%;height:100vh;height:100lvh;
   mask-image:linear-gradient(90deg,#000 1%,#0008 7%,#0003 22%,#0001 50%,#0003 78%,#0008 93%,#000 99%)}
  [data-theme=dark] #undertow{mask-image:linear-gradient(90deg,#000 1%,#0005 6%,#0003 17%,#0001 50%,#0003 83%,#0005 94%,#000 99%)}
@@ -545,6 +542,8 @@ html:not(.still) dialog[open]{animation:open-glass .45s cubic-bezier(.2,.74,.25,
  html:not(.still) [data-mode=gallery] .art{inset:-9.5% -1px}
  html:not(.still) [data-mode=gallery] .art:after{background:linear-gradient(transparent 27%,#0c071358 52%,#080516ec 93%)}
  html:not(.still) [data-mode=gallery] .art:before{transform:translateX(var(--gleam,-107%));opacity:.64;mask-image:linear-gradient(#000 48%,transparent 83%)}
+}
+@media screen{
  html:not(.still) .rows .seal{scale:calc(1 + .12 * var(--focus,0));rotate:calc(var(--focus,0) * -6deg);box-shadow:inset 0 0 0 1px #fff3,0 4px 20px rgb(166 123 208 / calc(.26 * var(--focus,0)))}
  .rows a,.jobs details{position:relative}
  html:not(.still) :is(.rows a,.jobs details):before{content:"";position:absolute;inset:-1px 0 auto;height:1.5px;transform:scaleX(var(--focus,0));transform-origin:left;background:linear-gradient(90deg,#f69552,#d86599,#9366d7,#70bfd7,transparent)}

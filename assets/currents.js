@@ -44,7 +44,7 @@
     canvas.width=max(1,Math.round(w*scale));canvas.height=max(1,Math.round(h*scale));
     context.setTransform(scale,0,0,scale,0,0);
   }
-  // On small screens the margins carry the same light down the entire page.
+  // The margins carry the same light down the entire page.
   // Use a single viewport-sized layer, irrespective of the length of the feed.
   const current = $('#undertow'), brush = current?.getContext('2d');
   const compact = matchMedia('(max-width:760px),(pointer:coarse) and (max-width:1024px)');
@@ -52,9 +52,9 @@
   let strands,bead;
   function sizeStream(){
     streamWidth=streamHeight=0;
-    if(!brush || !compact.matches || still())return;
+    if(!brush || still())return;
     streamWidth=current.clientWidth;streamHeight=current.clientHeight;
-    fit(current,brush,780);
+    fit(current,brush,compact.matches?780:1520);
     const w=streamWidth,h=streamHeight;
     strands=brush.createLinearGradient(0,0,0,h);
     const tones=dark()?['#67e7fc','#ba9afa','#fca4c7','#ffd494','#faaccb','#9d9afa','#96e1fc']:
@@ -75,12 +75,12 @@
     brush.clearRect(0,0,w,h);
     if(waterline>=h)return;
     const t=clock;
-    const amplitude=min(w,490),moon=dark();
+    const amplitude=min(w,compact.matches?490:880),moon=dark();
     // Each strand twists through the others. The two folds travel in opposite
     // directions, so one is always visible even in narrow gallery gutters.
     for(let side=0;side<2;side++){
       const turn=side?-1:1;
-      const angle=scrollPhase*.9+turn*t*.38+side*2.2;
+      const angle=scrollPhase*.9+turn*t*.55+side*2.2;
       const xAt=(v,k)=>{
         const a=v*7.5+angle;
         const bend=.12*sin(a)+.068*sin(a*1.85-t*.47+side)+.105;
@@ -115,7 +115,7 @@
         const x=xAt(v,.9*sin(i*2.4)),y=h*v;
         brush.globalAlpha=.94*sin(PI*v)**.45;
         if(i%4===0){
-          const radius=(i%3)*3+7+1.5*cos(i+t*.75);
+          const radius=(i%3)*4+8+2.2*cos(i+t*.9);
           brush.drawImage(bead,x-radius,y-radius,2*radius,2*radius);
         }else{
           const r=1.3+3.9*(.5+.5*cos(2*t+i*3.8))**4;
@@ -160,16 +160,40 @@
   // A bundle of caustics leaves the shell and spreads over the water. Its
   // origin tracks the aperture as the view closes in, including on phones.
   function drawWake(){
-    const w=wake.clientWidth,h=wake.clientHeight,t=clock*.65, strength=smooth(travel);
+    const w=wake.clientWidth,h=wake.clientHeight,t=clock*.88, strength=smooth(travel);
     const center=pivotX+mx*5, y=pivotY+my*3+travel*h*.135;
     ctx.clearRect(0,0,w,h);
     const beyond=w<710?1.26:1.02;
-    const ink=dark()?.52:.61;
+    const ink=dark()?.77:.88;
+    // Glass satellites emerge from the opening, then catch the light on
+    // tilted elliptical paths. Fade behind the upper half of the shell.
+    if(bead){
+      for(let k=0;k<3;k++){
+        const a=t*(.86+.17*k)+k*2.09+travel*4.8;
+        const radius=water*(1.16+.21*k)*(1+.49*strength);
+        const width=radius*1.26,depth=radius*.59;
+        const angle=-.46+.22*k+.18*sin(t*.5+k);
+        ctx.save();
+        ctx.translate(center-water*.20,y-water*.23);ctx.rotate(angle);
+        const x=width*cos(a),z=sin(a);
+        const rr=(.028+.013*k)*water*(.84+.25*z);
+        ctx.globalAlpha=.66+.28*z;
+        ctx.drawImage(bead,x-rr,depth*z-rr,rr*2,rr*2);
+        for(let j=0;j<12;j++){
+          const u=a-.105*j;
+          ctx.beginPath();ctx.ellipse(0,0,width,depth,0,u-.107,u);
+          ctx.globalAlpha=(1-j/12)*(.62+.25*sin(u));
+          ctx.lineWidth=(1.65+.9*sin(u))*(1-.055*j);
+          ctx.strokeStyle=j%3?'#fffbea':['#ffb899','#b494f8','#68dff5'][k];ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
     ctx.strokeStyle=gradient;
     for(let i=0;i<29;i++){
       const k=i/28-.5, rate=k*2.3+t;
       const reach=(.57+strength*.48)*beyond;
-      ctx.globalAlpha=((phone.matches?.18:.085)+strength*.28)*(1.1-abs(k));
+      ctx.globalAlpha=((phone.matches?.22:.14)+strength*.28)*(1.1-abs(k));
       ctx.lineWidth=i%7===0?1.45:.64;
       ctx.beginPath();
       ctx.moveTo(center,y);
@@ -229,8 +253,8 @@
   function drawForm(){
     const w=forms.clientWidth,h=forms.clientHeight;
     pen.clearRect(0,0,w,h);
-    const t=still()?0:clock, m=min(shape,meshes.length-1), a=Math.floor(m), b=min(a+1,meshes.length-1), f=smooth(m-a);
-    const span=min(w*.304,h*.437);
+    const t=still()?0:clock*1.27, m=min(shape,meshes.length-1), a=Math.floor(m), b=min(a+1,meshes.length-1), f=smooth(m-a);
+    const span=min(w*.335,h*.456);
     const yaw=.17*sin(t*.41)+mx*.24,pitch=.12*cos(t*.35)+my*.21;
     const c=cos(yaw),s=sin(yaw),d=cos(pitch),r=sin(pitch);
     const n=phone.matches?32:48, steps=phone.matches?95:141;
@@ -289,7 +313,7 @@
     }
     if(still())return;
     if(sceneOn){
-      const zoom=1+travel*(innerWidth<=700?.26:.48);
+      const zoom=1+travel*(innerWidth<=700?.38:.58);
       horizon.style.scale=zoom.toFixed(4);
       horizon.style.translate=(mx*5).toFixed(1)+'px '+(travel*top.height*.135+my*3).toFixed(1)+'px';
       $('.hello').style.translate='0 '+(-32*travel).toFixed(1)+'px';
@@ -319,22 +343,22 @@
           art.style.setProperty('--gleam',(-107+214*smooth(clamp((pos-.045)/.4))).toFixed(2)+'%');
           continue;
         }
-        if(art.style.getPropertyValue('--gleam'))art.style.removeProperty('--gleam');
-        link.style.transform=entry<.001?'':'perspective(1050px) translateY('+(entry*26)+'px) rotateX('+(entry*10)+'deg) rotateZ('+(bank*entry*2.6)+'deg) scale('+(1-entry*.055)+')';
+        art.style.setProperty('--gleam',(-104+208*smooth(clamp((pos-.06-abs(col)*.075)/.4))).toFixed(2)+'%');
+        link.style.transform=entry<.001?'':'perspective(1050px) translateY('+(entry*38)+'px) rotateX('+(entry*15)+'deg) rotateZ('+(bank*entry*3.2)+'deg) scale('+(1-entry*.079)+')';
         art.style.translate='0 '+((.5-pos)*8).toFixed(2)+'%';
       }else{
         const shift=parseFloat(el.style.translate.split(' ')[1])||0;
         const amount=1-smooth(clamp((height-box.top+shift+5)/min(compact.matches?225:170,height*.3)));
-        if(compact.matches&&el.matches('.rows a,.jobs details,.companies li')){
+        if(el.matches('.rows a,.jobs details,.companies li')){
           const proximity=1-smooth(clamp(abs(box.top-shift+box.height*.5-height*.45)/(height*.4)));
           el.style.setProperty('--focus',proximity.toFixed(3));
         }
         const item=el.matches('.about figure')?el.firstElementChild.firstElementChild:el;
         if(el.matches('.about figure')){
-          item.style.scale=(1-(compact.matches?.135:.075)*amount).toFixed(3);
+          item.style.scale=(1-(compact.matches?.14:.12)*amount).toFixed(3);
           item.style.rotate=(-2.5*amount).toFixed(2)+'deg';
         }else{
-          item.style.translate=amount>.001?'0 '+(amount*(compact.matches?31:15)).toFixed(2)+'px':'';
+          item.style.translate=amount>.001?'0 '+(amount*(compact.matches?35:29)).toFixed(2)+'px':'';
           item.style.opacity=amount>.001?1-.62*amount:'';
         }
       }

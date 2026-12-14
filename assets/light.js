@@ -34,7 +34,7 @@
       float peak=max(0.,sin(phase+t*.91));
       float d=length(q);
       float ray=max(.0,1.-d*18.);
-      return peak*peak*peak*peak*(ray*ray/(1.+min(q.x,q.y)*790.)+.50/(1.+d*d*8800.));
+      return peak*peak*peak*peak*(ray*ray/(1.+min(q.x,q.y)*790.)+.67/(1.+d*d*7200.));
     }
     void main(){
       vec2 p=uv;
@@ -54,7 +54,7 @@
           +.27*sin(uv.y*505.-cos(uv.x*42.+t)*3.+t*1.79)
           +.72*sin(length(basin)*80.-t*1.84);
         ripple=water*wave;
-        p.y+=ripple*.00098;
+        p.y+=ripple*.0016;
         p.x+=water*.00124*sin(uv.y*157.+t*.67);
         p+=water*delta*vec2(.003,.006)*pulseFade*sin(45.*ring);
       }
@@ -69,14 +69,14 @@
       vec2 offset=(uv-cursor)*metric;
       float halo=exp(-17.*dot(offset,offset))*response;
       float glass=smoothstep(.30,.48,uv.x)*(1.-smoothstep(.76,.81,uv.y));
-      float bow=length(d)*13.3+1.8*d.x+1.4*sin(d.y*3.2+t*.21)-t*.84;
+      float bow=length(d)*13.3+1.8*d.x+1.4*sin(d.y*3.2+t*.21)-t*1.28;
       float glint=max(0.,cos(bow));
       float ridge=glint*glint*glint*glint;
       float luma=dot(rgb,vec3(.2126,.7152,.0722));
       float light=smoothstep(.37,.94,luma);
       vec3 prism=.86+.14*cos(bow*.45+vec3(.0,2.1,4.2));
-      rgb+=prism*glass*light*(.112*ridge+.105*halo-.030);
-      rgb+=.027*ripple*luma+vec3(1.,.91,.82)*pulseFade*.105;
+      rgb+=prism*glass*light*(.166*ridge+.132*halo-.047);
+      rgb+=.039*ripple*luma+vec3(1.,.91,.82)*pulseFade*.105;
       float stars=shimmer(p,vec2(.586,.089),.1)+shimmer(p,vec2(.819,.05),1.7)
         +shimmer(p,vec2(.912,.36),3.4)+shimmer(p,vec2(.411,.311),5.)
         +shimmer(p,vec2(.647,.754),1.1)+shimmer(p,vec2(.77,.273),4.1)

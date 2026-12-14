@@ -83,7 +83,7 @@
     event.preventDefault();
     const link = event.currentTarget;
     const talk = link.hasAttribute('data-talk');
-    const title = talk ? 'At the United Nations' : link.querySelector('h3')?.textContent || link.textContent.trim();
+    const title = talk ? 'At the United Nations' : link.dataset.title || link.querySelector('h3')?.textContent || link.textContent.trim();
     const set = link.hasAttribute('data-set');
     const frame = document.createElement('iframe');
     frame.title = title;
@@ -104,6 +104,7 @@
     music.pause();
     stage.replaceChildren(loading,frame);
     viewer.showModal();
+    viewer.classList.toggle('audio-viewer',set);
     $('.viewer-head button').focus();
     window.dispatchEvent(new Event('scenechange'));
   }

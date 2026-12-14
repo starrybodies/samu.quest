@@ -27,10 +27,13 @@
   } catch {}
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) page.classList.add('still');
  </script>
- <link rel="stylesheet" href="/assets/tide.css?v=prism-2">
- <script defer src="/assets/tide.js?v=current-3"></script>
- <script defer src="/assets/currents.js?v=prism-1"></script>
- <script defer src="/assets/light.js?v=current-3"></script>
+ <link rel="stylesheet" href="/assets/tide.css?v=facets-1">
+ <link rel="stylesheet" href="/assets/facets.css?v=1">
+ <script defer src="/assets/facets.js?v=1"></script>
+ <script defer src="/assets/exhibit-motion.js?v=1"></script>
+ <script defer src="/assets/tide.js?v=facets-1"></script>
+ <script defer src="/assets/currents.js?v=facets-1"></script>
+ <script defer src="/assets/light.js?v=facets-1"></script>
  <script defer src="/assets/easter-eggs.js?v=current-3"></script>
  <script defer src="/assets/updates.js?v=current-3"></script>
  <script defer src="/_vercel/insights/script.js"></script>
@@ -101,7 +104,7 @@
   <canvas id="wake" aria-hidden="true"></canvas>
   <div class="wrap intro">
    <div class="hello">
-    <h1 id="title" aria-label="SAMU"><a href="/sun-rose.html" class="name-trigger" aria-haspopup="dialog" aria-label="SAMU, discover Sun Rose"><span class="name-letters" aria-hidden="true"><span style="--i:0">S</span><span style="--i:1">A</span><span style="--i:2">M</span><span style="--i:3">U</span></span></a></h1>
+    <h1 id="title" aria-label="SAMU"><span class="name-letters"><a href="/sun-rose.html" class="facet-key" aria-label="S · Sun Rose" data-letter="S" data-label="Sun Rose" style="--i:0"><span>S</span></a><a href="#engineering" class="facet-key" aria-label="A · Agentic engineering" data-letter="A" data-label="Agentic engineering" style="--i:1"><span>A</span></a><a href="/growth-practice.html" class="facet-key" aria-label="M · Marketing" data-letter="M" data-label="Marketing" style="--i:2"><span>M</span></a><a href="#projects" class="facet-key" aria-label="U · Understanding" data-letter="U" data-label="Understanding" style="--i:3"><span>U</span></a></span></h1>
     <p class="hero-role">Growth, marketing, and community leadership for the agentic era.</p>
     <p class="hero-intro">I bring products to market, grow communities, and build the agentic systems behind the work.</p>
     <div class="actions">
@@ -421,12 +424,55 @@
  <div class="garden-controls"><button class="btn solid grow-network" type="button">Grow a connection</button><button class="btn glass reset-network" type="button">Reset</button></div>
  <p class="garden-count" role="status">0 connections</p>
 </dialog>
-<dialog class="secret-dialog" id="music-signal" aria-labelledby="music-title">
- <form method="dialog"><button class="dialog-close glass" aria-label="Close music discovery"><svg aria-hidden="true"><use href="#i-close"/></svg></button></form>
- <h2 id="music-title">Sun Rose</h2>
- <img src="/images/sunrose.jpg" width="1080" height="1080" alt="Sun Rose artwork" loading="lazy">
- <p>I produce and play electronic music as Sun Rose.</p>
- <a class="btn solid" href="/sun-rose.html">Explore the music</a>
+<dialog id="facets" aria-label="SAMU">
+ <div class="facet-bar">
+  <div role="group" aria-label="Explore SAMU"><button type="button" aria-label="S · Sun Rose" data-to="S">S</button><button type="button" aria-label="A · Agentic engineering" data-to="A">A</button><button type="button" aria-label="M · Marketing" data-to="M">M</button><button type="button" aria-label="U · Understanding" data-to="U">U</button></div>
+  <button type="button" class="facet-close" aria-label="Close panel"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+ </div>
+ <div class="facet-sky" aria-hidden="true">
+  <canvas></canvas>
+  <img class="sun-record" src="/images/sunrose.jpg" loading="lazy" width="1080" height="1080" alt="">
+ </div>
+ <div class="facet-body" aria-live="polite">
+   <section data-pane="S" hidden>
+    <h2 id="facet-S">Sun Rose</h2>
+    <p>I DJ and produce as Sun Rose. Follow the bass from a Halloween dance floor to a château in France.</p>
+    <div class="facet-links">
+     <a href="https://soundcloud.com/djsunrose/cosmic" data-set data-title="Making Contact"><span class="token"><svg aria-hidden="true"><use href="#i-sound"/></svg></span><span><strong>Making Contact</strong><small>Midnight at Cosmic Conference</small></span><svg aria-hidden="true"><use href="#i-play"/></svg></a>
+     <a href="https://soundcloud.com/djsunrose/chateau" data-set data-title="Rythme du Chateau"><span class="token"><svg aria-hidden="true"><use href="#i-soundcloud"/></svg></span><span><strong>Rythme du Chateau</strong><small>Live at the Château de Vallery</small></span><svg aria-hidden="true"><use href="#i-play"/></svg></a>
+    </div>
+    <a class="facet-more" href="/sun-rose.html">More from Sun Rose</a>
+   </section>
+   <section data-pane="A" hidden>
+    <h2 id="facet-A">Agentic engineering</h2>
+    <p>I build tools people and AI agents can use together. In Overshoot, you and your agent can query the same data behind the map.</p>
+    <div class="facet-links">
+     <a href="https://overshoot.gaiaai.xyz/" data-preview data-title="Overshoot"><span class="token"><img src="/images/projects/overshoot.webp" width="48" height="48" alt="" loading="lazy"></span><span><strong>Overshoot</strong><small>Explore how materials move between countries.</small></span><svg aria-hidden="true"><use href="#i-expand"/></svg></a>
+     <a href="https://reword.symbai.studio/" target="_blank" rel="noopener" data-title="Reword"><span class="token"><svg aria-hidden="true"><use href="#i-ai"/></svg></span><span><strong>Reword</strong><small>Teach Claude Code or Codex your writing voice.</small></span><svg aria-hidden="true"><use href="#i-compass"/></svg></a>
+    </div>
+    <a class="facet-more" href="https://symbai.studio/empowerment#sessions" target="_blank" rel="noopener">Build with me</a>
+   </section>
+   <section data-pane="M" hidden>
+    <h2 id="facet-M">Marketing</h2>
+    <p>I help founders tell the story of a product, bring it to market and grow a community around it.</p>
+    <div class="facet-links">
+     <a href="#daylight" data-title="Daylight"><span class="token"><svg aria-hidden="true"><use href="#i-sun"/></svg></span><span><strong>Daylight</strong><small>Our leads roughly tripled in eight months.</small></span><svg aria-hidden="true"><use href="#i-compass"/></svg></a>
+     <a href="#worldcoin" data-title="Worldcoin"><span class="token"><img src="/images/worldcoin-logo.svg" width="48" height="48" alt="" loading="lazy"></span><span><strong>Worldcoin</strong><small>Our Discord grew from 5,000 to 50,000 members.</small></span><svg aria-hidden="true"><use href="#i-compass"/></svg></a>
+    </div>
+    <a class="facet-more" href="/growth-practice.html">My approach to growth</a>
+   </section>
+   <section data-pane="U" hidden>
+    <h2 id="facet-U">Understanding</h2>
+    <p>What does a higher dimension feel like? How do you draw a memory? Four worlds to explore.</p>
+    <div class="facet-links">
+     <a href="https://five.samu.quest/" data-preview data-title="Five"><span class="token"><img src="/images/tide/five.jpg" width="48" height="48" alt="" loading="lazy"></span><span><strong>Five</strong><small>A journey through nine dimensions</small></span><svg aria-hidden="true"><use href="#i-expand"/></svg></a>
+     <a href="https://hypersigil.samu.quest/" data-preview data-title="Hypersigil"><span class="token"><img src="https://hypersigil.samu.quest/figures/mellon-10v-thumb.webp" width="48" height="48" alt="" loading="lazy"></span><span><strong>Hypersigil</strong><small>The medieval art of memory</small></span><svg aria-hidden="true"><use href="#i-expand"/></svg></a>
+     <a href="https://protopia.symbiocene.si/" data-preview data-title="Protopia"><span class="token"><img src="/images/tide/protopia.webp" width="48" height="48" alt="" loading="lazy"></span><span><strong>Protopia</strong><small>A city in the rain, drawn in text</small></span><svg aria-hidden="true"><use href="#i-expand"/></svg></a>
+     <a href="https://chakra.samu.quest/" data-preview data-title="Chakra"><span class="token"><img src="/images/tide/chakra.webp" width="48" height="48" alt="" loading="lazy"></span><span><strong>Chakra</strong><small>Seven worlds of the subtle body</small></span><svg aria-hidden="true"><use href="#i-expand"/></svg></a>
+    </div>
+
+   </section>
+ </div>
 </dialog>
 <dialog id="viewer" aria-labelledby="project-name">
  <div class="viewer-head">
