@@ -109,7 +109,7 @@ export function walkingRoute(from,to) {
   return [];
 }
 export function addLandscape(T,scene) {
-  const rng=seeded(71403), segments=104, rings=19;
+  const rng=seeded(71403), segments=104, rings=32;
   const top=[], colors=[], cliff=[], cliffColors=[];
   const point=(i,f)=>{
     const a=TAU*i/segments, r=shoreline(a)*f;
@@ -124,7 +124,7 @@ export function addLandscape(T,scene) {
   for(let ring=1;ring<=rings;ring++) for(let i=0;i<segments;i++) {
     const frac=ring/rings, a=point(i,frac), b=point(i+1,frac);
     const c=point(i,(ring-1)/rings), d=point(i+1,(ring-1)/rings);
-    const meadow = frac>.975 ? '#8d9384' : frac>.922 ? '#828a78' : '#778d74';
+    const meadow = frac>.975 ? '#c3a990' : frac>.922 ? '#9db785' : Math.sin(a[0]*.43)+Math.sin(a[2]*.65) > .36 ? '#85b88b' : '#6baa8c';
     triangle(top,colors,a,c,b,meadow,.13);
     if(ring>1) triangle(top,colors,b,c,d,meadow,.13);
     if(ring===rings) {
@@ -160,9 +160,9 @@ export function addLandscape(T,scene) {
       paths.push([p.x,p.z]);
       for(const [edge,sign] of [[left,1],[right,-1]]) {
         const x=p.x+d.z*w*sign,z=p.z-d.x*w*sign;
-        edge.push([x,groundHeight(x,z)+.19,z]);
+        edge.push([x,groundHeight(x,z)+.085,z]);
       }
-      if(i) {triangle(ribbon,rgb,left[i-1],left[i],right[i-1],'#dbd8c2',.055);triangle(ribbon,rgb,left[i],right[i],right[i-1],'#d4cebe',.04);}
+      if(i) {triangle(ribbon,rgb,left[i-1],left[i],right[i-1],'#ffdbad',.035);triangle(ribbon,rgb,left[i],right[i],right[i-1],'#f9d7ab',.04);}
     }
     surface(ribbon,rgb);
     const threadPoints=left.map(([x,y,z])=>new T.Vector3(x,y+.025,z));
@@ -181,20 +181,10 @@ export function addLandscape(T,scene) {
     const mesh=new T.Mesh(geometry,mat);mesh.position.set(x,y,z);mesh.receiveShadow=true;scene.add(mesh);return mesh;
   };
   const plazaY=groundHeight(0,0);
-  add(new T.CylinderGeometry(3.35,3.55,.28,44),material('#bdcdd1'),0,plazaY+.1,0);
+  add(new T.CylinderGeometry(3.35,3.55,.28,44),material('#c9b9c4'),0,plazaY+.1,0);
   const inlay=add(new T.TorusGeometry(2.75,.065,5,60),new T.MeshBasicMaterial({color:'#f7b79e'}),0,plazaY+.27,0);inlay.rotation.x=Math.PI/2;
-  // Three woven filaments bring the original portfolio cover into the plaza.
-  const filamentColors=['#f7b79e','#9cc9ee','#f3a2d9'];
-  const plinth=add(new T.CylinderGeometry(1.16,1.36,.47,32),material('#363938'),0,plazaY+.37,0);
-  for(const [k,color] of filamentColors.entries()){
-    const points=[];
-    for(let i=0;i<=38;i++){
-      const u=i/38, turn=u*TAU*1.05+k*TAU/3, radius=.28+.48*Math.sin(Math.PI*u);
-      points.push(new T.Vector3(Math.cos(turn)*radius,plinth.position.y+.23+u*3.15,Math.sin(turn)*radius));
-    }
-    const strand=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(points),40,.079,6,false),
-      new T.MeshPhongMaterial({color,emissive:color,emissiveIntensity:.15,shininess:90,specular:0xffede0}));
-    scene.add(strand);
+  for(let i=0;i<3;i++){
+    add(new T.CylinderGeometry(1.22-i*.21,1.41-i*.21,.28,12),material(['#77658c','#f9ca74','#60496a'][i]),0,plazaY+.39+i*.28,0);
   }
   // Trees, coastal boulders, and flowers are instanced so their number has little draw cost.
   const category=new Map(), temp=new T.Object3D();
@@ -222,12 +212,21 @@ export function addLandscape(T,scene) {
     const e=edgeRatio(x,z);
     if(e>.953 || e<.20 || locations.some(p=>Math.hypot(p.x-x,p.z-z)<4.2) || Math.hypot(x-beaconLocation.x,z-beaconLocation.z)<2.2 || paths.some(p=>(x-p[0])**2+(z-p[1])**2<2.05)) continue;
     const y=groundHeight(x,z),v=rng();
-    if(v < (e>.62 ? .34 : .09)) {
+    if(z>9 && Math.abs(x-1.6)<2.45)continue;
+    if(v<.061 && e>.41 && z<9) {
+      const h=2.6+2.4*rng(),a=rng()*TAU;
+      instance('trunks',trunk,'#674557',x,y+.34*h,z,1.45,h*.68,1.45);
+      const palette=x<0?['#c9587c','#e7708a','#ff96a1','#ffc390']:['#924d8c','#bd659d','#f085ad','#ffa2c6'];
+      for(let j=0;j<9;j++) {
+        const u=j*.68+a, r=h*(j===8?.06:.28),f=h*(.19+.14*rng());
+        instance('leaves',stone,palette[Math.floor(j/3.0)+1],x+r*Math.cos(u), y+h*(.65+.028*j), z+r*Math.sin(u),f,f*.83,f*.95,u*.7,u);
+      }
+    } else if(v < (e>.62 ? .34 : .09)) {
       const h=(1.4+rng()*2.8)*(z>6?.75:1), r=h*.25,turn=rng()*TAU;
       instance('trunks',trunk,'#826768',x,y+h*.30,z,1,h*.6,1);
-      instance('trees',cone,'#374f51',x,y+h*.46,z,r,h*.52,r,0,turn);
-      instance('trees',cone,'#4d6964',x,y+h*.64,z,r*.80,h*.57,r*.8,0,turn+.5);
-      instance('trees',cone,'#69877a',x,y+h*.84,z,r*.55,h*.52,r*.55,0,turn);
+      instance('trees',cone,'#213f58',x,y+h*.46,z,r,h*.52,r,0,turn);
+      instance('trees',cone,'#266368',x,y+h*.64,z,r*.80,h*.57,r*.8,0,turn+.5);
+      instance('trees',cone,'#429481',x,y+h*.84,z,r*.55,h*.52,r*.55,0,turn);
     } else if(v<.32 && e>.68) {
       const a=.28+rng()*.58; instance('stone',stone,'#95a5ae',x,y+.04,z,a,a*.69,a*.75,.3,rng()*TAU,.12);
     } else if(v<.70) {
@@ -248,16 +247,23 @@ export function addLandscape(T,scene) {
       instance('globes',bud,'#fff0d6',x,y+1.01,z,.16,.23,.16);
     }
   }
-  // Distant Gulf Islands frame the far water.
-  for(let i=0;i<30;i++){
-    const a=TAU*i/30;const radius=87+rng()*50,x=Math.sin(a)*radius,z=Math.cos(a)*radius;
-    instance('distant',stone,'#57779b',x,-2.8,z,5+rng()*10,1.8+rng()*3.5,4+rng()*9,0,rng()*TAU);
+  // Flowering meadow. One shared cluster per patch of ground.
+  for(let i=0;i<2900;i++){
+    const x=(rng()-.5)*47,z=(rng()-.5)*33;
+    if(edgeRatio(x,z)>.96 || Math.hypot(x,z)<3.5 || paths.some(p=>(x-p[0])**2+(z-p[1])**2<.62))continue;
+    const y=groundHeight(x,z),h=.085+rng()*.3;
+    const tint=['#54a988','#a4d578','#459c89','#64cd90','#92c680'][i%5];
+    for(let j=0;j<3;j++)instance('grass',()=>new T.ConeGeometry(1,1,3),tint,x+j*.064,y+h*.34,z,.045,h*(1+.33*Math.sin(j+i)),.052,.16,i,.55*(1-j));
+    if(i%4===0)instance('blooms',bud,['#fff689','#fff9d8','#ff8297','#f588d3','#c9aeff'][i%5],x,y+h*.92,z,.083,.075,.093,.2,i);
   }
+  const canopy=[];
   for(const [name,{geo,items}] of category){
     const mat=name==='globes'? new T.MeshBasicMaterial():new T.MeshLambertMaterial({flatShading:true,side:name==='trees'?T.DoubleSide:T.FrontSide});
     const mesh=new T.InstancedMesh(geo,mat,items.length);
+    mesh.name=name;
+    if(['trees','trunks','leaves'].includes(name))canopy.push({mesh,items,hidden:new Set()});
     items.forEach(([matrix,color],i)=>{mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,color);});
-    mesh.castShadow=['trunks','trees','stone','dock','posts'].includes(name);mesh.receiveShadow=true;scene.add(mesh);
+    mesh.castShadow=['trunks','trees','leaves','stone','dock','posts'].includes(name);mesh.receiveShadow=true;scene.add(mesh);
   }
   const waterMaterial=new T.ShaderMaterial({
     uniforms:{time:{value:0},aurora:{value:0}},
@@ -268,23 +274,44 @@ export function addLandscape(T,scene) {
         vec2 p=pos.xz;
         float scale=length(p/vec2(25.,18.));
         float shore=1.-smoothstep(1.,1.58,scale);
-        vec3 color=mix(vec3(.085,.134,.18),vec3(.25,.42,.48),shore*.88);
+        vec3 color=mix(vec3(.157,.305,.54),vec3(.21,.79,.77),shore*.88);
         float ripple=sin(p.y*2.5+sin(p.x*.52+time*.28)*1.6+time*.56);
         float flicker=sin(p.x*1.05+p.y*.30+sin(p.y*.8-time*.25));
         float line=smoothstep(.925,1.,ripple)*smoothstep(.22,.99,flicker);
         color+=vec3(.18,.21,.22)*line*(.21+.60*shore);
         float lavender=exp(-abs(p.x-18.+p.y*.3)*.095);
         color+=vec3(.17,.095,.12)*lavender*(.3+line*.8);
-        float farwater=smoothstep(65.,190.,length(p));
-        color=mix(color,vec3(.36,.43,.52),farwater);
+        float farwater=smoothstep(26.,98.,length(p));
+        color=mix(color,vec3(.83,.62,.78),farwater);
         float curve=p.x*.16+sin(p.y*.17+time*.17)*1.2+sin(p.y*.53+time*.68)*.17;
         float stream=.5+.5*cos(curve+sin(p.x*.11-time*.14));
         float openSea=smoothstep(.99,1.85,scale);
         vec3 reflected=mix(vec3(.12,.56,.46),vec3(.62,.31,.55),.5+.5*sin(curve*.6));
         color=mix(color,color*vec3(.47,.56,.77)+reflected*openSea*pow(stream,3.)*(.18+.19*line),aurora);
+        float glitter=exp(-abs(p.x+p.y*.27-1.5*cos(p.y*1.1+time))*.26);
+        color+=vec3(1.,.63,.37)*glitter*(.22+line*.68);
+        float wave=sin(scale*114.+sin(p.x*.73+p.y*.48)+time*2.);
+        color+=vec3(.56,.79,.82)*smoothstep(.64,1.,wave)*exp(-abs(scale-.986)*14.);
         gl_FragColor=vec4(color,1.);
       }`,side:T.DoubleSide
   });
   const water=add(new T.PlaneGeometry(440,440),waterMaterial,0,-1.12,0);water.rotation.x=-Math.PI/2;
-  return {land,waterMaterial};
+  // Hide only foliage between the lens and the traveler. Preserve the static shadow pass.
+  const hiddenMatrix=new T.Matrix4().makeTranslation(0,-300,0);
+  const center=new T.Vector3();
+  function clearSight(ray,distance,reset=false){
+    for(const {mesh,items,hidden} of canopy) {
+      for(let i=0;i<items.length;i++){
+        const matrix=items[i][0];
+        center.setFromMatrixPosition(matrix);
+        const depth=(center.x-ray.origin.x)*ray.direction.x+(center.y-ray.origin.y)*ray.direction.y+(center.z-ray.origin.z)*ray.direction.z;
+        const r=mesh.name==='trunks'?1:matrix.getMaxScaleOnAxis()*(mesh.name==='leaves'?1.04:.55)+.35;
+        const block=!reset && depth>-.5 && depth<distance+.3 && ray.distanceSqToPoint(center)<r*r;
+        if(block===hidden.has(i))continue;
+        if(block)hidden.add(i);else hidden.delete(i);
+        mesh.setMatrixAt(i,block?hiddenMatrix:matrix);mesh.instanceMatrix.needsUpdate=true;
+      }
+    }
+  }
+  return {land,waterMaterial,clearSight};
 }

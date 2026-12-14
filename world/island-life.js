@@ -2,8 +2,8 @@ import { groundHeight } from './island-ground.js';
 import { tideStars } from './island-quest.js';
 
 function makeFox(T) {
-  const copper = new T.MeshStandardMaterial({ color: '#c67443', roughness: 0.85, flatShading: true });
-  const cream = new T.MeshStandardMaterial({ color: '#f6dfb8', roughness: 1 });
+  const copper = new T.MeshStandardMaterial({ color: '#ef7637', roughness: 0.85, flatShading: true });
+  const cream = new T.MeshStandardMaterial({ color: '#fff3d4', roughness: 1 });
   const ink = new T.MeshStandardMaterial({ color: '#473b40', roughness: 1 });
   const round = new T.SphereGeometry(1, 8, 6),
     point = new T.ConeGeometry(1, 1, 4);
@@ -101,6 +101,7 @@ function makeGull(T, light, dark) {
     wing.add(new T.Mesh(geo, [light, dark]));
     wings.push(wing);
   }
+  bird.scale.setScalar(.76);
   return { bird, wings };
 }
 function makeRowboat(T) {
@@ -176,7 +177,7 @@ function makeAurora(T) {
         float a=(uv.x-.5)*3.65;
         float fold=sin(3.0*a+time*.12)+.48*sin(7.0*a-time*.20);
         float radius=29.5+fold*1.7+uv.y*1.4;
-        float height=.3+1.1*fold+uv.y*(8.0+2.0*cos(5.0*a+time*.2));
+        float height=9.4+1.5*fold+uv.y*(15.0+2.0*cos(5.0*a+time*.2));
         gl_Position=projectionMatrix*modelViewMatrix*vec4(-sin(a+bearing)*radius,height,-cos(a+bearing)*radius,1.0);
       }`,
     fragmentShader: `varying vec2 vUv;
@@ -190,7 +191,7 @@ function makeAurora(T) {
         fade*=smoothstep(0.,.12,vUv.x)*(1.-smoothstep(.88,1.,vUv.x));
         vec3 lower=mix(vec3(.035,.72,.39),vec3(.095,.46,.88),.5+.5*sin(a*3.0));
         vec3 col=mix(lower,vec3(.76,.24,.51),y);
-        gl_FragColor=vec4(col,strength*fade*strands*(.52+.12*sin(4.0*a+time*.15)));
+        gl_FragColor=vec4(col,strength*fade*strands*(.81+.12*sin(4.0*a+time*.15)));
         #include <colorspace_fragment>
       }`,
   });
@@ -204,7 +205,7 @@ export function addIslandLife(T, scene, landing) {
   const boat = makeRowboat(T);
   scene.add(boat);
   const fox = makeFox(T);
-  scene.add(fox.body);
+  scene.add(fox.body);fox.body.traverse(o=>o.castShadow=false);
   fox.body.position.set(landing.x - 1, groundHeight(landing.x - 1, landing.z), landing.z);
   const plumage = new T.MeshStandardMaterial({ color: '#eee8da', side: T.DoubleSide, roughness: 1 });
   const wingtips = new T.MeshStandardMaterial({ color: '#5c6978', side: T.DoubleSide, roughness: 1 });
@@ -272,6 +273,13 @@ export function addIslandLife(T, scene, landing) {
       position3.x += (dx * step) / d;
       position3.z += (dz * step) / d;
     }
+    // Let the fox trot beside the traveler instead of stopping directly behind them.
+    const alongX=Math.cos(bearing),alongZ=-Math.sin(bearing);
+    const side=(position3.x-avatar.x)*alongX+(position3.z-avatar.z)*alongZ;
+    if(Math.abs(side)<1.1){
+      const delta=((side>0?1:-1)*1.14-side)*(still?1:1-Math.exp(-dt*4));
+      position3.x+=alongX*delta;position3.z+=alongZ*delta;
+    }
     if (step > 0.003) fox.body.rotation.y = Math.atan2(dx, dz);
     const running = !still && d > 1.65,
       beat = running ? Math.sin(time * 14) : 0;
@@ -330,6 +338,7 @@ export function addIslandLife(T, scene, landing) {
   }
   return {
     stars,
+    showFox(value){fox.body.visible=value;},
     foxPosition: fox.body.position,
     greet() {
       greetingAge = 0;

@@ -524,16 +524,22 @@ export function buildLandmark(THREE,id) {
 export function buildTraveler(THREE) {
   const a=atelier(THREE);
   const {box,beam,ball,cyl,add}=a;
+  const legs=[];
   for(const side of [-1,1]){
-    box(side*.115,.22,.008,.148,.32,.15,P.ink,[side*.044,0,side*.037]);
-    ball(side*.119,.085,.052,.112,.086,.159,P.redwood);
+    const leg=atelier(THREE);
+    leg.box(0,-.14,0,.152,.31,.16,'#353156');
+    leg.ball(0,-.32,.045,.113,.102,.16,'#622c3c');
+    leg.cyl(0,-.212,0,.101,.101,.037,'#f1ae53');
+    const boot=leg.finish();
+    boot.position.set(side*.125,.42,0);
+    a.group.add(boot);legs.push(boot);
   }
   cyl(0,.58,0,.19,.25,.52,P.blueSlate,9);
   cyl(0,.77,0,.21,.213,.062,P.copper,10);
   ball(0,.916,0,.24,.238,.184,P.patina);
   // The opening in the traveler's coral cape faces forward, revealing the satchel.
   const geom=new THREE.CylinderGeometry(.15,.35,.70,13,1,true,Math.PI*.23,Math.PI*1.55);
-  add(geom,P.peach,[0,.76,-.043],[1,1,.82]);
+  add(geom,'#dc493e',[0,.76,-.043],[1,1,.82]);
   geom.dispose();
   for(const side of [-1,1]) {
     beam([side*.184,1.03,-.085],[side*.29,.49,.113],.052,side===1?P.burnished:P.copper);
@@ -557,7 +563,35 @@ export function buildTraveler(THREE) {
   beam([.34,.015,.15],[.26,1.46,.103],.032,P.darkCopper);
   ball(.26,1.50,.103,.076,.095,.061,P.copper,undefined,'glaze');
   ball(.26,1.526,.129,.052,.065,.047,P.sky,undefined,'glow');
+  // A sun-stitched cloak and wide pilgrim hat, legible from the trailing camera.
+  cyl(0,.44,-.052,.353,.369,.052,'#ffa638',14);
+  cyl(0,.404,-.052,.371,.382,.034,'#ffe399',14,undefined,'glow');
+  cyl(0,1.11,0,.25,.251,.11,'#1196ac',12);
+  ball(0,.795,-.258,.091,.096,.035,'#ffe592',undefined,'glow');
+  for(let i=0;i<8;i++){
+    const theta=i*TAU/8, dx=Math.sin(theta), dy=Math.cos(theta);
+    beam([dx*.112,.795+dy*.112,-.258+dy*.026],[dx*.155,.795+dy*(i%2?.16:.19),-.265+dy*.044],.012,'#ffd875','glow');
+  }
+  cyl(0,1.475,0,.39,.48,.041,'#703444',22);
+  cyl(0,1.517,0,.258,.476,.065,'#ffc34c',22);
+  cyl(0,1.614,0,.175,.266,.155,'#ed9033',15);
+  cyl(0,1.548,0,.26,.274,.06,'#295376',15);
+  beam([.207,1.56,-.04],[.39,1.92,-.05],.014,P.burnished);
+  ball(.375,1.816,-.05,.054,.181,.034,'#4bd7db',[0,0,-.61]);
+  const sash=atelier(THREE);
+  sash.box(0,0,-.205,.126,.047,.45,'#24caca',[.17,0,0]);
+  sash.box(.03,.02,-.596,.112,.045,.36,'#41adcf',[-.26,-.17,0]);
+  sash.box(.064,-.022,-.75,.116,.046,.037,P.cream,[-.26,-.17,0]);
+  const ribbon=sash.finish();ribbon.position.set(-.098,1.115,-.178);
+  a.group.add(ribbon);
   const group=a.finish();
+  group.userData.walk=(step,running,t,airborne)=>{
+    legs[0].rotation.x=airborne?.77:running?.62*Math.sin(step):0;
+    legs[1].rotation.x=airborne?-.56:-legs[0].rotation.x;
+    ribbon.rotation.x=(running?.15:-.68)+.12*Math.sin(t*3.5);
+    ribbon.rotation.y=.45+.27*Math.sin(t*4);
+  };
+
   group.name='traveler';
   return group;
 }
