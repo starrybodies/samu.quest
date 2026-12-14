@@ -44,7 +44,100 @@
     canvas.width=max(1,Math.round(w*scale));canvas.height=max(1,Math.round(h*scale));
     context.setTransform(scale,0,0,scale,0,0);
   }
+  // On small screens the margins carry the same light down the entire page.
+  // Use a single viewport-sized layer, irrespective of the length of the feed.
+  const current = $('#undertow'), brush = current?.getContext('2d');
+  const compact = matchMedia('(max-width:760px),(pointer:coarse) and (max-width:1024px)');
+  let streamWidth=0,streamHeight=0,scrollPhase=0,waterline=0;
+  let strands,bead;
+  function sizeStream(){
+    streamWidth=streamHeight=0;
+    if(!brush || !compact.matches || still())return;
+    streamWidth=current.clientWidth;streamHeight=current.clientHeight;
+    fit(current,brush,780);
+    const w=streamWidth,h=streamHeight;
+    strands=brush.createLinearGradient(0,0,0,h);
+    const tones=dark()?['#67e7fc','#ba9afa','#fca4c7','#ffd494','#faaccb','#9d9afa','#96e1fc']:
+                        ['#2797b7','#7553d8','#d25ba1','#ef8b43','#dc5983','#8861d4','#168ca4'];
+    tones.forEach((tone,i)=>strands.addColorStop(i/6,tone));
+    // The same pearl is drawn at several depths. Bake its highlights once.
+    bead=document.createElement('canvas');bead.height=bead.width=100;
+    const b=bead.getContext('2d');
+    const rim=b.createRadialGradient(57,58,1,50,50,47);
+    ['#edcfff11','#f6fff854','#ffd2ada6','#e5bafb8c','#8c91cbae','#ffffffed'].forEach((tone,i)=>rim.addColorStop([0,.49,.68,.81,.94,1][i],tone));
+    b.fillStyle=rim;b.beginPath();b.arc(50,50,47,0,tau);b.fill();
+    b.strokeStyle='#fff';b.lineWidth=4;b.beginPath();b.arc(50,50,41,3.45,4.60);b.stroke();
+    b.fillStyle='#fff';b.beginPath();b.ellipse(34,26,10,5,-.49,0,tau);b.fill();
+    b.beginPath();b.arc(70,79,4,0,tau);b.fill();
+  }
+  function drawStream(){
+    const w=streamWidth,h=streamHeight;
+    brush.clearRect(0,0,w,h);
+    if(waterline>=h)return;
+    const t=clock;
+    const amplitude=min(w,490),moon=dark();
+    // Each strand twists through the others. The two folds travel in opposite
+    // directions, so one is always visible even in narrow gallery gutters.
+    for(let side=0;side<2;side++){
+      const turn=side?-1:1;
+      const angle=scrollPhase*.9+turn*t*.38+side*2.2;
+      const xAt=(v,k)=>{
+        const a=v*7.5+angle;
+        const bend=.12*sin(a)+.068*sin(a*1.85-t*.47+side)+.105;
+        const width=.048+.135*cos(a*.91+t*.35)+.038*sin(3*a+k*1.3);
+        return side*w+turn*amplitude*(bend+k*width);
+      };
+      const haze=brush.createRadialGradient(0,0,0,0,0,1);
+      haze.addColorStop(0,side?'#ffac72':'#9680fa');
+      haze.addColorStop(.6,side?'#f98cc0a4':'#6bc4f998');
+      haze.addColorStop(1,'#ddbaff00');
+      brush.save();
+      brush.translate(xAt(.5,0),h*(.5+.34*sin(angle*.87)));
+      brush.scale(.64*amplitude,h*.59);
+      brush.globalAlpha=dark()?.31:.38;brush.fillStyle=haze;brush.fillRect(-1,-1,2,2);
+      brush.restore();
+      for(let j=0;j<=21;j++){
+        const k=j/10.5-1;
+        brush.beginPath();
+        for(let i=0;i<=64;i++){
+          const v=i/64;
+          const x=xAt(v,k);
+          if(i)brush.lineTo(x,h*v);else brush.moveTo(x,0);
+        }
+        const bright=j%7===0;
+        brush.lineWidth=bright?1.45:.8;
+        brush.strokeStyle=bright&&j!==0?'#fffaf3':strands;
+        brush.globalAlpha=bright?(moon?.54:.81):.19+.085*cos(k*7+t*1.17);
+        brush.stroke();
+      }
+      for(let i=0;i<14;i++){
+        const v=(i*.618+side*.15+t*(.021+.005*(i%4))+scrollPhase*.032)%1;
+        const x=xAt(v,.9*sin(i*2.4)),y=h*v;
+        brush.globalAlpha=.94*sin(PI*v)**.45;
+        if(i%4===0){
+          const radius=(i%3)*3+7+1.5*cos(i+t*.75);
+          brush.drawImage(bead,x-radius,y-radius,2*radius,2*radius);
+        }else{
+          const r=1.3+3.9*(.5+.5*cos(2*t+i*3.8))**4;
+          brush.fillStyle=i%3?'#fffdf7':strands;
+          brush.beginPath();brush.moveTo(x,y-r*1.8);
+          brush.quadraticCurveTo(x,y,x+r,y);brush.quadraticCurveTo(x,y,x,y+r*1.8);
+          brush.quadraticCurveTo(x,y,x-r,y);brush.quadraticCurveTo(x,y,x,y-r*1.8);brush.fill();
+        }
+      }
+    }
+    brush.globalAlpha=1;
+    if(waterline>0){
+      brush.globalCompositeOperation='destination-in';
+      const fall=brush.createLinearGradient(0,waterline,0,waterline+100);
+      fall.addColorStop(0,'#fff0');fall.addColorStop(1,'#fff');
+      brush.fillStyle=fall;brush.fillRect(0,0,w,h);
+    }
+    brush.globalCompositeOperation='source-over';
+  }
+
   function size(){
+    sizeStream();
     fit(wake,ctx,1720);fit(forms,pen,1100);
     // The opening is at 74% across the photograph in either theme.
     pivotX=horizon.offsetLeft+horizon.clientWidth*(.74+(innerWidth<=700?.34:0));
@@ -59,7 +152,8 @@
     measure();
   }
   const resize=new ResizeObserver(size);
-  [hero,horizon,forms].forEach(e=>resize.observe(e));
+  compact.addEventListener('change',size);
+  [hero,horizon,forms,current].filter(Boolean).forEach(e=>resize.observe(e));
   const flow=new ResizeObserver(measure);
   [document.body,grid,fold].forEach(e=>flow.observe(e));
 
@@ -75,7 +169,7 @@
     for(let i=0;i<29;i++){
       const k=i/28-.5, rate=k*2.3+t;
       const reach=(.57+strength*.48)*beyond;
-      ctx.globalAlpha=(.085+strength*.28)*(1.1-abs(k));
+      ctx.globalAlpha=((phone.matches?.18:.085)+strength*.28)*(1.1-abs(k));
       ctx.lineWidth=i%7===0?1.45:.64;
       ctx.beginPath();
       ctx.moveTo(center,y);
@@ -171,6 +265,10 @@
     const height=innerHeight;
     const top=hero.getBoundingClientRect();
     travel=clamp(-top.top/top.height);
+    if(streamWidth){
+      scrollPhase=max(0,scrollY)*.0033;
+      waterline=top.bottom-84;
+    }
     const desktop=innerWidth>900, cols=desktop?3:innerWidth>700?2:1;
     const list=grid.dataset.mode==='list';
     const rects=Array.from(visible,el=>[el,el.getBoundingClientRect()]);
@@ -201,22 +299,42 @@
       const at=cards.indexOf(el);
       if(at>=0){
         const link=el.firstElementChild, art=link.firstElementChild;
-        if(list){link.style.transform='';art.style.translate='';continue}
+        if(list){
+          link.style.transform=art.style.translate='';
+          art.style.removeProperty('--gleam');
+          continue;
+        }
         const col=(at%cols)-(cols-1)*.5;
         const entry=1-smooth(clamp((height-box.top+16-abs(col)*12)/min(235,box.height*.74)));
         const pos=clamp((height-box.top)/(height+box.height));
         const bank=cols>1?col:at%2?1:-1;
+        if(compact.matches){
+          // Turn each print towards the reader, keeping its caption steady
+          // while the image moves a little more slowly inside the frame.
+          const edge=1-smooth(clamp((height-box.top)/min(height*.38,box.height*1.1)));
+          const exit=smooth(clamp(-box.top/(box.height*.94)));
+          const tilt=bank*(edge-exit);
+          link.style.transform=(!edge&&!exit)?'':'perspective(850px) translateY('+((edge-exit)*34).toFixed(2)+'px) rotateX('+((edge-exit)*13).toFixed(2)+'deg) rotateZ('+(tilt*3.5).toFixed(2)+'deg) scale('+(1-.09*(edge+exit)).toFixed(4)+')';
+          art.style.translate='0 '+((.5-pos)*14).toFixed(2)+'%';
+          art.style.setProperty('--gleam',(-107+214*smooth(clamp((pos-.045)/.4))).toFixed(2)+'%');
+          continue;
+        }
+        if(art.style.getPropertyValue('--gleam'))art.style.removeProperty('--gleam');
         link.style.transform=entry<.001?'':'perspective(1050px) translateY('+(entry*26)+'px) rotateX('+(entry*10)+'deg) rotateZ('+(bank*entry*2.6)+'deg) scale('+(1-entry*.055)+')';
         art.style.translate='0 '+((.5-pos)*8).toFixed(2)+'%';
       }else{
         const shift=parseFloat(el.style.translate.split(' ')[1])||0;
-        const amount=1-smooth(clamp((height-box.top+shift+5)/min(170,height*.28)));
+        const amount=1-smooth(clamp((height-box.top+shift+5)/min(compact.matches?225:170,height*.3)));
+        if(compact.matches&&el.matches('.rows a,.jobs details,.companies li')){
+          const proximity=1-smooth(clamp(abs(box.top-shift+box.height*.5-height*.45)/(height*.4)));
+          el.style.setProperty('--focus',proximity.toFixed(3));
+        }
         const item=el.matches('.about figure')?el.firstElementChild.firstElementChild:el;
         if(el.matches('.about figure')){
-          item.style.scale=(1-.075*amount).toFixed(3);
+          item.style.scale=(1-(compact.matches?.135:.075)*amount).toFixed(3);
           item.style.rotate=(-2.5*amount).toFixed(2)+'deg';
         }else{
-          item.style.translate=amount>.001?'0 '+(amount*15).toFixed(2)+'px':'';
+          item.style.translate=amount>.001?'0 '+(amount*(compact.matches?31:15)).toFixed(2)+'px':'';
           item.style.opacity=amount>.001?1-.62*amount:'';
         }
       }
@@ -236,20 +354,23 @@
     if(still())return;
     shape+=(goal-shape)*(1-exp(-dt*8));
     if(abs(shape-goal)<.001)shape=goal;
+    const flowing=streamWidth && waterline<streamHeight;
     if(now-drawn>31){
       drawn=now;
       if(sceneOn)drawWake();
       if(formOn)drawForm();
+      if(flowing)drawStream();
+      else if(streamWidth)brush.clearRect(0,0,streamWidth,streamHeight);
     }
-    if(sceneOn||formOn)schedule();
+    if(sceneOn||formOn||flowing)schedule();
   }
   function reset(){
     if(still()){
       horizon.style.scale=horizon.style.translate='';
       $('.hello').style.translate=$('.hello').style.opacity=sun.style.transform='';
-      for(const el of apertures){el.style.opacity=el.style.translate=''}
+      for(const el of apertures){el.style.opacity=el.style.translate='';el.style.removeProperty('--focus')}
       const portrait=$('.about figure img');portrait.style.scale=portrait.style.rotate='';
-      for(const el of cards){el.firstElementChild.style.transform='';el.querySelector('.art').style.translate=''}
+      for(const el of cards){el.firstElementChild.style.transform='';el.querySelector('.art').style.translate='';el.querySelector('.art').style.removeProperty('--gleam')}
       tx=ty=mx=my=shape=goal=0;
       active=-1;
       studies.forEach(s=>s.classList.remove('active'));

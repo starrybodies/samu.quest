@@ -3,18 +3,19 @@
 <head>
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
- <title>Samu Barnes · Projects, music &amp; collaborations</title>
- <meta name="description" content="Samuel Barnes on Salt Spring Island. Explore Five, Symbiogenesis, Sky and my research tools. Book an AI session, astrology reading or intro call, or get in touch about working together.">
+ <title>Sayam · Growth, Marketing &amp; Community Leadership</title>
+ <meta name="description" content="I bring products to market, grow communities, and build the agentic systems behind the work.">
  <meta name="theme-color" content="#f9f1ee">
  <link rel="canonical" href="https://samu.quest/">
  <meta property="og:type" content="website">
  <meta property="og:url" content="https://samu.quest/">
- <meta property="og:title" content="Samu Barnes · samu.quest">
- <meta property="og:description" content="A collection of things I make with light, sound, code and friends.">
+ <meta property="og:title" content="Sayam · samu.quest">
+ <meta property="og:description" content="I bring products to market, grow communities, and build the agentic systems behind the work.">
  <meta property="og:image" content="https://samu.quest/images/tide/dawn.webp">
  <meta property="og:image:alt" content="Sunlight refracts through a floating glass shell above the sea.">
  <meta name="twitter:card" content="summary_large_image">
  <link rel="icon" href="/assets/sun-rose.svg" type="image/svg+xml">
+ <link rel="preload" href="/assets/fonts/tektur-700.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="preload" as="font" href="/great-gifts/instrument-serif.woff" type="font/woff" crossorigin>
  <link rel="preload" as="font" href="/assets/fonts/bricolage-grotesque-400.woff2" type="font/woff2" crossorigin>
  <script>
@@ -26,9 +27,9 @@
   } catch {}
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) page.classList.add('still');
  </script>
- <link rel="stylesheet" href="/assets/tide.css?v=current-3">
+ <link rel="stylesheet" href="/assets/tide.css?v=prism-1">
  <script defer src="/assets/tide.js?v=current-3"></script>
- <script defer src="/assets/currents.js?v=current-3"></script>
+ <script defer src="/assets/currents.js?v=prism-1"></script>
  <script defer src="/assets/light.js?v=current-3"></script>
  <script defer src="/assets/easter-eggs.js?v=current-3"></script>
  <script defer src="/assets/updates.js?v=current-3"></script>
@@ -40,7 +41,6 @@
  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></symbol>
  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.6 14.9a9.1 9.1 0 0 1-11.5-11.5 9 9 0 1 0 11.5 11.5Z"/></symbol>
  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4m-9 7h1m3.5 0h1m3.5 0h1m-10 3h1m3.5 0h1"/></symbol>
- <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="m16.6 7.4-3 6.2-6.2 3 3-6.2 6.2-3Z"/></symbol>
  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
  <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></symbol>
@@ -66,20 +66,25 @@
  <symbol id="i-substack" viewBox="0 0 24 24"><path d="M3 2h18v2H3zm0 4h18v2H3zm0 4h18v12l-9-5-9 5z" fill="currentColor" stroke="none"/></symbol>
 </defs></svg>
 <a class="skip" href="#main">Skip to content</a>
+<canvas id="undertow" aria-hidden="true"></canvas>
 <header id="top">
- <nav class="wrap" aria-label="Main">
-  <a class="brand" href="/"><img src="/assets/sun-rose.svg" width="42" height="42" alt="">samu.quest</a>
+ <nav class="wrap" aria-label="Primary navigation">
+  <a class="brand" href="/"><img src="/assets/samu-mark.svg" width="32" height="32" alt="">samu.quest</a>
   <div id="nav">
-   <a href="#projects">Projects</a><a href="#engineering">Research</a><a href="#offerings">Offerings</a><a href="#work">Experience</a><a href="#about">About</a><a href="#connect">Connect</a>
+   <a href="/projects/">Projects</a>
+   <a href="/world/" class="nav-world"><svg aria-hidden="true"><use href="#i-compass"/></svg>Quest</a>
+   <a href="#work">Experience</a>
+   <a href="#about">About</a>
+   <a href="/cv/">CV</a>
   </div>
   <div class="tools">
+   <a class="solid btn book" href="#connect">Get in touch</a>
    <button id="theme" class="glass js-only" aria-label="Switch to dark mode" type="button"><svg aria-hidden="true"><use href="#i-sun"/></svg><svg aria-hidden="true"><use href="#i-moon"/></svg></button>
-   <a class="solid btn book" href="https://cal.com/symbai/intro" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-calendar"/></svg>Book a call</a>
    <button class="mobile-toggle js-only" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><svg aria-hidden="true"><use href="#i-menu"/></svg><svg aria-hidden="true"><use href="#i-close"/></svg></button>
   </div>
  </nav>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
  <section class="hero" aria-labelledby="title">
   <div class="scene" aria-hidden="true">
    <div class="horizon">
@@ -96,12 +101,12 @@
   <canvas id="wake" aria-hidden="true"></canvas>
   <div class="wrap intro">
    <div class="hello">
-    <p class="place"><svg aria-hidden="true"><use href="#i-pin"/></svg> Salt Spring Island, BC</p>
-    <h1 id="title"><a href="/sun-rose.html" class="name-trigger" aria-haspopup="dialog" aria-label="Samu Barnes, discover Sun Rose">Samu Barnes</a></h1>
-    <p class="lead">I build software for stargazers and ecologists, teach people to create with AI, and make music as <a href="/sun-rose.html">Sun Rose</a>.</p>
+    <h1 id="title" aria-label="Sayam"><a href="/sun-rose.html" class="name-trigger" aria-haspopup="dialog" aria-label="Sayam, discover Sun Rose"><span class="name-letters" aria-hidden="true"><span style="--i:0">S</span><span style="--i:1">A</span><span style="--i:2">Y</span><span style="--i:3">A</span><span style="--i:4">M</span></span></a></h1>
+    <p class="hero-role">Growth, marketing, and community leadership for the agentic era.</p>
+    <p class="hero-intro">I bring products to market, grow communities, and build the agentic systems behind the work.</p>
     <div class="actions">
-     <a class="btn solid" href="#projects"><svg aria-hidden="true"><use href="#i-grid"/></svg>Explore projects</a>
-     <a class="btn glass" href="/world/"><svg aria-hidden="true"><use href="#i-compass"/></svg>Enter the Quest</a>
+     <a class="btn solid" href="#work">View experience</a>
+     <a class="btn glass" href="/samuel-barnes-cv.pdf" download>Download CV<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m-3.5-3.5L10 12l3.5-3.5M4 13v3h12v-3"/></svg></a>
     </div>
     <div class="socials" aria-label="Social profiles">
    <a href="https://instagram.com/samusunrose/" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
@@ -217,7 +222,7 @@
  <a href="https://whitetaratea.com/" data-preview aria-label="Open preview · White Tara" aria-describedby="info-white-tara">
   <div class="art"><img src="/images/projects/white-tara.webp" alt="The illuminated White Tara altar with bottles and offerings." width="720" height="420" loading="lazy" decoding="async"></div>
   <div class="caption"><span>Tea &amp; botanicals</span><h3>White Tara</h3></div>
-  <p id="info-white-tara">Mackenzie and I make botanical blends on Salt Spring. Visit our online altar, turn the prayer wheel and explore the tinctures.</p>
+  <p id="info-white-tara">Mackenzie and I make botanical blends. Visit our online altar, turn the prayer wheel and explore the tinctures.</p>
   <span class="launch glass"><svg aria-hidden="true"><use href="#i-expand"/></svg></span>
  </a>
 </article>
@@ -316,7 +321,7 @@
     <span class="seal glass"><svg aria-hidden="true"><use href="#i-stars"/></svg></span><h3>Astrology readings</h3><p>Bring a question about a relationship, a place or a turning point. We’ll look at your chart together.</p><span class="verb">Book a reading</span>
    </a>
    <a href="https://whitetaratea.com/shop" target="_blank" rel="noopener">
-    <span class="seal glass"><svg aria-hidden="true"><use href="#i-flower"/></svg></span><h3>White Tara tinctures</h3><p>Explore the botanical extracts we make in small batches on Salt Spring Island.</p><span class="verb">Shop tinctures</span>
+    <span class="seal glass"><svg aria-hidden="true"><use href="#i-flower"/></svg></span><h3>White Tara tinctures</h3><p>Explore the botanical extracts we make in small batches.</p><span class="verb">Shop tinctures</span>
    </a>
    <a href="mailto:hi@samu.quest?subject=Consulting%20inquiry">
     <span class="seal glass"><svg aria-hidden="true"><use href="#i-work"/></svg></span><h3>Consulting</h3><p>I work with founders on launches, positioning, partnerships and community growth.</p><span class="verb">Discuss a project</span>
@@ -328,10 +333,10 @@
  </section>
 
  <section id="about" class="wrap block about" aria-labelledby="about-title">
-  <figure><a href="https://www.instagram.com/p/DdFjdGAGSXK/?img_index=3" target="_blank" rel="noopener" aria-label="Our wedding day on Instagram"><img src="/images/family-wedding.jpg" width="1080" height="1440" loading="lazy" alt="My family on our wedding day, in the last light at Shell Beach."></a></figure>
+  <figure><a href="https://www.instagram.com/p/DdFjdGAGSXK/?img_index=3" target="_blank" rel="noopener" aria-label="Our wedding day on Instagram"><img src="/images/family-wedding.jpg" width="1080" height="1440" loading="lazy" alt="My family at sunset on our wedding day."></a></figure>
   <div>
    <h2 id="about-title">About me</h2>
-   <p>My name is Samuel Barnes. Most people call me Samu. I live on Salt Spring Island, where I make music, host <a href="https://saucy.samu.quest/" id="sacred-saucy">gatherings</a> and raise a little boy with my wife.</p>
+   <p>I make music as <a href="/sun-rose.html">Sun Rose</a>, host <a href="https://saucy.samu.quest/" id="sacred-saucy">gatherings</a> and raise a little boy with my wife.</p>
    <p>I came to technology through environmental science. After my master’s in environmental science and policy at Columbia, I worked on renewable energy, digital identity and the communities around them. Now I co-lead <a href="https://www.symbiocene.si/">Symbiocene</a> and run <a href="https://symbai.studio/">Symbai Studios</a>.</p>
    <p>Some of my favorite things begin with a few friends and no plan for the evening. You can hear what that sounds like in <a href="/jams/" data-preview>Jam&nbsp;Sessions</a>.</p>
    <div class="actions"><a class="solid btn" href="/cv/">View CV</a><a href="/samuel-barnes-cv.pdf" class="btn glass" download>Download PDF</a><a class="profile-link" href="https://www.linkedin.com/in/samueljbarnes/">LinkedIn</a></div>
@@ -405,7 +410,7 @@
    <div><h3>On Instagram</h3><a href="https://www.instagram.com/djsunrose/" target="_blank" rel="noopener">Sun Rose</a><a href="https://www.instagram.com/starry.bodies/" target="_blank" rel="noopener">Starry Bodies</a><a href="https://www.instagram.com/symbiocene__/" target="_blank" rel="noopener">Symbiocene</a><a href="https://www.instagram.com/sacredsaucy/" target="_blank" rel="noopener">Sacred/Saucy</a><a href="https://www.instagram.com/whitetaratea/" target="_blank" rel="noopener">White Tara</a><a href="https://www.instagram.com/alchememes__/" target="_blank" rel="noopener">Alchememes</a></div>
    <div id="personal"><h3>Listen &amp; play</h3><a href="/sun-rose.html">Sun Rose</a><a href="https://soundcloud.com/djsunrose/cosmic" data-set>Cosmic Conference set</a><a href="/jams/" data-preview>Jam Sessions</a><a href="/jams/fractalize/" data-preview>Fractalize</a><a href="/world/">Island Quest</a><a href="/white-tara-tea.html">White Tara’s story</a></div>
   </div>
-  <div class="credit"><div class="brand"><button type="button" class="mark-trigger" aria-haspopup="dialog" aria-label="Discover the network garden" disabled><img src="/assets/sun-rose.svg" width="34" height="34" alt=""></button><a href="#top">samu.quest</a></div><span>© Samuel Barnes 2026</span><a href="#top">Back to top</a></div>
+  <div class="credit"><div class="brand"><button type="button" class="mark-trigger" aria-haspopup="dialog" aria-label="Discover the network garden" disabled><img src="/assets/sun-rose.svg" width="34" height="34" alt=""></button><a href="#top">samu.quest</a></div><span>© Sayam 2026</span><a href="#top">Back to top</a></div>
  </div>
 </footer>
 <dialog class="secret-dialog" id="network-garden" aria-labelledby="garden-title" aria-describedby="garden-description">
