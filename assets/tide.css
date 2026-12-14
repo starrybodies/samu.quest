@@ -76,7 +76,7 @@ header .brand img{object-fit:contain;width:1.48em;height:1.22em}
 .hello{width:51%;pointer-events:none}
 .hello a{pointer-events:auto}
 /* The original cut letters, with a shared band of reflected light. */
-h1{font:700 min(12.2vw,13.15rem)/.948 Tektur,system-ui,sans-serif;letter-spacing:-.046em;margin:0 0 .12em -.024em}
+h1{font:700 min(14.7vw,15.8rem)/.948 Tektur,system-ui,sans-serif;letter-spacing:-.046em;margin:0 0 .12em -.024em}
 .name-trigger,.name-letters,.name-letters>span{display:inline-block;vertical-align:top}
 .name-letters{white-space:nowrap;perspective:900px;--spectrum:linear-gradient(156deg,#221b32 7%,#473256 32%,#242139 47%,#3e4871 65%,#2d1e42 83%)}
 [data-theme=dark] .name-letters{--spectrum:linear-gradient(155deg,#fffcf4 9%,#ffdec3 31%,#fefbff 46%,#d7d1ff 71%,#fff3f4 92%)}
@@ -105,12 +105,12 @@ html:not(.still) .name-trigger:is(:hover,:focus-visible) .name-letters>span:nth-
 .hero-role{font-size:clamp(1.5rem,2.22vw,2.45rem);font-weight:600;line-height:1.12;letter-spacing:-.043em;max-width:16.6em;text-wrap:balance;animation-delay:.12s}
 .hero-intro{font-size:clamp(1.025rem,1.36vw,1.47rem);line-height:1.41;letter-spacing:-.014em;max-width:24em;width:88%;margin-top:.74em;color:var(--copy);text-wrap:pretty;animation-delay:.17s}
 @media(max-width:900px){
- h1{font-size:13.1vw}
+ h1{font-size:15.75vw}
  .hero-intro{font-size:1rem;text-wrap:balance;max-width:21em;width:89%}
  .hero-role{font-size:clamp(1.4rem,2.8vw,1.6rem);max-width:15.8em}
 }
 @media(max-width:700px){
- h1{font-size:min(27.4vw,9.4rem);margin:0 0 .22em;letter-spacing:-.05em}
+ h1{font-size:min(32.8vw,11.25rem);margin:0 0 .22em;letter-spacing:-.05em}
  .hero-role{font-size:clamp(1.35rem,5.75vw,1.85rem);margin-inline:auto;max-width:16em;line-height:1.14}
  .hero-intro{width:100%;margin:.8rem auto 0;font-size:clamp(1rem,4.1vw,1.15rem);max-width:23em;text-wrap:balance}
 }
