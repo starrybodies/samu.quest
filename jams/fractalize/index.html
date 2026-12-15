@@ -23,7 +23,8 @@
   <link rel="stylesheet" href="/jams/archive.css?v=2">
   <link rel="stylesheet" href="/jams/fractalize/fractalize.css?v=4">
   <script defer src="/jams/fractalize/glass.js?v=1"></script>
-  <script defer src="/jams/fractalize/fractalize.js?v=4"></script>
+  <script defer src="/jams/fractalize/fractalize.js?v=5"></script>
+  <script defer src="/jams/metrics.js?v=1"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Fractalize","description":"Grows a song's ninth-dimension version from its own harmonics: held notes ringing on, octave blooms, glissandi, echoes, and time that breathes at the pauses.","url":"https://samu.quest/jams/fractalize/","codeRepository":"https://github.com/starrybodies/fractalize","programmingLanguage":"Python","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Samu Barnes","url":"https://samu.quest/"}}</script>
 </head>
 <body class="archive fz">
@@ -66,7 +67,7 @@
         </div>
       </section>
 
-      <section class="deck fz-listen" id="listen" aria-labelledby="fz-listen-title" data-demos="/jams/fractalize/demos.json?v=1" data-mode="ninth">
+      <section class="deck fz-listen" data-analytics-private id="listen" aria-labelledby="fz-listen-title" data-demos="/jams/fractalize/demos.json?v=1" data-mode="ninth">
         <div class="sleeve"><div class="sleeve-frame"><img src="/jams/fractalize/art/sleeve.webp?v=2" width="900" height="900" alt="A fluted glass wave folding onto itself" decoding="async"><canvas class="fz-glass" aria-hidden="true"></canvas></div></div>
         <div class="player-side">
           <p class="dateline"><span class="rule" aria-hidden="true"></span>Demos<span class="dot" aria-hidden="true">·</span><span id="fz-kind">Song</span></p>
@@ -134,7 +135,7 @@
           <p>You need Python 3.9 or newer and <a href="https://ffmpeg.org/download.html">ffmpeg</a>.</p>
           <div class="fz-code">
             <code><span>pip install git+https://github.com/<wbr>starrybodies/<wbr>fractalize</span><span>fractalize song.mp3</span></code>
-            <button class="glass-button" type="button" data-copy="pip install git+https://github.com/starrybodies/fractalize&#10;fractalize song.mp3"><svg aria-hidden="true"><use href="#copy"/></svg>Copy</button>
+            <button class="glass-button" type="button" data-analytics-private data-copy="pip install git+https://github.com/starrybodies/fractalize&#10;fractalize song.mp3"><svg aria-hidden="true"><use href="#copy"/></svg>Copy</button>
           </div>
           <p>That writes <code>song 9D.mp3</code> next to the original. A five-minute song takes a minute or two.</p>
           <dl class="fz-dials">
