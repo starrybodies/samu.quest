@@ -163,15 +163,22 @@
         }
       } catch (error) { audio = null; gains = null; }
     }
+    function report(event) {
+      if (location.hostname !== 'samu.quest' || !/^\/jams\/fractalize\/?$/.test(location.pathname)) return;
+      window.dispatchEvent(new CustomEvent('site:goal', { detail: { event } }));
+    }
     async function play() {
       connect();
       if (audio && audio.state === 'suspended') await audio.resume();
       try {
-        await media[mode].play();
+        const player = media[mode];
+        await player.play();
+        const started = !playing && player === media[mode] && !player.paused;
         playing = true;
         showPlaying();
         cancelAnimationFrame(frame);
         tick();
+        if (started) report('fractal_play');
       } catch (error) {
         playing = false;
         showPlaying();
@@ -191,6 +198,7 @@
       const previous = mode;
       mode = next;
       showMode();
+      report('fractal_mode_changed');
       if (!playing) return;
       if (gains && audio) {
         const now = audio.currentTime;
