@@ -7,6 +7,7 @@
   const html = document.documentElement, hero = $('.hero'), horizon = $('.horizon');
   const grid = $('.exhibits'), cards = all('.exhibit'), studies = all('.study');
   const fold = $('.study-layout'), foot = $('footer');
+  const relief = $('#ocean');
   const wake = $('#wake'), forms = $('#forms'), sun = $('.sun-disc');
   const ctx = wake.getContext('2d'), pen = forms.getContext('2d');
   if (!ctx || !pen || !window.ResizeObserver || !window.IntersectionObserver) return;
@@ -21,6 +22,7 @@
   let sceneOn=false, formOn=false, footOn=false, pending=0, dirty=true;
   let last=0, clock=0, drawn=-1, travel=0, goal=0, shape=0, active=-1, chosen=null;
   let tx=0, ty=0, mx=0, my=0;
+  let glass, hazePainted=false, lastStudyFrame=0;
   let pivotX=0, pivotY=0, water=0, gradient, palette;
   function schedule(){
     if (!pending && !document.hidden && !document.querySelector('dialog[open]')) pending=requestAnimationFrame(tick);
@@ -139,6 +141,7 @@
   function size(){
     sizeStream();
     fit(wake,ctx,1720);fit(forms,pen,1100);
+    glass?.resize();hazePainted=false;
     // The opening is at 74% across the photograph in either theme.
     pivotX=horizon.offsetLeft+horizon.clientWidth*(.74+(innerWidth<=700?.34:0));
     pivotY=horizon.offsetTop+horizon.clientHeight*.53;
@@ -161,13 +164,15 @@
   // origin tracks the aperture as the view closes in, including on phones.
   function drawWake(){
     const w=wake.clientWidth,h=wake.clientHeight,t=clock*.88, strength=smooth(travel);
-    const center=pivotX+mx*5, y=pivotY+my*3+travel*h*.135;
+    const live=relief.classList.contains('ready');
+    const center=pivotX+mx*5-(live?.55*water:0);
+    const y=pivotY+my*3+travel*h*.135+(live?.77*water:0);
     ctx.clearRect(0,0,w,h);
     const beyond=w<710?1.26:1.02;
     const ink=dark()?.77:.88;
     // Glass satellites emerge from the opening, then catch the light on
     // tilted elliptical paths. Fade behind the upper half of the shell.
-    if(bead){
+    if(bead && !live){
       for(let k=0;k<3;k++){
         const a=t*(.86+.17*k)+k*2.09+travel*4.8;
         const radius=water*(1.16+.21*k)*(1+.49*strength);
@@ -190,6 +195,7 @@
       }
     }
     ctx.strokeStyle=gradient;
+    const height=live?.23*water:water;
     for(let i=0;i<29;i++){
       const k=i/28-.5, rate=k*2.3+t;
       const reach=(.57+strength*.48)*beyond;
@@ -197,10 +203,10 @@
       ctx.lineWidth=i%7===0?1.45:.64;
       ctx.beginPath();
       ctx.moveTo(center,y);
-      ctx.bezierCurveTo(center-w*(.05+strength*.09),y+water*(.8+k*.75),
-                        center+w*(.21+k*.18),y+water*(1.14+k*.3+sin(rate)*.12),
-                        center-w*.036,y+water*(1.11+k*.25));
-      ctx.bezierCurveTo(center-w*.27,y+water*(1.02+.19*sin(rate*1.6)+k*.29),
+      ctx.bezierCurveTo(center-w*(.05+strength*.09),y+height*(.8+k*.75),
+                        center+w*(.21+k*.18),y+height*(1.14+k*.3+sin(rate)*.12),
+                        center-w*.036,y+height*(1.11+k*.25));
+      ctx.bezierCurveTo(center-w*.27,y+height*(1.02+.19*sin(rate*1.6)+k*.29),
                         center-w*reach*.66,h*(.98+.15*sin(t+4*k+strength*4)),
                         center-w*reach,h*(.84+.3*sin(4*k+t*.7+strength*5)));
       ctx.stroke();
@@ -209,7 +215,7 @@
     for(let i=0;i<58;i++){
       const phase=i*2.39996, f=(i*.618+clock*(.028+.008*(i%4))+travel*.36)%1;
       const a=phase+t*.31+f*1.8, r=water*(.30+f*1.5+strength*.89);
-      const x=center+r*cos(a)*1.56, yy=y+r*sin(a)*.82;
+      const x=center+r*cos(a)*1.56, yy=y+r*sin(a)*.82-(live?water:0);
       const glimmer=(.5+.5*cos(i*7.1+clock*1.56))**5;
       const rad=.6+1.1*(i%3)/2+glimmer*(2.6+strength*3.6);
       ctx.globalAlpha=ink*sin(PI*f)*(.48+glimmer*.7);
@@ -252,16 +258,26 @@
   const start=[], end=[];
   function drawForm(){
     const w=forms.clientWidth,h=forms.clientHeight;
-    pen.clearRect(0,0,w,h);
-    const t=still()?0:clock*1.27, m=min(shape,meshes.length-1), a=Math.floor(m), b=min(a+1,meshes.length-1), f=smooth(m-a);
+    const t=clock*1.27, m=min(shape,meshes.length-1), a=Math.floor(m), b=min(a+1,meshes.length-1), f=smooth(m-a);
     const span=min(w*.335,h*.456);
     const yaw=.17*sin(t*.41)+mx*.24,pitch=.12*cos(t*.35)+my*.21;
+    // Wait until the studies enter view before allocating a GL context.
+    if(glass===undefined && !still()){
+      try{glass=window.createStudyGlass?.(forms,studies) ?? null;}
+      catch{glass=null;}
+    }
+    const rendered=glass?.draw(t,a,b,f,yaw,pitch,dark());
+    if(rendered && hazePainted)return;
+    pen.clearRect(0,0,w,h);
+    hazePainted=rendered;
     const c=cos(yaw),s=sin(yaw),d=cos(pitch),r=sin(pitch);
     const n=phone.matches?32:48, steps=phone.matches?95:141;
     pen.lineJoin='round';pen.strokeStyle=palette;pen.fillStyle=palette;
     const haze=pen.createRadialGradient(.5*w,.5*h,0,.5*w,.5*h,span*1.16);
     haze.addColorStop(0,dark()?'#ebacde2a':'#ffc09745');haze.addColorStop(.58,dark()?'#7866ad25':'#dfc6ff3d');haze.addColorStop(1,'#aeaeff00');
     pen.fillStyle=haze;pen.fillRect(0,0,w,h);pen.fillStyle=palette;
+    // Keep the lightweight illustration as the no-WebGL and context-loss path.
+    if(rendered)return;
     for(let j=0;j<=n;j++){
       const v=j/n*2-1;
       const light=Math.round(((j*.618+t*.065)%1)*steps);
@@ -307,7 +323,9 @@
         goal+=smooth(clamp((fraction-.22)/.56));
       }
       if(chosen!==null && abs(centers[chosen]-y)<height*.55)goal=chosen;
+      // Always settle on a complete sculpture when scrolling stops.
       const nearest=Math.round(goal);
+      goal=nearest;
       if(nearest!==active)studies.forEach((study,i)=>study.classList.toggle('active',i===nearest));
       active=nearest;
     }
@@ -376,13 +394,17 @@
     }
     if(dirty)read();
     if(still())return;
-    shape+=(goal-shape)*(1-exp(-dt*8));
-    if(abs(shape-goal)<.001)shape=goal;
     const flowing=streamWidth && waterline<streamHeight;
+    if(formOn && (glass || now-drawn>31)){
+      // Keep the selected study in sync, including on a slow software renderer.
+      shape+=(goal-shape)*(1-exp(-(now-lastStudyFrame)*.008));
+      if(abs(shape-goal)<.001)shape=goal;
+      lastStudyFrame=now;
+      drawForm();
+    }
     if(now-drawn>31){
       drawn=now;
       if(sceneOn)drawWake();
-      if(formOn)drawForm();
       if(flowing)drawStream();
       else if(streamWidth)brush.clearRect(0,0,streamWidth,streamHeight);
     }
@@ -395,7 +417,8 @@
       for(const el of apertures){el.style.opacity=el.style.translate='';el.style.removeProperty('--focus')}
       const portrait=$('.about figure img');portrait.style.scale=portrait.style.rotate='';
       for(const el of cards){el.firstElementChild.style.transform='';el.querySelector('.art').style.translate='';el.querySelector('.art').style.removeProperty('--gleam')}
-      tx=ty=mx=my=shape=goal=0;
+      tx=ty=mx=my=0;
+      shape=goal;
       active=-1;
       studies.forEach(s=>s.classList.remove('active'));
     }

@@ -89,13 +89,17 @@ def collect(fetch=api, check_live=live):
     for repo in repos:
         if not eligible(repo):
             continue
+        url = repo["homepage"]
+        # The material atlas moved from its old GAIA AI subdomain.
+        if repo["full_name"] == "starrybodies/overshoot" and urlsplit(url).hostname == "overshoot.gaiaai.xyz":
+            url = "https://symbiocene.si/overshoot"
         deployed_at = deployment_evidence(repo, fetch)
-        if deployed_at is None or not check_live(repo["homepage"]):
+        if deployed_at is None or not check_live(url):
             continue
         records.append({
             "id": repo["full_name"], "title": title(repo["name"]),
             "description": repo.get("description") or "",
-            "url": repo["homepage"], "source": repo["html_url"],
+            "url": url, "source": repo["html_url"],
             "category": "personal" if "portfolio-personal" in repo.get("topics", []) else "professional",
             "deployedAt": deployed_at,
         })

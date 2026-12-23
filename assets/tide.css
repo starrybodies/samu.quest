@@ -555,3 +555,38 @@ html:not(.still) dialog[open]{animation:open-glass .45s cubic-bezier(.2,.74,.25,
  header .brand{font-size:1.02rem}
  .book{padding-inline:.65rem}
 }
+
+/* Leave vertical swipes, links and the name's four portals in native flow. */
+.turntable{position:absolute;inset:0 -4% 15% 47%;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.turntable:active{cursor:grabbing}
+.hello{position:relative;z-index:1}
+#collection:not([hidden]){display:flex;align-items:center;border-radius:3rem;background-color:var(--panel);font-size:.9rem;font-weight:600}
+#collection button{width:2.5rem;background:none;box-shadow:none;height:100%}
+#collection button:hover{transform:none;color:var(--muted)}
+#collection svg{width:1.05rem}
+#form-name{text-align:center;min-width:3.1rem}
+[data-id=hypersigil] .art{background:#060614}
+[data-id=hypersigil] .art img{position:absolute;width:200%;left:-98%;max-width:none;object-fit:cover;object-position:center 44%;transform-origin:74% 44%;mask-image:linear-gradient(90deg,transparent 49%,#000 51%)}
+@media(max-width:700px){
+ .turntable{inset:auto -4% min(11.7vw,4.75rem);height:min(53vw,24rem)}
+ #collection button{width:2.25rem}
+ #collection{font-size:.84rem}
+ .player #score{padding-inline:.78rem}
+}
+@media(max-width:350px){
+ #collection button{width:2rem}
+ .player #score{padding-inline:.6rem}
+ #score .bars{display:none}
+}
+@media(max-width:420px){
+ header .brand{font-size:1.105rem}
+ header .book{padding-inline:.75rem;font-size:.87rem}
+ header .tools{gap:.42rem}
+}
+@media(max-width:364px){
+ header .brand{font-size:1.04rem}
+ header .brand img{display:none}
+}
+@media(max-width:365px){
+ .facet-key:last-child:after{left:36%}
+}

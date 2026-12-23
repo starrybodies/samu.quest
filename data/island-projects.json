@@ -4,52 +4,158 @@
       "id": "observatory",
       "name": "Observatory",
       "category": "Sky & myth",
-      "intro": "The copper dome opens over Starry Bodies. Pull up the sky for today, follow a planet across a map, or step inside a story.",
-      "color": "#f3a2d9"
+      "intro": "Turn the dome toward the sky you were born under, or follow a beam of light into the ninth dimension.",
+      "color": "#f3a2d9",
+      "journalOrder": [
+        "five",
+        "sky",
+        "zodiac-isles",
+        "chakra",
+        "starry-bodies",
+        "starrytelling",
+        "maria"
+      ]
     },
     {
       "id": "field-station",
       "name": "Field Station",
       "category": "Earth & energy",
-      "intro": "Start at the shoreline. These maps follow water, minerals, electricity, and the people making decisions about them.",
-      "color": "#9ad3b2"
+      "intro": "Two islands drift together. What happens when the creatures on one shore meet the creatures on the other?",
+      "color": "#9ad3b2",
+      "journalOrder": [
+        "symbiogenesis",
+        "intertidal",
+        "kin",
+        "protopia",
+        "sway",
+        "utopia",
+        "overshoot",
+        "sphere",
+        "salish-sea",
+        "symbiocene",
+        "refinery-atlas",
+        "provider-graph",
+        "gaia-layer",
+        "ghg-calculator"
+      ]
     },
     {
       "id": "workshop",
       "name": "Workshop",
       "category": "Software",
-      "intro": "Tools I wanted badly enough to build. Some live in a browser, some work alongside a writer, and a few are still on my workbench.",
-      "color": "#9cc9ee"
+      "intro": "Pull up a chair. Try a tool, look under the hood or bring something of your own to build with me.",
+      "color": "#9cc9ee",
+      "journalOrder": [
+        "reword",
+        "along",
+        "symbai",
+        "monitor",
+        "noog",
+        "empowerment",
+        "growth-practice",
+        "gaias",
+        "unfurl",
+        "treasury",
+        "riot-act"
+      ]
     },
     {
       "id": "stage",
       "name": "Amphitheatre",
       "category": "Music & gatherings",
-      "intro": "The island after dark. Headphones are handy for the midnight set, recorded down the road at Entelechy.",
-      "color": "#f3a2d9"
+      "intro": "The bass carries all the way down to the water. Pick a live set, sit in on a jam or take a recording apart.",
+      "color": "#f3a2d9",
+      "journalOrder": [
+        "sun-rose",
+        "fractalize",
+        "jams",
+        "cosmic-conference",
+        "iti",
+        "sacred-saucy",
+        "moonbeat",
+        "mateada"
+      ]
     },
     {
       "id": "glasshouse",
       "name": "Glasshouse",
       "category": "Plants & family",
-      "intro": "Tea for a room full of dancers, an altar you can visit from home, and a small forest made of family stories.",
-      "color": "#9ad3b2"
+      "intro": "There’s tea on the table, a plant atlas to leaf through and a forest made of family stories.",
+      "color": "#9ad3b2",
+      "journalOrder": [
+        "white-tara",
+        "daytripper",
+        "family-forest",
+        "hunnywomb"
+      ]
     },
     {
       "id": "library",
       "name": "Reading Room",
       "category": "Writing & publishing",
-      "intro": "A shelf for essays, field guides, little illustrated books, and one long-running experiment in alchemy by meme.",
-      "color": "#f7b79e"
+      "intro": "How do you draw a memory? Open the illustrated manuscript, then wander the shelves of poems and field guides.",
+      "color": "#f7b79e",
+      "journalOrder": [
+        "hypersigil",
+        "chlorophilia",
+        "things-water",
+        "body-made-of-stars",
+        "alchememes",
+        "gaian-times",
+        "encyclopedia"
+      ]
     }
   ],
   "projects": [
     {
+      "id": "hypersigil",
+      "place": "library",
+      "title": "Hypersigil",
+      "kind": "Sigil design",
+      "summary": "Turn an intention into a sigil, rotate a seal in 3D or study the figures in a medieval manuscript.",
+      "url": "https://hypersigil.samu.quest/",
+      "action": "Explore Hypersigil",
+      "image": "/images/tide/hypersigil.jpg",
+      "alt": "A gold sigil at the centre of a wheel of planetary symbols.",
+      "related": [
+        [
+          "Turn a seal",
+          "https://hypersigil.samu.quest/turn/"
+        ],
+        [
+          "Book a reading",
+          "https://hypersigil.samu.quest/readings/"
+        ]
+      ]
+    },
+    {
+      "id": "intertidal",
+      "place": "field-station",
+      "title": "Intertidal",
+      "kind": "Symbiocene",
+      "summary": "Draw a current across someone else’s path. Grow a creature from the pattern where the two meet.",
+      "url": "https://intertidal.symbiocene.si/",
+      "action": "Draw a current",
+      "image": "/images/tide/intertidal.jpg",
+      "alt": "A wave of black and white tiles, each holding a different current."
+    },
+    {
+      "id": "along",
+      "place": "workshop",
+      "title": "Ride Along",
+      "kind": "Salt Spring rideshare",
+      "summary": "Plan a lift from Fulford Harbour when the ferry docks. Check the next bus or share a ride request with a neighbour.",
+      "url": "https://along.symbai.studio/",
+      "action": "Plan a ride",
+      "image": "/images/tide/along.svg",
+      "alt": "An evening ferry sailing between forested islands on the Salish Sea."
+    },
+    {
       "id": "five",
       "place": "observatory",
       "title": "Five",
-      "kind": "3D film",
-      "summary": "Walk through the dimensions with me. In the ninth, fractals of light pour down from above.",
+      "kind": "Interactive 3D film",
+      "summary": "Travel through nine dimensions of sound and light. In the last, a canopy of fractals opens overhead.",
       "url": "https://five.samu.quest/",
       "action": "Enter the film",
       "image": "/images/tide/five.jpg",
@@ -115,11 +221,12 @@
       "place": "field-station",
       "title": "Sphere",
       "kind": "AI infrastructure atlas",
-      "summary": "Find a data center near you and follow its public record. Darren Zal leads this atlas at Symbiocene.",
-      "url": "https://sphere.symbiocene.si/",
+      "summary": "Find a data center on the globe. Follow the local news, public records and decisions about water and power. Darren Zal led the original atlas.",
+      "url": "https://atlas.symbiocene.si/",
       "action": "Explore the atlas",
       "image": "/images/tide/sphere.jpg",
-      "alt": "A globe showing clusters of data centers across North America."
+      "alt": "A globe showing clusters of data centers across North America.",
+      "homeUrl": "https://atlas.symbiocene.si/?utm_source=samu.quest&utm_medium=referral"
     },
     {
       "id": "monitor",
@@ -179,7 +286,9 @@
       "kind": "A film in text",
       "summary": "Rain falls on a city drawn in letters. A new form of life appears as the city changes around it, set to Burial’s “Archangel.”",
       "url": "https://protopia.symbiocene.si/",
-      "action": "Watch Protopia"
+      "action": "Watch Protopia",
+      "image": "/images/tide/protopia.webp",
+      "alt": "A rain-soaked city drawn in white characters."
     },
     {
       "id": "utopia",
@@ -208,12 +317,20 @@
       "place": "observatory",
       "title": "Starry Bodies",
       "kind": "Astrology software",
-      "summary": "Lay today’s sky over your natal chart, follow your planetary lines across a map, or put the whole family in one synastry wheel.",
+      "summary": "Turn your birth chart in 3D and hear the planets as music. Compare charts with a friend or follow today’s transits.",
       "url": "https://starrybodies.com/",
       "action": "Cast a chart",
       "image": "/images/projects/starry.webp",
       "alt": "Apollo and Selene beneath the constellations of Starry Bodies.",
       "related": [
+        [
+          "Explore in 3D",
+          "https://starrybodies.com/studio?view=3d"
+        ],
+        [
+          "Hear your chart",
+          "https://starrybodies.com/studio?view=sound"
+        ],
         [
           "Book a reading",
           "https://starrybodies.com/read"
@@ -239,7 +356,10 @@
           "Gowanus stormwater study",
           "https://symbiocene.si/sims/gowanus/"
         ]
-      ]
+      ],
+      "journal": {
+        "summary": "Shawn Anderson, Darren Zal and I build tools for reading landscapes. Follow water from a farm to a shoreline in four interactive studies."
+      }
     },
     {
       "id": "cosmic-conference",
@@ -250,14 +370,17 @@
       "url": "https://cosmic.symbai.studio/",
       "action": "Visit the afterglow",
       "image": "/images/projects/cosmic.webp",
-      "alt": "The glass pavilion and glowing landscape of Cosmic Conference."
+      "alt": "The glass pavilion and glowing landscape of Cosmic Conference.",
+      "journal": {
+        "summary": "On Halloween we hosted a conference for interdimensional visitors. The delegate badges, photos and midnight set live on in the archive."
+      }
     },
     {
       "id": "reword",
       "place": "workshop",
       "title": "Reword",
       "kind": "Open-source writing tool",
-      "summary": "Start with a few pieces you’ve written. Reword learns the rhythms and phrases you reach for, then helps edit your next draft in that voice.",
+      "summary": "Give Codex or Claude Code a few samples of your writing. Reword edits a draft in your voice. Compare the two versions in a blind test.",
       "url": "https://reword.symbai.studio/",
       "action": "Try Reword",
       "image": "/images/projects/reword.webp",
@@ -274,8 +397,8 @@
       "place": "field-station",
       "title": "Overshoot",
       "kind": "Material-flow atlas",
-      "summary": "Where did the copper in a wire come from? Follow a material through mines, ports, factories, and waste streams. The atlas keeps the sources and gaps in view.",
-      "url": "https://overshoot.gaiaai.xyz/",
+      "summary": "Where did the copper in a wire come from? Follow it through mines, ports and factories, then query the data behind the map.",
+      "url": "https://symbiocene.si/overshoot",
       "action": "Trace a material",
       "image": "/images/projects/overshoot.webp",
       "alt": "A luminous globe from the Overshoot atlas.",
@@ -301,7 +424,21 @@
           "Shop tinctures",
           "https://whitetaratea.com/shop"
         ]
-      ]
+      ],
+      "journal": {
+        "summary": "Mackenzie and I make small batches of botanical blends. Turn the prayer wheel at our online altar and explore the tinctures.",
+        "related": [
+          [
+            "Shop tinctures",
+            "https://whitetaratea.com/shop"
+          ],
+          [
+            "Read our story",
+            "/white-tara-tea.html"
+          ]
+        ]
+      },
+      "homeSummary": "Mackenzie and I make botanical blends. Visit our online altar, turn the prayer wheel and explore the tinctures."
     },
     {
       "id": "sun-rose",
@@ -318,7 +455,21 @@
           "More Sun Rose",
           "/sun-rose.html"
         ]
-      ]
+      ],
+      "journal": {
+        "summary": "I DJ and produce as Sun Rose. Start at midnight on the Cosmic Conference dance floor or join me in a château.",
+        "action": "Making Contact",
+        "related": [
+          [
+            "Rythme du Chateau",
+            "https://soundcloud.com/djsunrose/chateau"
+          ],
+          [
+            "More Sun Rose",
+            "/sun-rose.html"
+          ]
+        ]
+      }
     },
     {
       "id": "refinery-atlas",
@@ -395,7 +546,10 @@
       "kind": "Starrytelling audio",
       "summary": "The storytelling side of Starry Bodies. The Eternal Wedding is a myth you can listen to, told through the characters of the sky.",
       "url": "https://starrybodies.com/starrytelling.html#eternal-wedding",
-      "action": "Listen to the story"
+      "action": "Listen to the story",
+      "journal": {
+        "summary": "A myth told through the characters of the night sky. Put on headphones and let the story unfold."
+      }
     },
     {
       "id": "maria",
@@ -426,7 +580,10 @@
       "kind": "Essays & lunar letters",
       "summary": "My letters on astrology, mythology, and what the sky stirs up down here. The Phoenix is one of the recent dark-moon essays.",
       "url": "https://bodymadeofstars.substack.com/",
-      "action": "Read the letters"
+      "action": "Read the letters",
+      "journal": {
+        "summary": "My letters on astrology, mythology and what the sky stirs up down here. Look for The Phoenix among the dark-moon essays."
+      }
     },
     {
       "id": "family-forest",
@@ -451,7 +608,10 @@
       "url": "https://saucy.samu.quest/",
       "action": "Explore the gatherings",
       "image": "/assets/sacred-saucy-card.png",
-      "alt": "The Sacred/Saucy Productions emblem."
+      "alt": "The Sacred/Saucy Productions emblem.",
+      "journal": {
+        "summary": "Our gatherings, from the first invitation through the sound check to the last dance. Flip through flyers, photos and films."
+      }
     },
     {
       "id": "moonbeat",
@@ -462,7 +622,11 @@
       "url": "https://saucy.samu.quest/#moonbeat",
       "action": "See the event",
       "image": "/images/mateada-moonbeat-2026.webp",
-      "alt": "The Moonbeat event poster."
+      "alt": "The Moonbeat event poster.",
+      "journal": {
+        "kind": "Dance night",
+        "summary": "A night of bass music at Mateada. Find the poster in the dance archive."
+      }
     },
     {
       "id": "mateada",
@@ -503,7 +667,7 @@
       "place": "workshop",
       "title": "gAIas",
       "kind": "Community tools",
-      "summary": "A home for people building with AI. The directory and nightly digest make it easier to find a collaborator or catch up with the community.",
+      "summary": "See what members of the gAIas Signal group are building, find a collaborator or catch up on the conversation.",
       "url": "https://gaias.symbai.studio/",
       "action": "Visit gAIas",
       "image": "/images/gaias-portal.webp",
@@ -544,12 +708,55 @@
       "summary": "A reference work for looking up regenerative ideas and practices across disciplines, built as part of GAIA AI.",
       "url": "/encyclopedia-of-regeneration.html",
       "action": "Open the reference"
+    },
+    {
+      "id": "empowerment",
+      "place": "workshop",
+      "title": "AI Empowerment",
+      "journalOnly": true,
+      "kind": "Hands-on sessions",
+      "summary": "Bring a half-finished project or a sketch on paper. We’ll build together in a one-on-one session.",
+      "action": "See the sessions",
+      "url": "https://symbai.studio/empowerment#sessions"
+    },
+    {
+      "id": "growth-practice",
+      "place": "workshop",
+      "title": "Growth practice",
+      "journalOnly": true,
+      "kind": "Marketing & community",
+      "summary": "How do the first people who try a product become the people who bring others in? Two stories from my work at Daylight and Worldcoin.",
+      "action": "Daylight",
+      "url": "/#daylight",
+      "related": [
+        [
+          "Worldcoin",
+          "/#worldcoin"
+        ],
+        [
+          "My approach",
+          "/growth-practice.html"
+        ]
+      ]
+    },
+    {
+      "id": "daytripper",
+      "place": "glasshouse",
+      "title": "Daytripper",
+      "journalOnly": true,
+      "kind": "Research atlas",
+      "summary": "Follow the links between plant stewardship, historical archives and research on altered states.",
+      "action": "Explore the atlas",
+      "url": "https://open-atlas-of-altered-states.gaiaai.chatgpt.site/"
     }
   ],
   "featured": [
     "sky",
     "five",
     "symbiogenesis",
+    "hypersigil",
+    "intertidal",
+    "along",
     "kin",
     "chakra",
     "fractalize",

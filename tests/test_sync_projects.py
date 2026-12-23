@@ -52,6 +52,15 @@ class PublishingCriteria(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             sync.collect(fetch)
 
+    def test_overshoot_uses_its_current_domain(self):
+        repo = {**REPO, "name": "overshoot", "full_name": "starrybodies/overshoot",
+                "homepage": "https://overshoot.gaiaai.xyz/", "topics": ["portfolio-live"]}
+        target = "https://symbiocene.si/overshoot"
+        def fetch(path, paginate=False):
+            return [repo] if path.startswith("users/") else []
+        records = sync.collect(fetch, lambda url: url == target)
+        self.assertEqual([r["url"] for r in records], [target])
+
     def test_urls(self):
         for value in ('javascript:alert(1)', 'http://example.com', 'https://localhost', 'https://127.0.0.1', 'https://user:pass@example.com', 'https://example.com:8080', None):
             self.assertFalse(sync.public_url(value))

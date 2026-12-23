@@ -43,6 +43,9 @@ def featured(project):
     standalone = {
         "zodiac-isles": ("game", "Play on Starry Bodies"),
         "symbiogenesis": ("compass", "Explore in a new tab"),
+        "overshoot": ("compass", "Explore in a new tab"),
+        "along": ("compass", "Explore in a new tab"),
+        "hypersigil": ("compass", "Explore in a new tab"),
     }
     symbol, hint = standalone.get(project["id"], ("expand", "Open preview"))
     info = 'target="_blank" rel="noopener"' if project["id"] in standalone else 'data-preview'
@@ -51,14 +54,14 @@ def featured(project):
  <a href="{escape(project["url"])}" {info} aria-label="{hint} · {escape(project["title"])}" aria-describedby="info-{project["id"]}">
   <div class="art">{art(project)}</div>
   <div class="caption"><span>{escape(project["kind"])}</span><h3>{escape(project["title"])}</h3></div>
-  <p id="info-{project["id"]}">{escape(project["summary"])}</p>
+  <p id="info-{project["id"]}">{escape(project.get("homeSummary", project["summary"]))}</p>
   <span class="launch glass"><svg aria-hidden="true"><use href="#i-{symbol}"/></svg></span>
  </a>
 </article>'''
 
 def research(project):
     return f'''<article class="study" data-study="{project['id']}">
- <a href="{escape(project['url'])}" aria-labelledby="title-{project['id']}" aria-describedby="desc-{project['id']}">
+ <a href="{escape(project.get('homeUrl', project['url']))}" aria-labelledby="title-{project['id']}" aria-describedby="desc-{project['id']}">
   <span>{escape(project['kind'])}</span>
   <h3 id="title-{project['id']}">{escape(project['title'])}</h3>
   <p id="desc-{project['id']}">{escape(project['summary'])}</p>
@@ -77,11 +80,17 @@ def record(project):
 </article>'''
 
 def place_section(place):
+    # The journal leads with a different project at each landmark. Keep its
+    # order independent of the public index and include any new entries.
+    order = {key: i for i, key in enumerate(place.get("journalOrder", []))}
     projects = [p for p in PROJECTS.values() if p["place"] == place["id"]]
+    projects.sort(key=lambda p: order.get(p["id"], len(order)))
     records = []
-    for p in projects:
+    for project in projects:
+        p = {**project, **project.get("journal", {})}
+        artwork = f' data-art="{escape(p["image"])}"' if p.get("image") else ""
         links = actions(p)
-        records.append(f'''<article><p class="island-kind">{escape(p["kind"])}</p><h3>{escape(p["title"])}</h3><p>{escape(p["summary"])}</p>
+        records.append(f'''<article{artwork}><p class="island-kind">{escape(p["kind"])}</p><h3>{escape(p["title"])}</h3><p>{escape(p["summary"])}</p>
  {f'<div class="record-links">{links}</div>' if links else ''}</article>''')
     return f'''<section class="place-section" id="place-{place["id"]}" data-place="{place["id"]}" data-color="{place["color"]}" aria-labelledby="heading-{place["id"]}">
  <p class="quest-kicker">{escape(place["category"])}</p><h2 id="heading-{place["id"]}">{escape(place["name"])}</h2>
@@ -106,7 +115,7 @@ if __name__ == "__main__":
             raise ValueError(p["id"])
     replace_region("index.html", "featured", (featured(PROJECTS[key]) for key in DATA["featured"]))
     replace_region("index.html", "studies", (research(PROJECTS[key]) for key in DATA["research"]))
-    replace_region("projects/index.html", "catalog", map(record, PROJECTS.values()))
+    replace_region("projects/index.html", "catalog", (record(p) for p in PROJECTS.values() if not p.get("journalOnly")))
     replace_region("projects/index.html", "filters", (
         f'<button type="button" data-filter="{p["id"]}" aria-pressed="false">{escape(p["category"])}</button>'
         for p in PLACES.values()))

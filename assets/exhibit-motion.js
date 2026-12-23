@@ -68,6 +68,47 @@
       }
       sparkle(134,22,5+6*sin(t)**4);sparkle(278,134,5+5*cos(t)**4);
     },
+    hypersigil(t) {
+      const x=296,y=97;
+      glow(x,y,42,'#ffbd69',.25+.22*cos(t*1.73));
+      for(let j=0;j<3;j++){
+        const a=t*(j===1?-.42:.28)+j*2.32,r=[39,76,89][j];
+        c.beginPath();c.arc(x,y,r,a-.72,a);
+        stroke(sun,.51,.82);
+        sparkle(x+r*cos(a),y+r*sin(a),4.4+2*sin(a*4),sun,.93);
+      }
+      const knots=[[276,76],[316,76],[276,113],[316,113],[276,76]];
+      for(let i=0;i<4;i++){
+        const progress=(t*.47+i)%4,k=Math.floor(progress),f=progress-k;
+        const [a,b]=knots[k], [x1,y1]=knots[k+1];
+        point(a+(x1-a)*f,b+(y1-b)*f,1.55,pearl,.95);
+      }
+    },
+    intertidal(t) {
+      for(let i=0;i<32;i++){
+        const f=(.618*i+t*(.064+.005*(i%4)))%1;
+        const x=32+339*f,y=129-68*sin(f*5.65)+8*sin(f*34+t+i)+(i%7-3)*6;
+        const alpha=sin(PI*f)*(.65+.34*cos(t+i));
+        c.beginPath();
+        c.moveTo(x-13,y+11*cos(f*5.65));c.quadraticCurveTo(x-7,y+4*cos(f*5.65),x,y);
+        stroke(ice,alpha*.6,.81);point(x,y,1.35,pearl,alpha);
+      }
+    },
+    along(t) {
+      glow(224,68,48,'#ffb554',.33+.16*sin(t*.84));
+      for(let i=0;i<16;i++){
+        const p=(t*.22+i*.618)%1,x=225+sin(i*2.4)*p*49,y=143+p*32;
+        c.beginPath();c.moveTo(x-7,y);c.lineTo(x+4+p*5,y);
+        stroke(sun,.76*sin(p*PI),.97);
+      }
+      for(let i=0;i<4;i++){
+        const p=(.42+.052*i+t*.032)%1;
+        const x=p*400,y=52+cos(i*4)*12+4*sin(t*1.2+i),tip=3*sin(t*4+i);
+        c.beginPath();c.moveTo(x-5,y-tip);c.quadraticCurveTo(x-2,y-2,x,y);
+        c.quadraticCurveTo(x+2,y-2,x+5,y-tip);stroke('#1d2a4c',.84*sin(p*PI),.95);
+      }
+      sparkle(226,85,3.3,'#ffcd89',pow(.5+.5*cos(t*3),7));
+    },
     symbiogenesis(t) {
       for(let i=0;i<22;i++) {
         const a=i*2.4+t*.065, wave=t*1.65+i, r=88+8*sin(wave);
@@ -234,10 +275,11 @@
     const dpr=min(devicePixelRatio || 1,1.75,720/w);
     canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
     const ratio=img.naturalWidth/img.naturalHeight;
-    const width=(id==='five'?min:max)(w,h*ratio),height=width/ratio;
-    const anchor=({'kin':.47,chlorophilia:.34,fractalize:.38})[id]??.5;
+    const sigil=id==='hypersigil';
+    const width=sigil?2*w:(id==='five'?min:max)(w,h*ratio),height=width/ratio;
+    const anchor=({'kin':.47,chlorophilia:.34,fractalize:.38,hypersigil:.44})[id]??.5;
     const scale=dpr*width/(ratio===1?240:400);
-    ctx.setTransform(scale,0,0,scale,(w-width)*.5*dpr,(h-height)*anchor*dpr);
+    ctx.setTransform(scale,0,0,scale,(sigil?-.98*w:(w-width)*.5)*dpr,(h-height)*anchor*dpr);
     ctx.lineCap='round';ctx.lineJoin='round';work.ready=true;
     paint(work);
   }
