@@ -1,5 +1,14 @@
 [
   {
+    "id": "starrybodies/langlands",
+    "title": "Langlands",
+    "description": "Every equation has a wave. An interactive film about Langlands reciprocity.",
+    "url": "https://langlands.samu.quest",
+    "source": "https://github.com/starrybodies/langlands",
+    "category": "professional",
+    "deployedAt": "2026-12-31T18:09:11Z"
+  },
+  {
     "id": "starrybodies/overshoot",
     "title": "Overshoot",
     "description": "An open atlas of materials, movement, waste, and evidence",
