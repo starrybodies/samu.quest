@@ -1,12 +1,21 @@
 [
   {
+    "id": "starrybodies/math",
+    "title": "Math",
+    "description": "The last three days of 2026. Five interactive films about new proofs in mathematics and physics.",
+    "url": "https://math.samu.quest",
+    "source": "https://github.com/starrybodies/math",
+    "category": "professional",
+    "deployedAt": "2027-01-01T22:34:27Z"
+  },
+  {
     "id": "starrybodies/langlands",
     "title": "Langlands",
     "description": "Every equation has a wave. An interactive film about Langlands reciprocity.",
     "url": "https://langlands.samu.quest",
     "source": "https://github.com/starrybodies/langlands",
     "category": "professional",
-    "deployedAt": "2026-12-31T21:54:46Z"
+    "deployedAt": "2027-01-01T22:33:12Z"
   },
   {
     "id": "starrybodies/overshoot",
