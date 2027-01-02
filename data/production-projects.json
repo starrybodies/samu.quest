@@ -2,11 +2,11 @@
   {
     "id": "starrybodies/math",
     "title": "Math",
-    "description": "The last three days of 2026. Five interactive films about new proofs in mathematics and physics.",
+    "description": "Higher dimensions. Interactive films about deep ideas in mathematics.",
     "url": "https://math.samu.quest",
     "source": "https://github.com/starrybodies/math",
     "category": "professional",
-    "deployedAt": "2027-01-01T22:34:27Z"
+    "deployedAt": "2027-01-02T00:52:31Z"
   },
   {
     "id": "starrybodies/langlands",
@@ -15,7 +15,7 @@
     "url": "https://langlands.samu.quest",
     "source": "https://github.com/starrybodies/langlands",
     "category": "professional",
-    "deployedAt": "2027-01-01T22:33:12Z"
+    "deployedAt": "2027-01-02T00:10:23Z"
   },
   {
     "id": "starrybodies/overshoot",
